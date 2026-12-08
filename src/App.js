@@ -5,6 +5,7 @@ import AIAssistantWidget from "./components/AIAssistantWidget";
 import QuickChecklistTab, { sanitizeForPdf } from "./components/QuickChecklist";
 import HomepageScreen from "./components/HomepageScreen";
 import AuthForm from "./components/AuthForm";
+import QuickCheck from "./components/QuickCheck";
 import { supabase } from "./supabaseClient";
 
 // ── PDF text safety ──────────────────────────────────────────────────────
@@ -2917,7 +2918,7 @@ function SetupScreen({ user, onReady }) {
       nabh_status:nabh_status||"preparing"
     }}).catch(()=>{});
     setLoading(false);
-    onReady({hospitalId:hospital.id,assessmentId:ass.id,hospitalName:hospital.name,assessmentName:assName,userEmail:user.email,userId:user.id,plan:hospital.plan,access_until:hospital.access_until});
+    onReady({hospitalId:hospital.id,assessmentId:ass.id,hospitalName:hospital.name,assessmentName:assName,userEmail:user.email,userId:user.id,plan:hospital.plan,access_until:hospital.access_until,isNew:true});
   };
 
   const createAssessment=async()=>{
@@ -10220,7 +10221,7 @@ export default function App() {
     }
   },[]);
 
-  const handleReady=(ctx)=>{setContext(ctx);setAuthState("programme");};
+  const handleReady=(ctx)=>{setContext(ctx);setAuthState(ctx?.isNew?"quickcheck":"programme");};
   const handleSignOut=async()=>{await supabase.auth.signOut();};
   const handleProgrammeSelect=(key,ctx)=>{
     const resolvedCtx=ctx||context;
@@ -10238,6 +10239,7 @@ export default function App() {
   if(authState==="recovery") return <RecoveryScreen user={user} onDone={()=>{setUser(null);setAuthState("login");setContext(null);}}/>;
   if(authState==="login") return <LoginScreen onLogin={u=>{setUser(u);setAuthState("setup");}} onBackToHomepage={()=>{window.history.pushState({screen:"homepage"},"",window.location.pathname);setAuthState("homepage");}} initialError={authErrorMsg}/>;
   if(authState==="setup") return <SetupScreen user={user} onReady={handleReady}/>;
+  if(authState==="quickcheck") return <QuickCheck hospitalName={context?.hospitalName} onDone={()=>setAuthState("programme")} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION}/>;
   if(authState==="programme") return <ProgrammeSelector user={user} ctx={context} onSelect={handleProgrammeSelect} onSignOut={handleSignOut}/>;
 
   const isFree = context?.plan === 'free';
