@@ -320,16 +320,11 @@ S7 = dict(file="SOP_COP.7.a_to_e_safe_obstetric_care.docx", no="«COP/SOP/07A»"
     ("Early warning chart for mothers", [
       "Use a modified early obstetric warning chart for admitted pregnant women and mothers. The adult NEWS2 chart "
       "is not used for them.",
-      ("table", [["Sign", "Yellow", "Red"],
-        ["Breathing rate a minute", "21–30", "Below 10 or above 30"],
-        ["Oxygen saturation (%)", "–", "Below 95"],
-        ["Temperature (°C)", "35–36", "Below 35 or above 38"],
-        ["Systolic BP (mm Hg)", "90–100 or 150–160", "Below 90 or above 160"],
-        ["Diastolic BP (mm Hg)", "90–100", "Above 100"],
-        ["Heart rate a minute", "40–50 or 100–120", "Below 40 or above 120"],
-        ["Pain score (0 to 3)", "2 or 3", "–"],
-        ["Response", "Responds to voice", "Only to pain, or none"]], [65, 50, 50]),
-      "One red, or two yellows, means a doctor must assess the woman now."]),
+      "The chart is not printed here. Choose one, read its original and take the author's permission wherever "
+      "required, before using it. Write the chart, the permission and the result at which a doctor is called on the "
+      "Fill once page.",
+      "When the chart reaches that result, or when staff, the woman or her family are worried, a doctor assesses "
+      "her now."]),
     ("Newborn care at birth", [("steps", [
       "Before every birth, check the newborn corner: warmer on, bag and masks of the right sizes, suction, oxygen. "
       "At least one person trained in newborn resuscitation is present.",
@@ -364,7 +359,8 @@ S7 = dict(file="SOP_COP.7.a_to_e_safe_obstetric_care.docx", no="«COP/SOP/07A»"
        ("Early warning chart for mothers", "Friedman et al. (2018)"),
        ("Newborn care at birth", "Ministry of Health and Family Welfare (2020), (2025)"),
        ("After birth", "Ministry of Health and Family Welfare (2010); National immunization schedule")],
-  fill=["Obstetric services we offer", "Referral hospital for high-risk cases", "Obstetrician in charge",
+  fill=["Early warning chart for mothers: name, permission (from whom, date) and the result at which a doctor is called",
+        "Obstetric services we offer", "Referral hospital for high-risk cases", "Obstetrician in charge",
         "Paediatrician on call and how to reach", "Where the PC-PNDT certificate is displayed",
         "Local Registrar of Births and Deaths", "Person who reports births"])
 

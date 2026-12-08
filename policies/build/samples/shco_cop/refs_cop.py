@@ -118,6 +118,10 @@ REF["KOHLI"] = ("Samira Kohli v. Dr. Prabha Manchanda, (2008) 2 SCC 1 (India). [
     "https://api.sci.gov.in/jonew/judis/30116.pdf")
 REF["WHOSSC"] = ("World Health Organization. (2009). Implementation manual: WHO surgical safety checklist 2009. ",
     "https://www.who.int/publications/i/item/9789241598590")
+REF["WHOSSCT"] = ("World Health Organization. (n.d.). Safe surgery: Tool and resources. ",
+    "https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources")
+REF["WHOPERM"] = ("World Health Organization. (n.d.). Copyright, licensing and permissions. ",
+    "https://www.who.int/copyright")
 REF["THOA"] = ("The Transplantation of Human Organs and Tissues Act, No. 42 of 1994 (India), §§ 3(1A), 14, 18, 19. [Pages 3, 11 and 14.] ",
     "https://aangdaan.delhi.gov.in/storage/act_and_rules/1758181246_act_and_rules_2.pdf")
 REF["THOR"] = ("Transplantation of Human Organs and Tissues Rules, 2014, r. 5 (India). ",

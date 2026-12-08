@@ -149,14 +149,9 @@ S11 = dict(file="SOP_COP.11.a_to_j_procedures_operation_theatre.docx", no="«COP
       "An extra procedure needs fresh consent, unless it is needed to save life or protect health and cannot wait "
       "until consent can be taken."])]),
     ("Surgical safety checklist", [
+      "We use the WHO Surgical Safety Checklist. It is not printed here. Read it and WHO's terms on the WHO pages in "
+      "the references, and take WHO's permission wherever required, before using it.",
       "One named person reads it aloud. The team stops until each part is complete.",
-      ("table", [["When", "Check"],
-        ["Sign In: before anaesthesia", "Identity, site, procedure and consent; site marked; anaesthesia machine and "
-         "medicines; pulse oximeter; allergy; difficult airway; blood loss risk"],
-        ["Time Out: before cutting", "Team names and roles; patient, procedure and site; antibiotic given in the last "
-         "60 minutes when needed; expected problems; sterility confirmed; equipment; images displayed"],
-        ["Sign Out: before leaving", "Name of procedure; instrument, sponge and needle counts; specimen labels read "
-         "aloud; equipment problems; concerns for recovery"]], [45, 120]),
       "The surgeon marks the site with a lasting marker when there is a side, or more than one structure or level. "
       "Any mismatch stops the case until it is solved. Use the same checks, as far as they apply, for procedures "
       "outside the theatre."]),
@@ -188,14 +183,14 @@ S11 = dict(file="SOP_COP.11.a_to_j_procedures_operation_theatre.docx", no="«COP
       "purposes. After a death, our staff tell the family about eye donation and call the eye bank if they agree.",
       "Display donation posters. Hold awareness sessions for staff and public, and record them."])]),
   ],
-  refs=["WHOSSC", "KOHLI", "NCDC", "BMW", "THOA", "THOR"],
+  refs=["WHOSSC", "WHOSSCT", "WHOPERM", "KOHLI", "NCDC", "BMW", "THOA", "THOR"],
   map=[("Before surgery", "NABH (2022), COP.11.b"),
        ("Consent", "Samira Kohli v. Dr. Prabha Manchanda (2008)"),
        ("Surgical safety checklist; Notes and after-care", "World Health Organization (2009)"),
        ("Standard precautions; Theatre readiness and quality", "National Centre for Disease Control (2020); Ministry of Environment, Forest and Climate Change (2016)"),
        ("Organ transplant", "Transplantation of Human Organs and Tissues Act, 1994, §§ 14, 19"),
        ("Organ donation", "Act, §§ 3(1A), 14; Rules, 2014, r. 5")],
-  fill=["Theatres and procedure rooms, and procedures allowed in each", "Who leads the checklist",
+  fill=["Theatres and procedure rooms, and procedures allowed in each", "Who leads the checklist", "WHO checklist: terms checked, and permission (date) if required",
         "Are we registered for organ removal or transplant (yes / no, number)", "Nearest eye bank and phone number",
         "State or regional organ transplant organisation contact"])
 

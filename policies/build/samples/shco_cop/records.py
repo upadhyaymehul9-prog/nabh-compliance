@@ -164,9 +164,9 @@ x(7,3,"antenatal_maternal_nutrition_record","Antenatal Nutrition Record","COP.7.
   "Visit date|Patient ID|Weeks|Weight (kg)|Hb (g/dl)|Diet history (main points)|Advice and supplements|Recorded by",
   "02-08-2026|SH-000191|20|54|9.8|2 meals, little green food|Iron and folic acid, diet advice|Nurse XY",["SBA"])
 x(7,4,"perinatal_postnatal_monitoring_record","Early Warning Record: Mother","COP.7.d",
-  "One row per set of observations. Use the partograph also, in active labour. One red or two yellows: call the doctor.",
-  "Date and time|Stage|Breathing rate|SpO2|Temp|BP|Heart rate|Response|Bleeding and womb|Yellow / red|Action|By",
-  "03-08-2026, 14:00|After birth|18|98|36.8|116/76|84|Alert|Normal, firm|None|-|XY",["MEOWS","SBA"])
+  "One row per set of observations. Use the partograph also, in active labour. Score on the early warning chart named on the Fill once page.",
+  "Date and time|Stage|Breathing rate|SpO2|Temp|BP|Heart rate|Response|Bleeding and womb|Chart result|Action|By",
+  "03-08-2026, 14:00|After birth|18|98|36.8|116/76|84|Alert|Normal, firm|No trigger|-|XY",["MEOWS","SBA"])
 x(7,5,"neonatal_backup_birth_registration_log","Birth, Newborn Support and Registration Log","COP.7.e",
   "Who was present for the baby, and that the birth was reported.",
   "Birth date and time|Mother ID|High-risk (Yes / No)|Newborn-trained person present|Resuscitation needed|Baby's outcome|Identity band matched|Birth reported (date)",
@@ -269,9 +269,9 @@ x(11,3,"procedural_informed_consent_log","Procedure Consent Register","COP.11.c"
   "Date and time|Patient ID|Procedure and side|Signed by (relation)|Doctor who explained|Emergency without consent (reason)",
   "06-08-2026, 18:00|SH-000220|Hernia repair, right|Self|Dr GH|-",["KOHLI"])
 x(11,4,"surgical_safety_checklist_wrong_site_prevention_log","Surgical Safety Checklist Record","COP.11.d",
-  "Times of the three pauses. Use the full checklist from the manual for each patient.",
-  "Date|Patient ID|Site marked|Sign In time|Time Out time|Sign Out time|Counts correct|Mismatch or near miss|Coordinator",
-  "07-08-2026|SH-000220|Right|08:20|08:45|09:40|Yes|None|Nurse XY",["WHOSSC"])
+  "Shows the checklist was done. Keep each patient's completed checklist in the patient file.",
+  "Date|Patient ID|Site marked|Checklist done in full (Yes / No)|Counts correct|Mismatch or near miss|Coordinator",
+  "07-08-2026|SH-000220|Right|Yes|Yes|None|Nurse XY",["WHOSSC"])
 x(11,5,"theatre_standard_precautions_briefing_log","Theatre Standard Precautions Check","COP.11.e",
   "Spot checks of precautions.",
   "Date|Theatre|Hand antisepsis|Gown, gloves, mask, eye cover|Sterile field|Sharps and waste|Gap and action|Checked by",
