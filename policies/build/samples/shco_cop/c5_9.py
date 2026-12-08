@@ -428,17 +428,9 @@ S8 = dict(file="SOP_COP.8.a_to_f_paediatric_neonatal_services.docx", no="«COP/S
         ["Immunisation", "Check the card against the national schedule. Give or advise missed doses."]], [40, 125])]),
     ("Early warning score for children", [
       "Use a paediatric early warning score with normal values for each age. The Brighton score is one example. "
-      "Add the three parts.",
-      ("table", [["Score", "Behaviour", "Circulation", "Breathing"],
-        ["0", "Playing, normal", "Pink; refill 1–2 seconds", "Normal, no recession"],
-        ["1", "Sleeping", "Pale, or refill 3 seconds", "10 above normal, extra muscles, or oxygen 30% or 4 L/min or more"],
-        ["2", "Irritable", "Grey, refill 4 seconds, or heart rate 20 above normal",
-         "More than 20 above normal with recession or tracheal tug (pull at the throat), or oxygen 40% or 6 L/min or more"],
-        ["3", "Very sleepy, confused, or less response to pain",
-         "Grey and mottled, refill 5 seconds or more, heart rate 30 above normal or very slow",
-         "5 below normal with recession, tracheal tug or grunting, or oxygen 50% or 8 L/min or more"]], [15, 40, 50, 60]),
-      "Add 2 points for nebuliser every 15 minutes or continued vomiting after surgery. The hospital sets the score "
-      "at which a doctor is called. Call a doctor for any worry, whatever the score."]),
+      "Take the author's permission before using it. Ask Alan Monaghan or the publisher of the original article "
+      "(see References).",
+      "The hospital sets the score at which a doctor is called. Call a doctor for any worry, whatever the score."]),
     ("Preventing abduction", [
       "The Supreme Court has held that a hospital must protect every newborn, and that a hospital's licence should "
       "be suspended if a newborn is trafficked from it, besides other legal action.",
@@ -472,7 +464,7 @@ S8 = dict(file="SOP_COP.8.a_to_f_paediatric_neonatal_services.docx", no="«COP/S
        ("Preventing abduction", "Pinki v. State of Uttar Pradesh (2025); National Center for Missing & Exploited Children (2014)"),
        ("Abuse", "Ministry of Women and Child Development (2013); Bharatiya Nagarik Suraksha Sanhita, 2023, § 397")],
   fill=["Ages and conditions we treat", "Our level of newborn care", "Referral units for newborns and children",
-        "Paediatrician in charge", "Early warning score that calls a doctor", "Areas with controlled entry",
+        "Paediatrician in charge", "Children's warning score: permission (from whom, date) and the score that calls a doctor", "Areas with controlled entry",
         "Name of our missing child alarm", "Police station and child protection contacts"])
 
 # ---------------------------------------------------------------- COP.9
@@ -544,15 +536,11 @@ S9 = dict(file="SOP_COP.9.a_to_e_procedural_sedation.docx", no="«COP/SOP/09A»"
       "Start CPR if needed (COP.3). Record and report the event."])]),
     ("Recovery and discharge", [
       "Watch in a staffed and equipped area. Check oxygen level continuously while there is risk, and breathing and "
-      "circulation every 5 to 15 minutes. Use a written score, for example the modified Aldrete score.",
-      ("table", [["Sign", "2 points", "1 point", "0 points"],
-        ["Movement", "Four limbs", "Two limbs", "None"],
-        ["Breathing", "Deep breath and cough", "Short of breath or shallow", "Not breathing"],
-        ["Blood pressure vs before", "Within 20%", "20 to 49% different", "50% or more different"],
-        ["Consciousness", "Fully awake", "Wakes on calling", "No response"],
-        ["Oxygen saturation", "Above 92% on room air", "Needs oxygen to stay above 90%", "Below 90% with oxygen"]],
-        [40, 42, 42, 41]),
-      "The patient leaves recovery with a score of 9 or 10 and back near the usual level of consciousness. For a "
+      "circulation every 5 to 15 minutes. Use a written score, for example the modified Aldrete score. Take the "
+      "author's permission before using it. Ask Dr J. A. Aldrete or the publisher of the original article (see "
+      "References).",
+      "The patient leaves recovery when the score reaches our written pass mark and is back near the usual level of "
+      "consciousness. For a "
       "patient who could not move all limbs or respond fully before, compare with that baseline. A day-care patient "
       "goes home with a responsible adult, with written advice on food, medicines, activity and an emergency phone "
       "number."]),
@@ -564,4 +552,5 @@ S9 = dict(file="SOP_COP.9.a_to_e_procedural_sedation.docx", no="«COP/SOP/09A»"
        ("Recovery and discharge", "American Society of Anesthesiologists Task Force (2018); Aldrete (1995)")],
   fill=["Places where sedation is given and the depth allowed in each", "Sedation medicines used",
         "Fasting rule (hours for food and for clear fluids)", "Persons allowed to give sedation",
-        "Persons allowed to monitor", "Who may give deep sedation", "Anaesthetist in charge", "Emergency phone number for day-care patients"])
+        "Persons allowed to monitor", "Who may give deep sedation", "Anaesthetist in charge", "Emergency phone number for day-care patients",
+        "Aldrete score: permission (from whom, date) and our pass mark"])

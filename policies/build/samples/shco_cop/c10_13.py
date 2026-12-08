@@ -81,9 +81,10 @@ S10 = dict(file="SOP_COP.10.a_to_h_anaesthesia_services.docx", no="«COP/SOP/10A
     ("Transfer and recovery", [
       "Move the patient with an experienced person, oxygen and at least ECG, pulse oximeter and blood pressure "
       "monitoring. Hand over in writing and by word.",
-      "Monitor in recovery until discharge. A patient leaves recovery with a modified Aldrete score of 9 or 10 and "
-      "with the airway, breathing, circulation, pain, vomiting and bleeding acceptable to the anaesthetist. The "
-      "score table is in the sedation procedure (COP.9)."]),
+      "Monitor in recovery until discharge. A patient leaves recovery when the modified Aldrete score reaches our "
+      "written pass mark, and the airway, breathing, circulation, pain, vomiting and bleeding are acceptable to the "
+      "anaesthetist. Take the author's permission before using the score. Ask Dr J. A. Aldrete or the publisher of "
+      "the original article (see References)."]),
     ("Records and adverse events", [("bul", [
       "Record the planned and actual type of anaesthesia, every medicine with dose and time, fluids, blood loss and "
       "events. If the plan changed, write why.",
@@ -99,7 +100,8 @@ S10 = dict(file="SOP_COP.10.a_to_h_anaesthesia_services.docx", no="«COP/SOP/10A
        ("Monitoring; Transfer and recovery", "Klein et al. (2021); Aldrete (1995)"),
        ("Records and adverse events", "NABH (2022), COP.10.g and COP.10.h")],
   fill=["Anaesthetist in charge", "Places where anaesthesia is given", "Types of anaesthesia we offer",
-        "Who reviews adverse events and how often"])
+        "Who reviews adverse events and how often",
+        "Aldrete score: permission (from whom, date) and our pass mark"])
 
 # ---------------------------------------------------------------- COP.11
 P11 = dict(n=11, title="Policy on Clinical Procedures and Operation Theatre",
@@ -236,14 +238,16 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
                "Child protection steps are in the paediatric procedure (COP.8)."])]),
     ("Falls", [
       "Assess on admission, on transfer, when the condition changes and after a fall, using the Morse Fall Scale.",
-      "Take the authors' permission before using the Morse Fall Scale.",
+      "Take the authors' permission before using the Morse Fall Scale. Ask Dr Janice M. Morse or the publisher of "
+      "the original article (see References).",
       ("bul", ["Bed low and locked, call bell within reach, good light, no clutter, non-slip footwear.",
                "Help to the toilet. Do not leave a high-risk patient alone there or during transfer.",
                "Review medicines that cause dizziness. Teach the patient and family to call for help.",
                "After a fall: examine, treat, inform the doctor and family, record and find the cause."])]),
     ("Pressure ulcers", [
       "Check the whole skin on admission and at the set interval: warmth, colour, moisture, firmness and any break. "
-      "Score the risk with the Braden Scale. Take the authors' permission before using it.",
+      "Score the risk with the Braden Scale. Take the owner's permission before using it. Ask through "
+      "bradenscale.com (see References).",
       ("bul", ["Change position of a bed-bound patient every 1 to 2 hours and record it.",
                "A patient in a chair shifts weight often and is helped to stand regularly.",
                "Keep skin clean and dry, avoid dragging, use pressure-relieving surfaces and feed well.",
@@ -251,13 +255,8 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
     ("Deep vein thrombosis", [
       "Assess on admission and again when the condition changes. Use the Padua score for medical patients and the "
       "Caprini score for surgical patients.",
-      ("table", [["Padua risk factor", "Points"], ["Active cancer (spread, or chemotherapy or radiotherapy in the last 6 months)", "3"],
-        ["Earlier deep vein clot or lung clot", "3"], ["Reduced mobility (in bed for 3 days or more)", "3"], ["Known clotting disorder", "3"],
-        ["Injury or surgery in the last month", "2"], ["Age 70 or more", "1"], ["Heart or breathing failure", "1"],
-        ["Heart attack or stroke due to a blocked vessel", "1"], ["Acute infection or rheumatic disorder", "1"],
-        ["Obesity (BMI 30 or more)", "1"], ["Hormone treatment", "1"]], [125, 40]),
-      "Padua 4 or more is high risk.",
-      "Take the authors' permission before using the Caprini score.",
+      "Take the authors' permission before using the Caprini score or the Padua score. For Caprini, ask Dr Joseph "
+      "A. Caprini. For Padua, ask the authors or the publisher of the original article (see References).",
       ("bul", ["The doctor checks bleeding risk before any blood thinner. When bleeding risk is high, use only "
                "mechanical methods and review.",
                "Encourage early walking. Use compression stockings or a pneumatic compression device when ordered.",
@@ -281,16 +280,16 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
       "Board.",
       "Medicine given only to control behaviour is also restraint: it needs an order, watching and a record."])]),
   ],
-  refs=["RPWD", "MORSE", "AHRQPU", "VTE", "PADUA", "CAPRINI", "NHSPE", "MHCA", "RAVEESH"],
+  refs=["RPWD", "MORSE", "AHRQPU", "BRADEN", "VTE", "PADUA", "CAPRINI", "NHSPE", "MHCA", "RAVEESH"],
   map=[("Vulnerable patients and their surroundings", "Rights of Persons with Disabilities Act, 2016, § 25; Morse et al. (1989)"),
        ("Falls", "Morse et al. (1989)"),
-       ("Pressure ulcers", "Berlowitz et al. (n.d.)"),
+       ("Pressure ulcers", "Berlowitz et al. (n.d.); Braden Scale (n.d.)"),
        ("Deep vein thrombosis", "Barbar et al. (2010); National Academy of Medical Sciences (2024); Tsaplin et al. (2021); National Health Service (n.d.)"),
        ("Restraint", "Mental Healthcare Act, 2017, § 97; Raveesh and Lepping (2019)")],
   fill=["Other groups we treat as vulnerable",
         "How often skin and falls risk are checked again",
         "Types of restraint allowed", "Psychiatrist to call",
-        "Permission for Morse, Braden and Caprini forms (from whom, date)"])
+        "Morse, Braden, Caprini and Padua: permission (from whom, date) and the score at which we act"])
 
 # ---------------------------------------------------------------- COP.13
 P13 = dict(n=13, title="Policy on Pain Management, Rehabilitation and Nutrition",
@@ -325,7 +324,8 @@ S13 = dict(file="SOP_COP.13.a_to_f_pain_rehabilitation_nutrition.docx", no="«CO
                "7 to 10.",
                "Record site, type, timing, what makes it better or worse and its effect on sleep and movement.",
                "Adults who cannot answer: look for grimacing, moaning and guarding, and ask the family."]),
-      "Young children: use the FLACC scale. Take the authors' permission before using it."]),
+      "Young children: use the FLACC scale. Take permission before using it. Ask the University of Michigan "
+      "(see References)."]),
     ("Pain treatment", [("bul", [
       "Treat the cause and give comfort measures: position, rest, support, calm talk, heat or cold if suitable.",
       "The doctor prescribes medicine by the strength of pain, starting from simple pain medicines up to opioids. "
@@ -340,19 +340,10 @@ S13 = dict(file="SOP_COP.13.a_to_f_pain_rehabilitation_nutrition.docx", no="«CO
       "review date, and record them.",
       "Give barrier-free access and priority to persons with disability."])]),
     ("Nutrition screening and assessment", [
-      "Screen within 24 to 48 hours of admission. NRS-2002 is one tool for adults.",
-      "Give one score for nutrition and one for illness, then add them.",
-      ("table", [["Score", "Nutrition", "Illness"],
-        ["0", "Normal", "Normal needs"],
-        ["1", "Weight loss over 5% in 3 months, or eating 50 to 75% of need in the last week",
-         "Hip fracture; long illness, mainly with complications, such as cirrhosis, COPD, dialysis, diabetes or cancer"],
-        ["2", "Weight loss over 5% in 2 months, or BMI 18.5 to 20.5 with poor condition, or eating 25 to 50%",
-         "Major abdominal surgery, stroke, severe pneumonia, blood cancer"],
-        ["3", "Weight loss over 5% in 1 month (over 15% in 3 months), or BMI under 18.5 with poor condition, or eating "
-              "0 to 25%", "Head injury, bone marrow transplant, intensive care patient (APACHE score over 10)"]],
-        [15, 80, 70]),
-      "Add 1 point for age 70 or more. A total of 3 or more means at risk: make a full assessment and a plan. Below 3, "
-      "screen again every week. Children are assessed as in the paediatric procedure (COP.8)."]),
+      "Screen within 24 to 48 hours of admission. NRS-2002 is one tool for adults. Take the authors' permission "
+      "before using it. Ask the authors or the publisher of the original article (see References).",
+      "A patient found at risk gets a full assessment and a plan. Screen the others again every week. Children "
+      "are assessed as in the paediatric procedure (COP.8)."]),
     ("Therapeutic diet", [("steps", [
       "The doctor orders the diet type. The dietitian plans a therapeutic diet with the doctor, according to the "
       "illness and food habits.",
@@ -372,4 +363,4 @@ S13 = dict(file="SOP_COP.13.a_to_f_pain_rehabilitation_nutrition.docx", no="«CO
        ("Therapeutic diet", "Ministry of Health and Family Welfare (2022)")],
   fill=["Times for checking pain again after a dose", "Rehabilitation services we offer and hours",
         "Where we refer for other rehabilitation", "Dietitian and how to reach", "Diet types our kitchen provides",
-        "Permission for the FLACC form (from whom, date)"])
+        "FLACC and NRS-2002: permission (from whom, date) and the score at which we act"])

@@ -82,8 +82,8 @@ REF["MCP"] = ("Ministry of Health and Family Welfare & Ministry of Women and Chi
     "child protection card. ", "https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/"
     "Guildelines_for_immunization/MCP_Card_English_version.pdf")
 REF["PEWS"] = ("Monaghan, A. (2005). Detecting and managing deterioration in children. Paediatric Nursing, 17(1), "
-    "32–35. [Score table as shown by NHS England.] ",
-    "https://www.england.nhs.uk/wp-content/uploads/2015/03/5-pews-scottish.pdf")
+    "32–35. ",
+    "https://research.brighton.ac.uk/en/publications/detecting-and-managing-deterioration-in-children-critical-care-ou/")
 REF["POCSO"] = ("Ministry of Women and Child Development. (2013). Model guidelines under section 39 of the "
     "Protection of Children from Sexual Offences Act, 2012. Government of India. ",
     "https://aphc.gov.in/juvenile_docs/10.PDF")
@@ -98,8 +98,8 @@ REF["ASA"] = ("American Society of Anesthesiologists Task Force on Moderate Proc
     "(2018). Practice guidelines for moderate procedural sedation and analgesia 2018. Anesthesiology, 128(3), "
     "437–479. ", "https://doi.org/10.1097/ALN.0000000000002043")
 REF["ALDRETE"] = ("Aldrete, J. A. (1995). The post-anesthesia recovery score revisited. Journal of Clinical "
-    "Anesthesia, 7(1), 89–91. [Score table as printed in an open-access article.] ",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9577618/table/tbl1/")
+    "Anesthesia, 7(1), 89–91. ",
+    "https://doi.org/10.1016/0952-8180(94)00001-k")
 
 # ---- COP.10 to COP.13 ----
 _PMC = "https://pmc.ncbi.nlm.nih.gov/articles/"
@@ -129,7 +129,7 @@ REF["NHSPE"] = ("National Health Service. (n.d.). Pulmonary embolism. ",
     "https://www.nhs.uk/conditions/pulmonary-embolism/")
 REF["MORSE"] = ("Morse, J. M., Morse, R. M., & Tylko, S. J. (1989). Development of a scale to identify the fall-prone "
     "patient. Canadian Journal on Aging, 8(4), 366–377. ",
-    "https://patientsafety.va.gov/patientsafety/docs/fallsToolkit/morse_falls_pocket_card.pdf")
+    "https://doi.org/10.1017/s0714980800008576")
 REF["AHRQPU"] = ("Berlowitz, D., VanDeusen Lukas, C., Parker, V., Niederhauser, A., Silver, J., Logan, C., Ayello, E., & "
     "Zulkowski, K. (n.d.). Preventing pressure ulcers in hospitals: A toolkit for improving quality of care. Agency "
     "for Healthcare Research and Quality. ",
@@ -168,3 +168,5 @@ REF["CAPRINI"] = ("Tsaplin, S., Schastlivtsev, I., Zhuravlev, S., Barinov, V., L
     _PMC + "PMC7965848/")
 REF["KONDRUP"] = ("Kondrup, J., Allison, S. P., Elia, M., Vellas, B., & Plauth, M. (2003). ESPEN guidelines for nutrition "
     "screening 2002. Clinical Nutrition, 22(4), 415–421. ", "https://doi.org/10.1016/S0261-5614(03)00098-0")
+REF["BRADEN"] = ("Braden Scale. (n.d.). How to obtain a Braden Scale II license. Health Sense Ai. ",
+    "https://bradenscale.com/")

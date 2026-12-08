@@ -218,9 +218,9 @@ x(9,5,"intra_procedure_monitoring_record","Sedation Monitoring Chart","COP.9.d",
   "Time|Heart rate|Cardiac rhythm|Breathing rate|Blood pressure|SpO2|CO2 reading|Level of sedation|Medicine and dose|By",
   "09:35|78|Sinus|16|118/76|98%|36|Moderate|As prescribed|XY",["ASA"])
 x(9,6,"recovery_discharge_record","Sedation Recovery and Discharge Record","COP.9.e",
-  "Modified Aldrete score: five signs, 0 to 2 each. Discharge at 9 or 10, compared with the patient's baseline.",
-  "Time|Patient ID|Movement|Breathing|Blood pressure|Consciousness|SpO2|Total|Discharged by and to",
-  "10:30|SH-000210|2|2|2|2|2|10|Dr EF, home with son",["ALDRETE","ASA"])
+  "Recovery score at discharge. Take the author's permission before using the modified Aldrete score.",
+  "Time|Patient ID|Recovery score used and total|Pass mark met (Yes / No)|Back to usual consciousness|Discharged by and to",
+  "10:30|SH-000210|Aldrete, as scored|Yes|Yes|Dr EF, home with son",["ALDRETE","ASA"])
 
 # ---- COP.10 to COP.13 ----
 x(10,1,"anaesthesia_guidance_location_role_register","Anaesthesia Places and Persons Register","COP.10.a",
@@ -244,7 +244,7 @@ x(10,5,"intra_anaesthesia_monitoring_record","Anaesthesia Monitoring Chart","COP
   "Time|Heart rate and rhythm|Blood pressure|SpO2|EtCO2|Temperature|Medicine and dose|Fluids and blood loss|Event|By",
   "08:35|76, sinus|118/74|99%|36|36.6|As prescribed|NS 200 ml; 50 ml|-|Dr EF",["AAMON"])
 x(10,6,"post_anaesthesia_recovery_discharge_record","Recovery and Discharge from Recovery","COP.10.f",
-  "Modified Aldrete score, 0 to 2 for each of five signs. Discharge at 9 or 10 when pain, vomiting and bleeding are acceptable.",
+  "Modified Aldrete score and checks before leaving recovery. Take the author's permission before using the score.",
   "Time|Patient ID|Aldrete total|Pulse, BP, SpO2|Pain score|Vomiting, bleeding|Discharged to|Anaesthetist",
   "10:45|SH-000220|10|80, 122/78, 98%|2|None, none|Ward|Dr EF",["ALDRETE","AAMON"])
 x(10,7,"anaesthesia_type_medicines_record","Type of Anaesthesia and Medicines","COP.10.g",
@@ -312,11 +312,11 @@ x(12,3,"falls_risk_identification_management_record","Falls Risk Assessment (Mor
 x(12,4,"pressure_ulcer_risk_identification_management_record","Pressure Ulcer Risk Record (Braden)","COP.12.d",
   "Braden Scale result. Take the authors' permission before using the scale.",
   "Date and time|Patient ID|Braden total|Skin findings|Position changed to|Other measures|New sore (Yes / No)|By",
-  "08-08-2026, 10:00|SH-000230|14|Skin intact|Left side|Air mattress|No|XY",["AHRQPU"])
+  "08-08-2026, 10:00|SH-000230|14|Skin intact|Left side|Air mattress|No|XY",["AHRQPU","BRADEN"])
 x(12,5,"dvt_vte_risk_identification_management_record","Clot (VTE) Risk Record","COP.12.e",
-  "Padua for medical, Caprini for surgical patients. Take the authors' permission before using the Caprini score.",
+  "Padua for medical, Caprini for surgical patients. Take the authors' permission before using these scores.",
   "Date|Patient ID|Score used and total|Bleeding risk|Mechanical method|Medicine ordered (Yes / No)|Leg or chest signs|Doctor",
-  "08-08-2026|SH-000230|Padua 5|Low|Stockings|Yes|None|Dr AB",["PADUA","CAPRINI","VTE"])
+  "08-08-2026|SH-000230|Padua, as scored|Low|Stockings|Yes|None|Dr AB",["PADUA","CAPRINI","VTE"])
 x(12,6,"restraint_order_episode_record","Restraint Order and Monitoring","COP.12.f",
   "One sheet for each episode. Observe every 15 minutes; write further rows overleaf.",
   "Patient ID|Mental illness (Yes / No)|Reason and other ways tried|Type, start, end time|Authorised by|Family or representative told (time)|Observations|Stopped (time), injury",
@@ -339,9 +339,9 @@ x(13,4,"collaborative_rehabilitation_plan_record","Rehabilitation Plan","COP.13.
   "Date|Patient ID|Goal|Therapy and how often|Who planned (including patient, family)|Review date|Progress",
   "09-08-2026|SH-000240|Walk 20 metres|Exercises twice daily|Dr, physiotherapist, nurse, patient, daughter|12-08-2026|Walking with frame",["WHOREHAB"])
 x(13,5,"nutritional_risk_screening_assessment_record","Nutrition Screening Record (NRS-2002)","COP.13.e",
-  "Total of 3 or more means at risk.",
-  "Screen date|Patient ID|Nutrition score|Illness score|Age point|Total|If at risk, assessment and plan|By",
-  "09-08-2026|SH-000241|2|2|1|5|Dietitian review, high protein|XY",["NRS","KONDRUP"])
+  "NRS-2002 result and plan. Take the authors' permission before using the tool.",
+  "Screen date|Patient ID|NRS-2002 total|At risk (Yes / No)|If at risk, assessment and plan|By",
+  "09-08-2026|SH-000241|As scored|Yes|Dietitian review, high protein|XY",["NRS","KONDRUP"])
 x(13,6,"therapeutic_diet_plan_provision_record","Therapeutic Diet Record","COP.13.f",
   "Diet ordered, sent to the kitchen and received.",
   "Date|Patient ID|Diet ordered by|Diet type|Slip sent to kitchen (time)|Reached patient (nurse)|Eaten or refused|Action",

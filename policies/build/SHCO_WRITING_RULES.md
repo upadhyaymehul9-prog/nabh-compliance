@@ -39,7 +39,7 @@ For every source, check:
 5. The SOP must be detailed enough for a new staff member to follow.
 6. Policy, SOP and record must not disagree with each other.
 7. Never write "follow our written method" unless that method is written in the document.
-8. **Author permission.** If a tool, score, method or process needs its author's or owner's permission, write only its name and tell the user to take the author's permission before using it. Do not write its items, points, cut-offs or steps, in the policy, SOP or record. The hospital's own care steps (for example how to prevent a fall) stay. Check the permission terms before printing any score. If the terms are not clear, tell Mk.
+8. **Author permission.** If a tool, score, method or process needs its author's or owner's permission, write only its name and tell the user to take the author's permission before using it. Do not write its items, points, cut-offs or steps, in the policy, SOP or record. The hospital's own care steps (for example how to prevent a fall) stay. Tell the user whom to ask, with a link to the owner or the original article in the references: we only connect the user with the author. Check the permission terms before printing any score. If the terms are not clear, treat it as needing permission and tell Mk.
 
 ## 5. References
 
