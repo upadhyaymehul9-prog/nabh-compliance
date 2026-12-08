@@ -34,11 +34,12 @@ For every source, check:
 
 1. Simple, easy English. Full sentences. Do not shorten so much that the meaning is lost.
 2. **Never copy the NABH book word for word.** Say it in our own words.
-3. Explain every system, method or tool the document names (for example triage or SBAR): what it is, how to use it, and its source.
+3. Explain every system, method or tool the document names (for example triage or SBAR): what it is, how to use it, and its source. (Exception: rule 8 below.)
 4. A **policy** says what the hospital does. An **SOP** says how, step by step.
 5. The SOP must be detailed enough for a new staff member to follow.
 6. Policy, SOP and record must not disagree with each other.
 7. Never write "follow our written method" unless that method is written in the document.
+8. **Author permission.** If a tool, score, method or process needs its author's or owner's permission, write only its name and tell the user to take the author's permission before using it. Do not write its items, points, cut-offs or steps, in the policy, SOP or record. The hospital's own care steps (for example how to prevent a fall) stay. Check the permission terms before printing any score. If the terms are not clear, tell Mk.
 
 ## 5. References
 

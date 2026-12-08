@@ -306,15 +306,15 @@ x(12,2,"care_environment_measures_log","Safe Surroundings Check","COP.12.b",
   "Date and shift|Patient ID|Bed low, locked, rails|Call bell and water in reach|Identity band|Carer present|Missing patient or other event|Checked by",
   "08-08-2026, Night|SH-000230|Yes|Yes|Yes|Yes|None|XY",["MORSE","RPWD"])
 x(12,3,"falls_risk_identification_management_record","Falls Risk Assessment (Morse)","COP.12.c",
-  "Scores: fall history 0/25, second diagnosis 0/15, walking aid 0/15/30, IV 0/20, walking 0/10/20, mind 0/15.",
-  "Date|Patient ID|History|Diagnosis|Aid|IV|Walking|Mind|Total|Measures|Fall (time, harm)|By",
-  "08-08-2026|SH-000230|25|15|15|20|10|15|100|Low bed, help to toilet|None|XY",["MORSE"])
+  "Morse Fall Scale result and action. Take the authors' permission before using the scale.",
+  "Date|Patient ID|Total score|Risk level|Measures|Fall (time, harm)|By",
+  "08-08-2026|SH-000230|As scored|High|Low bed, help to toilet|None|XY",["MORSE"])
 x(12,4,"pressure_ulcer_risk_identification_management_record","Pressure Ulcer Risk Record (Braden)","COP.12.d",
-  "Total of the six Braden scores. 18 or less means at risk.",
+  "Braden Scale result. Take the authors' permission before using the scale.",
   "Date and time|Patient ID|Braden total|Skin findings|Position changed to|Other measures|New sore (Yes / No)|By",
   "08-08-2026, 10:00|SH-000230|14|Skin intact|Left side|Air mattress|No|XY",["AHRQPU"])
 x(12,5,"dvt_vte_risk_identification_management_record","Clot (VTE) Risk Record","COP.12.e",
-  "Padua for medical, Caprini for surgical patients.",
+  "Padua for medical, Caprini for surgical patients. Take the authors' permission before using the Caprini score.",
   "Date|Patient ID|Score used and total|Bleeding risk|Mechanical method|Medicine ordered (Yes / No)|Leg or chest signs|Doctor",
   "08-08-2026|SH-000230|Padua 5|Low|Stockings|Yes|None|Dr AB",["PADUA","CAPRINI","VTE"])
 x(12,6,"restraint_order_episode_record","Restraint Order and Monitoring","COP.12.f",

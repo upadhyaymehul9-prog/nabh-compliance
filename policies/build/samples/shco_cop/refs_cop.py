@@ -128,7 +128,7 @@ REF["VTE"] = ("National Academy of Medical Sciences (India). (2024). NAMS task f
 REF["NHSPE"] = ("National Health Service. (n.d.). Pulmonary embolism. ",
     "https://www.nhs.uk/conditions/pulmonary-embolism/")
 REF["MORSE"] = ("Morse, J. M., Morse, R. M., & Tylko, S. J. (1989). Development of a scale to identify the fall-prone "
-    "patient. Canadian Journal on Aging, 8(4), 366–377. [Items as on the US Veterans Affairs pocket card.] ",
+    "patient. Canadian Journal on Aging, 8(4), 366–377. ",
     "https://patientsafety.va.gov/patientsafety/docs/fallsToolkit/morse_falls_pocket_card.pdf")
 REF["AHRQPU"] = ("Berlowitz, D., VanDeusen Lukas, C., Parker, V., Niederhauser, A., Silver, J., Logan, C., Ayello, E., & "
     "Zulkowski, K. (n.d.). Preventing pressure ulcers in hospitals: A toolkit for improving quality of care. Agency "
@@ -164,7 +164,7 @@ REF["PADUA"] = ("Barbar, S., Noventa, F., Rossetto, V., Ferrari, A., Brandolin, 
     "8(11), 2450–2457. ", "https://doi.org/10.1111/j.1538-7836.2010.04044.x")
 REF["CAPRINI"] = ("Tsaplin, S., Schastlivtsev, I., Zhuravlev, S., Barinov, V., Lobastov, K., & Caprini, J. A. (2021). The "
     "original and modified Caprini score equally predicts venous thromboembolism in COVID-19 patients. Journal of "
-    "Vascular Surgery: Venous and Lymphatic Disorders, 9(6), 1371–1381.e4. [Table I prints the score.] ",
+    "Vascular Surgery: Venous and Lymphatic Disorders, 9(6), 1371–1381.e4. ",
     _PMC + "PMC7965848/")
 REF["KONDRUP"] = ("Kondrup, J., Allison, S. P., Elia, M., Vellas, B., & Plauth, M. (2003). ESPEN guidelines for nutrition "
     "screening 2002. Clinical Nutrition, 22(4), 415–421. ", "https://doi.org/10.1016/S0261-5614(03)00098-0")

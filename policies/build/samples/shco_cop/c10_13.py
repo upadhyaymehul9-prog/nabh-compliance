@@ -236,17 +236,14 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
                "Child protection steps are in the paediatric procedure (COP.8)."])]),
     ("Falls", [
       "Assess on admission, on transfer, when the condition changes and after a fall, using the Morse Fall Scale.",
-      "The Morse Fall Scale is owned by its authors. You can use it, but you need their permission. Its form is not printed here. The nurse scores six things on the form: earlier "
-      "falls, other illnesses, walking aid, intravenous line, way of walking and awareness of own limits.",
-      "The hospital sets the score that means high risk, and acts on each risk item whatever the total.",
+      "Take the authors' permission before using the Morse Fall Scale.",
       ("bul", ["Bed low and locked, call bell within reach, good light, no clutter, non-slip footwear.",
                "Help to the toilet. Do not leave a high-risk patient alone there or during transfer.",
                "Review medicines that cause dizziness. Teach the patient and family to call for help.",
                "After a fall: examine, treat, inform the doctor and family, record and find the cause."])]),
     ("Pressure ulcers", [
       "Check the whole skin on admission and at the set interval: warmth, colour, moisture, firmness and any break. "
-      "Score the risk with the Braden Scale. A lower total means more risk. A total of 18 or less means at risk.",
-      "The Braden Scale is owned by its authors. You can use it, but you need their permission. Its form is not printed here.",
+      "Score the risk with the Braden Scale. Take the authors' permission before using it.",
       ("bul", ["Change position of a bed-bound patient every 1 to 2 hours and record it.",
                "A patient in a chair shifts weight often and is helped to stand regularly.",
                "Keep skin clean and dry, avoid dragging, use pressure-relieving surfaces and feed well.",
@@ -260,8 +257,7 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
         ["Heart attack or stroke due to a blocked vessel", "1"], ["Acute infection or rheumatic disorder", "1"],
         ["Obesity (BMI 30 or more)", "1"], ["Hormone treatment", "1"]], [125, 40]),
       "Padua 4 or more is high risk.",
-      "For surgical patients, the Caprini score is owned by its authors. You can use it, but you need their permission. Its form is not printed here. A higher total means more "
-      "risk. The surgeon decides on prevention from the total.",
+      "Take the authors' permission before using the Caprini score.",
       ("bul", ["The doctor checks bleeding risk before any blood thinner. When bleeding risk is high, use only "
                "mechanical methods and review.",
                "Encourage early walking. Use compression stockings or a pneumatic compression device when ordered.",
@@ -291,7 +287,7 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
        ("Pressure ulcers", "Berlowitz et al. (n.d.)"),
        ("Deep vein thrombosis", "Barbar et al. (2010); National Academy of Medical Sciences (2024); Tsaplin et al. (2021); National Health Service (n.d.)"),
        ("Restraint", "Mental Healthcare Act, 2017, § 97; Raveesh and Lepping (2019)")],
-  fill=["Other groups we treat as vulnerable", "Morse score that means high fall risk",
+  fill=["Other groups we treat as vulnerable",
         "How often skin and falls risk are checked again",
         "Types of restraint allowed", "Psychiatrist to call",
         "Permission for Morse, Braden and Caprini forms (from whom, date)"])
@@ -329,9 +325,7 @@ S13 = dict(file="SOP_COP.13.a_to_f_pain_rehabilitation_nutrition.docx", no="«CO
                "7 to 10.",
                "Record site, type, timing, what makes it better or worse and its effect on sleep and movement.",
                "Adults who cannot answer: look for grimacing, moaning and guarding, and ask the family."]),
-      "Young children: use the FLACC scale. The nurse watches face, legs, activity, cry and how easily the child "
-      "is comforted. A higher total means more pain.",
-      "The FLACC scale is owned by its authors. You can use it, but you need their permission. Its form is not printed here."]),
+      "Young children: use the FLACC scale. Take the authors' permission before using it."]),
     ("Pain treatment", [("bul", [
       "Treat the cause and give comfort measures: position, rest, support, calm talk, heat or cold if suitable.",
       "The doctor prescribes medicine by the strength of pain, starting from simple pain medicines up to opioids. "
