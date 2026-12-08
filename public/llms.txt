@@ -29,6 +29,8 @@ Key facts:
 - [NABH Guide](https://accredready.in/nabh-guide): End-to-end accreditation guide
 - [NABH 6th Edition Checklist](https://accredready.in/nabh-6th-edition-checklist): HCO standards checklist
 - [NABH SHCO Checklist](https://accredready.in/nabh-shco-checklist): SHCO standards checklist
+- [NABH 10 Chapters](https://accredready.in/nabh-10-chapters): Chapter names and short forms
+- [NC and CAPA in a NABH Audit](https://accredready.in/nabh-nc-capa): Meaning, examples and free format
 
 ## Optional
 
