@@ -5,7 +5,7 @@ import AIAssistantWidget from "./components/AIAssistantWidget";
 import QuickChecklistTab, { sanitizeForPdf } from "./components/QuickChecklist";
 import HomepageScreen from "./components/HomepageScreen";
 import AuthForm from "./components/AuthForm";
-import QuickCheck from "./components/QuickCheck";
+import QuickCheck, { loadQuickCheck, clearQuickCheck, trackQuickCheckSignup } from "./components/QuickCheck";
 import { supabase } from "./supabaseClient";
 
 // ── PDF text safety ──────────────────────────────────────────────────────
@@ -9676,6 +9676,8 @@ export default function App() {
 
   useEffect(()=>{
     let cancelled=false;
+    // accredready.in/quick-check (and ?quickcheck=1) opens the public quick check
+    const openQuickCheck=window.location.pathname.startsWith("/quick-check")||new URLSearchParams(window.location.search).has("quickcheck");
 
     const finishSignedIn=(sessionUser)=>{
       if(cancelled||!sessionUser)return;
@@ -9685,7 +9687,7 @@ export default function App() {
     const finishSignedOut=()=>{
       if(cancelled)return;
       setUser(null);
-      setAuthState(s=>s==="recovery"?s:"homepage");
+      setAuthState(s=>(s==="recovery"||s==="quickcheck")?s:(s==="loading"&&openQuickCheck)?"quickcheck":"homepage");
       setContext(null);
     };
 
@@ -9784,9 +9786,9 @@ export default function App() {
     if(rs) rs.style.display=authState==="homepage"?"block":"none";
   },[authState]);
 
-  // Back button: login screen (unauthenticated) → homepage
+  // Back button: login screen or quick check (unauthenticated) → homepage
   useEffect(()=>{
-    const onPop=()=>{ if(authState==="login"&&!user) setAuthState("homepage"); };
+    const onPop=()=>{ if((authState==="login"||authState==="quickcheck")&&!user) setAuthState("homepage"); };
     window.addEventListener("popstate",onPop);
     return()=>window.removeEventListener("popstate",onPop);
   },[authState,user]);
@@ -10221,7 +10223,12 @@ export default function App() {
     }
   },[]);
 
-  const handleReady=(ctx)=>{setContext(ctx);setAuthState(ctx?.isNew?"quickcheck":"programme");};
+  const handleReady=(ctx)=>{
+    setContext(ctx);
+    // A new hospital that took the public quick check sees its result and free document once
+    if(ctx?.isNew&&loadQuickCheck()){trackQuickCheckSignup();setAuthState("myresult");}
+    else setAuthState("programme");
+  };
   const handleSignOut=async()=>{await supabase.auth.signOut();};
   const handleProgrammeSelect=(key,ctx)=>{
     const resolvedCtx=ctx||context;
@@ -10235,11 +10242,12 @@ export default function App() {
   };
 
   if(authState==="loading") return <div style={{minHeight:"100vh",background:T.bg,display:"flex",alignItems:"center",justifyContent:"center",color:T.gold,fontFamily:"Segoe UI,sans-serif",fontSize:16}}>Loading…</div>;
-  if(authState==="homepage") return <HomepageScreen onLogin={u=>{setUser(u);setAuthState("setup");}} />;
+  if(authState==="homepage") return <HomepageScreen onLogin={u=>{setUser(u);setAuthState("setup");}} onQuickCheck={()=>{window.history.pushState({screen:"quickcheck"},"","/quick-check");window.scrollTo(0,0);setAuthState("quickcheck");}} />;
+  if(authState==="quickcheck") return <QuickCheck onSignUp={()=>{window.history.pushState({screen:"homepage"},"","/#signup");setAuthState("homepage");}} onExit={()=>{window.history.pushState({screen:"homepage"},"","/");window.scrollTo(0,0);setAuthState("homepage");}}/>;
   if(authState==="recovery") return <RecoveryScreen user={user} onDone={()=>{setUser(null);setAuthState("login");setContext(null);}}/>;
   if(authState==="login") return <LoginScreen onLogin={u=>{setUser(u);setAuthState("setup");}} onBackToHomepage={()=>{window.history.pushState({screen:"homepage"},"",window.location.pathname);setAuthState("homepage");}} initialError={authErrorMsg}/>;
   if(authState==="setup") return <SetupScreen user={user} onReady={handleReady}/>;
-  if(authState==="quickcheck") return <QuickCheck hospitalName={context?.hospitalName} onDone={()=>setAuthState("programme")} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION}/>;
+  if(authState==="myresult") return <QuickCheck member hospitalName={context?.hospitalName} onDone={()=>{clearQuickCheck();setAuthState("programme");}} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION}/>;
   if(authState==="programme") return <ProgrammeSelector user={user} ctx={context} onSelect={handleProgrammeSelect} onSignOut={handleSignOut}/>;
 
   const isFree = context?.plan === 'free';

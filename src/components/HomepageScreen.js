@@ -8,7 +8,7 @@ const COMPANY_LINKEDIN_URL = "https://www.linkedin.com/company/135244094/";
 // Set to the founder photo path (e.g. "/founder.jpg") once Mk supplies it. Empty = initials placeholder.
 const FOUNDER_PHOTO_URL = "";
 
-export default function HomepageScreen({ onLogin }) {
+export default function HomepageScreen({ onLogin, onQuickCheck }) {
   const [openPersons, setOpenPersons] = useState([false, false, false]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [authCardMode, setAuthCardMode] = useState("signup");
@@ -53,7 +53,9 @@ export default function HomepageScreen({ onLogin }) {
     }
     document.documentElement.style.scrollBehavior = 'smooth';
     try {
-      if (!localStorage.getItem('hp_clinical_audit_announce_seen')) {
+      // Not shown to someone arriving to sign up or sign in, so it does not cover the form
+      const toAuth = window.location.hash === '#signup' || window.location.hash === '#login';
+      if (!toAuth && !localStorage.getItem('hp_clinical_audit_announce_seen')) {
         const t = setTimeout(() => setShowAnnounce(true), 900);
         return () => clearTimeout(t);
       }
@@ -166,6 +168,8 @@ export default function HomepageScreen({ onLogin }) {
         #hp-root .btn-ghost-white { background: rgba(255,255,255,.1); color: #fff; border: 1.5px solid rgba(255,255,255,.2); backdrop-filter: blur(4px); }
         #hp-root .btn-ghost-white:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.4); }
         #hp-root .btn-lg { padding: 13px 30px; font-size: 15.5px; border-radius: 10px; }
+        #hp-root .btn-check { background: #fff; color: var(--brand-dark); box-shadow: 0 4px 18px rgba(0,0,0,.25); white-space: normal; line-height: 1.35; justify-content: center; }
+        #hp-root .btn-check:hover { background: var(--brand-bg); }
 
         /* ── BADGES / TAGS ── */
         #hp-root .tag {
@@ -639,6 +643,9 @@ export default function HomepageScreen({ onLogin }) {
             </h1>
             <p className="hero-sub">India's most affordable NABH compliance platform — built by a healthcare operations leader. Score your standards, find your gaps, fix them, and reach survey-readiness. For hospitals and small healthcare organisations.</p>
             <div className="hero-actions">
+              <button className="btn btn-check btn-lg" onClick={onQuickCheck}>
+                <i className="ti ti-clipboard-check" aria-hidden="true"></i> How ready is your hospital for NABH? 3-minute check
+              </button>
               <button className="btn btn-amber btn-lg" onClick={()=>goToAuth("signup")}>
                 <i className="ti ti-rocket" aria-hidden="true"></i> Start Free
               </button>
