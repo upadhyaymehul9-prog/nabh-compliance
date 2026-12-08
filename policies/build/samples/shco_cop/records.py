@@ -96,3 +96,128 @@ r("COP.4_Record_04_nursing_cpg_register", 4, 4, "Nursing Guideline Register", "C
   ["Current nursing guidelines and staff training."],
   ["Guideline", "Source", "Version and date", "Areas", "Staff trained on", "Old copies removed (Yes / No)", "By"],
   ["Pressure sore prevention", "Example source", "1, 08-2026", "Ward", "22-08-2026", "Yes", "Sister AB"], ["INCODE"])
+
+# ---- COP.5 to COP.9 ----
+def x(s, n, slug, title, codes, shows, cols, ex, refs):
+    r(f"COP.{s}_Record_{n:02d}_{slug}", s, n, title, codes, [shows], cols.split("|"), ex.split("|"), refs)
+
+x(5,1,"transfusion_scope_licence_register","Transfusion Scope and Licence Register","COP.5.a",
+  "Components, areas, source blood centre and approvals.",
+  "Component|Areas where given|Source blood centre|Licence or approval No.|Valid until|Checked by and date",
+  "Red cells|ICU, theatre|Example Blood Centre|Example 123|31-03-2028|AB, 01-04-2026",["BLOODSTD"])
+x(5,2,"bedside_identity_administration_record","Bedside Check and Transfusion Record","COP.5.b",
+  "Two-person bedside check and observations for each unit. Readings: pulse, BP, temperature, breathing rate.",
+  "Patient name and ID|Component and donation No.|Checked by two persons (names)|Start and end time, volume|Readings before|Readings at 15 min|Readings at end|Reaction (Yes / No)",
+  "Example A, SH-000170|Red cells, EX-4411|Nurse XY, Dr AB|10:00 to 12:30, 280 ml|82, 120/80, 37.0, 18|86, 118/78, 37.0, 18|80, 122/80, 36.9, 17|No",["BLOODSTD"])
+x(5,3,"rational_use_indication_log","Reason for Transfusion Log","COP.5.c",
+  "The reason for each request and whether another treatment was thought of.",
+  "Date|Patient ID|Component and units|Hb or platelet count|Clinical reason|Other treatment considered|Requested by|Issued or not",
+  "03-08-2026|SH-000170|Red cells, 1|Hb 6.5 g/dl|Bleeding, symptoms|Not possible in time|Dr AB|Issued",["TMM"])
+x(5,4,"transfusion_donation_consent_record","Consent Register: Transfusion and Donation","COP.5.d",
+  "Written consent was taken before the act. The signed form is filed separately.",
+  "Date and time|Patient or donor ID|Transfusion or donation|Signed by (relation)|Language|Agreed or refused|If emergency without consent, reason|Taken by",
+  "03-08-2026, 09:30|SH-000170|Transfusion|Self|Gujarati|Agreed|-|Dr AB",["BLOODSTD"])
+x(5,5,"emergency_availability_time_log","Emergency Blood Time Log","COP.5.e",
+  "Time taken to get blood in emergencies, against our set time.",
+  "Request date and time|Patient ID|Component|Set time|Time blood reached|Met (Yes / No)|Released before tests done (Yes / No)|If missed, action",
+  "05-08-2026, 02:10|SH-000175|Red cells|60 min|02:55|Yes|No|-",["BLOODSTD"])
+x(5,6,"post_transfusion_reaction_analysis_log","Post-Transfusion and Reaction Review","COP.5.f",
+  "Every unit's form came back, and every reaction was studied.",
+  "Date and unit No.|Patient ID|Form returned (Yes / No)|Reaction and type|Work-up done|Reported to HvPI (date)|Reviewed by committee (date)|Action, owner, due date",
+  "06-08-2026, EX-4412|SH-000176|Yes|Fever, febrile reaction|Group repeat, cross-match|08-08-2026|10-09-2026|Remind staff of 15-minute check, XY, 20-09-2026",["TRRF","TMM"])
+
+x(6,1,"admission_discharge_bed_shortage_log","ICU Admission, Discharge and Bed Shortage Log","COP.6.a",
+  "Each decision and the criterion used.",
+  "Date and time|Patient ID|Admit, discharge or no bed|Criterion used|If no bed, what was done|Decided by",
+  "07-08-2026, 23:00|SH-000180|Admit|Needs breathing support|-|Dr AB",["ICU"])
+x(6,2,"staffing_equipment_adequacy_log","ICU Staff and Equipment Check","COP.6.b",
+  "Staff and equipment are checked every shift.",
+  "Date and shift|Patients|Doctor on duty|Nurses on duty|Equipment out of order|Action|Checked by",
+  "07-08-2026, Night|4|Dr AB|2|1 infusion pump|Spare used|Nurse XY",["ICU"])
+x(6,3,"infection_control_practice_compliance_log","ICU Infection Control Check","COP.6.c",
+  "Spot checks of infection control practices.",
+  "Date and time|Staff group|Practice checked|Followed (Yes / No)|Gap seen|Action and informed to|Checked by",
+  "08-08-2026, 11:00|Nurse|Hand cleaning before contact|No|Missed once|Told at once, infection control nurse|XY",["NCDC"])
+x(6,4,"qa_programme_indicator_review_log","ICU Quality Indicator Review","COP.6.d",
+  "Indicators measured, reviewed and acted on.",
+  "Month|Indicator|Numerator|Denominator|Result|Reviewed by and date|Action, owner, due date|Closed (date)",
+  "July 2026|Catheter urinary infection|1|90 catheter days|11.1 per 1000|ICU team, 05-08-2026|Daily need check, XY, 15-08-2026|20-08-2026",["NCDC"])
+x(6,5,"periodic_counselling_log","ICU Family Counselling Record","COP.6.e",
+  "Counselling given at set times and on changes.",
+  "Date and time|Patient ID|Who attended (relation)|Topics and main points|Questions or wishes|Counselled by|Family signature|Next planned",
+  "08-08-2026, 12:00|SH-000180|Wife|Condition, plan, cost|Wants second opinion|Dr AB|Signed|09-08-2026",[])
+x(6,6,"end_of_life_decision_record","End-of-Life Decision Register","COP.6.f",
+  "Dates of each legal step. Keep confidential. Brain-stem death is certified on Form 10, filed with the patient record.",
+  "Patient ID|Advance directive (Yes / No)|Family consent in writing (date)|Primary Board members and date|Secondary Board members and date|Magistrate informed (date)|Decision and comfort plan|Recorded by",
+  "SH-000181|No|10-08-2026|Dr AB, Dr CD, Dr EF; 11-08-2026|Dr GH, Dr IJ, Dr KL; 12-08-2026|12-08-2026|Withdraw ventilator; pain relief|Dr AB",["CC23","RANA","BSD"])
+
+x(7,1,"obstetric_scope_sex_determination_log","Obstetric Scope and PC-PNDT Check","COP.7.a",
+  "Checks that services match the written scope and that no sex disclosure takes place.",
+  "Date|What was checked|Finding|Birth reports pending (No.)|Action|Checked by",
+  "01-08-2026|Display board, PC-PNDT forms|All in order|0|-|AB",["PNDT","PNDTR","RBD"])
+x(7,2,"high_risk_identification_referral_log","High-Risk Pregnancy Register","COP.7.b",
+  "High-risk cases and what was decided.",
+  "Date|Patient ID|Weeks of pregnancy|Risk found|Managed here or referred|Referred to|Decided by|Follow-up",
+  "02-08-2026|SH-000190|30|BP 150/100|Referred|Example Medical College|Dr AB|Called on 04-08-2026",["SBA","STWANC"])
+x(7,3,"antenatal_maternal_nutrition_record","Antenatal Nutrition Record","COP.7.c",
+  "Nutrition checked at each antenatal visit.",
+  "Visit date|Patient ID|Weeks|Weight (kg)|Hb (g/dl)|Diet history (main points)|Advice and supplements|Recorded by",
+  "02-08-2026|SH-000191|20|54|9.8|2 meals, little green food|Iron and folic acid, diet advice|Nurse XY",["SBA"])
+x(7,4,"perinatal_postnatal_monitoring_record","Early Warning Record: Mother","COP.7.d",
+  "One row per set of observations. Use the partograph also, in active labour. One red or two yellows: call the doctor.",
+  "Date and time|Stage|Breathing rate|SpO2|Temp|BP|Heart rate|Response|Bleeding and womb|Yellow / red|Action|By",
+  "03-08-2026, 14:00|After birth|18|98|36.8|116/76|84|Alert|Normal, firm|None|-|XY",["MEOWS","SBA"])
+x(7,5,"neonatal_backup_birth_registration_log","Birth, Newborn Support and Registration Log","COP.7.e",
+  "Who was present for the baby, and that the birth was reported.",
+  "Birth date and time|Mother ID|High-risk (Yes / No)|Newborn-trained person present|Resuscitation needed|Baby's outcome|Identity band matched|Birth reported (date)",
+  "03-08-2026, 13:40|SH-000192|Yes|Dr CD|Bag and mask|With mother|Yes|05-08-2026",["NSSK","RBD"])
+
+x(8,1,"paediatric_neonatal_scope_referral_log","Newborn and Child Referral Log","COP.8.a",
+  "Children who needed care outside our scope.",
+  "Date and time|Patient ID|Age|Need|Stabilised by|Referred to|Transport|Decided by",
+  "04-08-2026, 08:00|SH-000200|2 days|Severe breathing difficulty|Dr CD|Example Newborn Unit|Ambulance with nurse|Dr CD",["FBNC"])
+x(8,2,"neonatal_guideline_care_record","Newborn Care Record","COP.8.b",
+  "Newborn care given by the guideline we follow.",
+  "Date and time|Baby ID|Weight (g)|Temperature|Breathing|Feeding|Level of care|Referral sign (Yes / No)|Recorded by",
+  "04-08-2026, 10:00|SH-000201|2800|36.8|44|Breastfeeding|Corner and ward|No|Nurse XY",["FBNC","NSSK"])
+x(8,3,"age_specific_competency_assignment_log","Child Care Competency and Duty Log","COP.8.c",
+  "Competent staff were on duty, or cover was arranged.",
+  "Date and shift|Staff name|Age group|Training and date|Competence checked by|Cover if none|Assigned by",
+  "05-08-2026, Morning|Nurse XY|Newborn|NSSK, 02-2026|Dr CD|-|AB",["NSSK"])
+x(8,4,"special_care_provisions_checklist","Child-Friendly and Safe Area Check","COP.8.d",
+  "Provisions for children are in place.",
+  "Date|Area|Weighing scale and weight on chart|Child sizes of equipment|Bed rails and hazards|Carer can stay|Gap and action|Checked by",
+  "01-08-2026|Children's ward|Yes|Yes|One rail loose|Yes|Repaired 01-08-2026|XY",["WHOCHILD"])
+x(8,5,"paediatric_assessment_record","Child Nutrition, Growth, Development and Immunisation","COP.8.e",
+  "The four parts of each child's assessment.",
+  "Date|Patient ID and age|Weight and height|Growth chart reading|Feeding|Milestones for age|Vaccines due or missed|Action|Recorded by",
+  "05-08-2026|SH-000205, 1 y|8.0 kg, 73 cm|Low weight for age|Poor|Yes|MR dose due|Diet advice, vaccine given|Dr CD",["IMM","MCP"])
+x(8,6,"abduction_prevention_abuse_response_log","Child Protection Incident and Drill Log","COP.8.f",
+  "Drills, security checks, missing child events and abuse reports. Keep confidential; do not write the child's name.",
+  "Date and time|Patient ID or drill|Type of event|Action taken|Police or authority informed (time, to whom)|Follow-up|Recorded by",
+  "06-08-2026, 11:00|Drill|Missing baby drill|Exits closed in 3 min|-|Add staff at back door|AB",["POCSO","PINKI","NCMEC"])
+
+x(9,1,"sedation_guidance_location_depth_register","Sedation Places and Depth Register","COP.9.a",
+  "Where sedation is allowed, how deep, and by whom.",
+  "Location|Procedures|Depth allowed|Medicines used|Who may give|Procedure version|Approved by and date",
+  "Endoscopy room|Endoscopy|Moderate|As approved list|Dr EF|Version 1|AB, 01-04-2026",["ASA"])
+x(9,2,"room_readiness_checklist","Sedation Room Readiness Check","COP.9.a, COP.9.c, COP.9.d",
+  "Checked before each sedation list.",
+  "Date|Room|Oxygen, suction, bag and mask|Monitors and capnograph|Defibrillator|Resuscitation and reversal medicines|Gap and action|Checked by",
+  "07-08-2026|Endoscopy|Yes|Yes|Yes|Yes|-|XY",["ASA"])
+x(9,3,"sedation_informed_consent_log","Sedation Consent Register","COP.9.b",
+  "Consent was signed before the first sedative.",
+  "Date|Patient ID|Procedure|Consent signed (time)|Signed by (relation)|First sedative (time)|Doctor",
+  "07-08-2026|SH-000210|Endoscopy|09:10|Self|09:30|Dr EF",[])
+x(9,4,"sedation_competence_assignment_log","Sedation Staff Competence and Duty Log","COP.9.c",
+  "A trained person gave sedation and a different trained person monitored.",
+  "Date|Patient ID|Gave sedation|Monitored|Did the procedure|Training and life support valid|Assigned by",
+  "07-08-2026|SH-000210|Dr EF|Nurse XY|Dr GH|Yes|AB",["ASA"])
+x(9,5,"intra_procedure_monitoring_record","Sedation Monitoring Chart","COP.9.d",
+  "One row about every 5 minutes. Write the patient ID, medicines, doses and times on the sheet.",
+  "Time|Heart rate|Cardiac rhythm|Breathing rate|Blood pressure|SpO2|CO2 reading|Level of sedation|Medicine and dose|By",
+  "09:35|78|Sinus|16|118/76|98%|36|Moderate|As prescribed|XY",["ASA"])
+x(9,6,"recovery_discharge_record","Sedation Recovery and Discharge Record","COP.9.e",
+  "Modified Aldrete score: five signs, 0 to 2 each. Discharge at 9 or 10, compared with the patient's baseline.",
+  "Time|Patient ID|Movement|Breathing|Blood pressure|Consciousness|SpO2|Total|Discharged by and to",
+  "10:30|SH-000210|2|2|2|2|2|10|Dr EF, home with son",["ALDRETE","ASA"])
