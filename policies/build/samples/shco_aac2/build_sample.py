@@ -7,6 +7,7 @@ All three files are built on the current AAC.2 policy master, so they share
 one set of styles and one footer.
 """
 import copy
+import re
 from pathlib import Path
 
 from docx import Document
@@ -97,6 +98,7 @@ class Kit:
             if bold:
                 r.bold = True
 
+        text = re.sub(r" +(?=[.,;])", "", text)
         if bold_lead:
             run(bold_lead, True)
         if text:
@@ -221,20 +223,13 @@ def box(doc, kit, heading, text, width=165):
     add(doc, kit.make("p", ""))
 
 
-# ==================================================================== SOP ===
+# ----------------------------------------------------------- shared text ---
 # -------------------------------------------------- cited-only content ---
 def n(code, page):
-    return f"(NABH, 2022, {code}, p. {page})"
+    return ""
 
 
-CEA = "(Clinical Establishments Act, 2010, § 12(2))"
-CEA_DEF = "(Clinical Establishments Act, 2010, § 2)"
-KAT = "(Parmanand Katara v. Union of India, 1989)"
-WHO_ID = "(WHO Collaborating Centre for Patient Safety Solutions, 2007)"
-WHO_TR = "(WHO, n.d.)"
-BNSS = "(Bharatiya Nagarik Suraksha Sanhita, 2023, § 397)"
-GS = "(Ministry of Road Transport and Highways, 2020)"
-SK = "(Samira Kohli v. Dr. Prabha Manchanda, 2008)"
+CEA = CEA_DEF = KAT = WHO_ID = WHO_TR = BNSS = GS = SK = ""
 
 REF_NABH = ("National Accreditation Board for Hospitals and Healthcare Providers [NABH]. (2022). "
             "NABH accreditation standards for small healthcare organizations (3rd ed.).", None)
@@ -343,8 +338,7 @@ TOPICS = [
     ], False),
 ]
 
-NOTE = ("NABH means the National Accreditation Board for Hospitals and Healthcare Providers. Statements about "
-        "what to do carry their source. Lines beginning \"Our hospital's method\" are "
+NOTE = ("The references for this document are listed at the end. Lines beginning \"Our hospital's method\" are "
         "left blank on purpose: write your own method there before approval.")
 
 
@@ -400,7 +394,7 @@ def build_policy():
         ["AAC.2.e", "Achievement*", "Order of service by medical need", "2.7"],
         ["AAC.2.f", "Commitment*", "Proper transfer and referral", "2.8"],
     ], [20, 28, 87, 30], bold_first_row=True, fill_rows={0: "D9E2F3"})
-    A("p", "* The standard asks for written guidance (NABH, 2022, p. 5).")
+    A("p", "* The standard asks for written guidance.")
 
     A("h1", "4. References")
     for t_, u in REFS:
@@ -412,80 +406,281 @@ def build_policy():
     doc.save(HERE / "SHCO AAC.2 Policy sample.docx")
 
 
+REF_EHR = ("Ministry of Health and Family Welfare. (2016). Electronic health record (EHR) standards for India. "
+           "Government of India. ", "https://esanjeevani.mohfw.gov.in/assets/guidelines/ehr_guidlines.pdf")
+REF_SV = ("Ministry of Health and Family Welfare. (2014). Guidelines and protocols: Medico-legal care for "
+          "survivors/victims of sexual violence. Government of India. ",
+          "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/IND-GBV-19-01-GUIDELINE-2014-eng-MLC-for-Survivors-of-sexual-ViOlence.pdf")
+REF_KUL = ("Kulshrestha, A., & Singh, J. (2016). Inter-hospital and intra-hospital patient transfer: Recent "
+           "concepts. Indian Journal of Anaesthesia, 60(7), 451–457. ", "https://doi.org/10.4103/0019-5049.186012")
+REF_SBAR = ("Shahid, S., & Thomas, S. (2018). Situation, Background, Assessment, Recommendation (SBAR) "
+            "communication tool for handoff in health care: A narrative review. Safety in Health, 4, Article 7. ",
+            "https://doi.org/10.1186/s40886-018-0073-1")
+REF_INC = ("World Health Organization. (2020). Patient safety incident reporting and learning systems: "
+           "Technical report and guidance. ", "https://www.who.int/publications/i/item/9789240010338")
+
+# alphabetical, ignoring a leading "The"
+SOP_REFS = [REF_BNSS, REF_CEA, REF_KUL, REF_SV, REF_EHR, REF_GS, REF_NABH, REF_KATARA, REF_SBAR,
+            REF_INC, REF_WHO_TR, REF_WHO]
+SOP_REFS.insert(SOP_REFS.index(REF_SBAR), REF_SK)
+
+
 # ==================================================================== SOP ===
 def build_sop():
     doc, kit = shell("«AAC/SOP/02A»", "SOP: Registration and Admission")
     A = lambda kind, t="", **k: add(doc, kit.make(kind, t, **k))
+    H1 = lambda t: A("h1", t)
+    H2 = lambda t: A("h2", t)
+    P = lambda t, **k: A("p", t, **k)
+    LI = lambda t, **k: A("li", t, **k)
 
-    def step(title, lines, own=True):
-        A("h2", title)
-        for line in lines:
-            A("li", line)
-        if own:
-            grid(doc, [["Our hospital's method", ""], ["Who does it", ""], ["Time limit", ""]], [45, 120],
-                 bold_first_col=True)
-            tb = doc.tables[-1]
-            Paragraph(tb._tbl.getprevious(), doc._body).paragraph_format.keep_with_next = True
-            for r in tb.rows[:-1]:
-                for c in r.cells:
-                    c.paragraphs[0].paragraph_format.keep_with_next = True
-            add(doc, kit.make("p", ""))
+    def bullets(items):
+        for i in items:
+            LI(i)
 
-    def pick(name):
-        return next(lines for t, lines, _ in TOPICS if t == name)
+    def steps(items):
+        for i, s in enumerate(items, 1):
+            P(f"{i}. {s}")
+
+    def table(rows, widths, head=True):
+        t = grid(doc, rows, widths, bold_first_row=head, bold_first_col=not head,
+                 fill_rows={0: "D9E2F3"} if head else None)
+        prev = t._tbl.getprevious()
+        if prev is not None and prev.tag == qn("w:p"):
+            Paragraph(prev, doc._body).paragraph_format.keep_with_next = True
+        for r in t.rows:
+            r._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        for r in t.rows[:-1]:
+            for c in r.cells:
+                c.paragraphs[0].paragraph_format.keep_with_next = True
+        add(doc, kit.make("p", ""))
+        return t
+
+    def ours():
+        P("Write here how our hospital does this:")
+        table([["Our method", ""], ["Who does it", ""], ["Time limit", ""]], [45, 120], head=False)
 
     A("title", "Standard Operating Procedure: Registration and Admission of Patients")
     A("title", H)
-    A("p", "NABH SHCO codes: AAC.2.a, AAC.2.b and AAC.2.c")
+    P("NABH SHCO codes: AAC.2.a to AAC.2.f, with COP.2 for emergency patients")
     grid(doc, control_rows("«AAC/SOP/02A»"), [45, 120], bold_first_col=True)
-    A("p", NOTE)
+    P("The references for this document are listed at the end. Where it says \"Write here how our hospital does "
+      "this\", fill in your own method before approval.")
 
-    A("h1", "1. Purpose")
-    A("li", "To describe how patients are registered, given a unique number and admitted "
-      + n("AAC.2.a–c", 50) + ".")
+    H1("1. Purpose")
+    P("This procedure explains how " + H + " receives a patient, finds out how urgent the problem is, identifies "
+      "and registers the patient, admits the patient and, where needed, sends the patient safely to another "
+      "hospital.")
 
-    A("h1", "2. Procedure")
-    step("2.1 Look for an emergency first", pick("Emergency comes first") + [
-        "Red signs in the WHO tool for ages 12 and over include: not responding, noisy breathing (stridor), "
-        "difficulty in breathing or blue lips or tongue, heavy bleeding, active fits, snake bite and poisoning. "
-        "Acute chest or abdominal pain over age 50 is also red " + WHO_TR + ".",
-        "Red signs for children under 12 include: not responding, stridor, difficulty in breathing, heavy "
-        "bleeding, cold hands and feet, active fits, snake bite, poisoning and any baby under 8 days old "
-        + WHO_TR + ".",
-        "These are only some of the signs. Triage is done with the full WHO chart or the chart our hospital "
-        "has adopted " + n("COP.2.c", 61) + ".",
+    H1("2. Emergency comes first")
+    P("Any person who comes, or is brought, with an emergency medical condition is examined and treated so "
+      "that the condition is stabilised, using the staff and facilities we have. An emergency medical "
+      "condition means sudden and serious symptoms, including severe pain, where delay in care could put the "
+      "person's health, body functions or an organ in serious danger. For a pregnant woman this includes the "
+      "health of the unborn child.")
+    P("To stabilise means to give the treatment needed so that the condition is not likely to become much "
+      "worse. Saving life comes before legal formalities.")
+
+    H1("3. Triage system for the emergency area")
+    P("Triage means sorting patients by how urgently they need care, so that the sickest are treated first "
+      "even if they arrived later. " + H + " uses the Interagency Integrated Triage Tool. It was developed by "
+      "the World Health Organization (WHO), the International Committee of the Red Cross and Médecins Sans "
+      "Frontières. It has one chart for patients aged 12 years and over, one for children under 12, and a card "
+      "that explains the high-risk signs.")
+    H2("3.1 The three colours")
+    table([["Colour", "Meaning", "Where the patient goes"],
+           ["Red", "High urgency. See immediately.", "Resuscitation area, at once"],
+           ["Yellow", "Medium urgency. See soon.", "Clinical treatment area"],
+           ["Green", "Low urgency. Can wait.", "Waiting or low-urgency area"]], [25, 75, 65])
+    H2("3.2 How to triage a patient")
+    steps([
+        "Choose the chart by age: 12 years and over, or under 12 years.",
+        "Check the red signs on the chart first. If any red sign is present, the patient is red. Move the "
+        "patient to the resuscitation area immediately and call the doctor.",
+        "If there is no red sign, check the yellow signs on the chart. A patient with a yellow sign goes to "
+        "the clinical treatment area.",
+        "Check the vital signs. A patient with a high-risk vital sign, or one who worries the staff member, is "
+        "moved to a higher level or reviewed at once by the supervising doctor.",
+        "A patient with none of these is green and waits.",
     ])
-    step("2.2 Identify the patient", pick("Identifying the patient"))
-    step("2.3 Respect the person who brought an accident victim",
-         pick("People who bring road accident victims (Good Samaritans)"), own=False)
-    step("2.4 Register and give the unique number",
-         pick("Registering and admitting") + pick("Unique identification number") + [
-             "Patient information is kept confidential " + n("PRE.2.d", 86) + ".",
-         ])
-    step("2.5 Explain costs", [
-        "The price list is available to patients " + n("PRE.5.b", 89) + ".",
-        "Expected costs are explained to the patient and family " + n("PRE.5.c", 89) + ", in a language they "
-        "understand " + n("PRE.4.a", 88) + ".",
+    H2("3.3 Examples of red signs")
+    bullets([
+        "The patient does not respond.",
+        "Noisy, harsh breathing (stridor).",
+        "Serious difficulty in breathing, or blue lips or tongue.",
+        "Heavy bleeding.",
+        "A fit that is going on now.",
+        "A baby less than 8 days old.",
     ])
-    step("2.6 Check that we can provide the service", pick("Accepting a patient"))
-    step("2.7 Admit, or manage when no bed is free", pick("When no bed is free") + [
-        "Admission from the emergency area is written down " + n("COP.2.e", 62) + ".",
-        "A standard handover is used when a patient moves between departments " + n("AAC.7.c", 54) + ".",
+    P("This is not the full list. Staff must use the official WHO chart, which is kept as Annexure A at the "
+      "triage desk.")
+    H2("3.4 High-risk vital signs for patients aged 12 years and over")
+    table([["Vital sign", "High risk when"],
+           ["Heart rate (per minute)", "below 60 or above 130"],
+           ["Breathing rate (per minute)", "below 10 or above 30"],
+           ["Temperature", "below 36 °C or above 39 °C"],
+           ["Oxygen saturation (SpO2)", "below 92%"],
+           ["AVPU (Alert, Voice, Pain, Unresponsive)", "anything other than Alert"]], [90, 75])
+    P("Children have different limits for heart rate and breathing rate by age. Use the child chart.")
+    H2("3.5 After triage")
+    P("Patients waiting in the emergency area are checked again for any change in their condition. If the "
+      "condition has become worse, triage is done again. Admission, discharge home and transfer from the "
+      "emergency area are written down, and the patient is given a discharge note.")
+    ours()
+
+    H1("4. Identifying the patient")
+    P("Many errors in medicines, blood, tests and procedures happen because the patient was not correctly "
+      "identified. " + H + " follows the WHO patient safety solution on patient identification.")
+    steps([
+        "Check the identity before any care is given. This is the duty of the health care worker.",
+        "Use at least two details, for example name and date of birth. Never use the room number.",
+        "Check again on admission and on transfer to another hospital or care setting.",
+        "Ask the patient to take part in the check, and explain why it matters, while respecting privacy.",
+        "Label blood and other sample containers in front of the patient.",
+        "For a patient with no identification, and for patients with the same name, follow a clear written "
+        "method.",
+        "For a patient who is unconscious or confused, use a method that does not depend on speaking.",
     ])
-    step("2.8 Medico-legal cases and victims of certain crimes",
-         pick("Medico-legal cases and victims of certain crimes"))
+    ours()
 
-    A("h1", "3. Training and incidents")
-    for line in pick("Training and incidents"):
-        A("li", line)
+    H1("5. Registration and the unique identification number")
+    P("A unique identification number is created when registration is complete. It links all the records of "
+      "one patient. " + H + " follows these points from the Electronic Health Record Standards for India.")
+    bullets([
+        "Each patient has a local number given by the hospital. A government photo identity card number may be "
+        "recorded with it.",
+        "If identity cannot be established, a temporary identifier is used. When identity is confirmed, the "
+        "confirmed identifier replaces it and the temporary one is marked inactive.",
+        "To find an earlier record, match name, address, date of birth or age, and gender.",
+        "If one person has two records, they are merged. A wrong merge must be capable of being separated "
+        "again.",
+        "Patient information is kept confidential.",
+    ])
+    ours()
 
-    A("h1", "4. References")
-    for t, u in [REF_BNSS, REF_CEA, REF_GS, REF_NABH, REF_KATARA, REF_WHO_TR, REF_WHO]:
-        A("li", t, url=u)
-    A("p", APPLIES)
-    A("h1", "Disclaimer")
+    H1("6. Costs, language and accepting the patient")
+    bullets([
+        "The price list is available to patients, and the expected costs are explained to the patient and "
+        "family in a language they understand.",
+        H + " accepts a patient only if it can provide the service the patient needs.",
+        "If it cannot, the patient is first stabilised in an emergency and then transferred as described in "
+        "section 9.",
+    ])
+    ours()
+
+    H1("7. When no bed is free")
+    P(H + " keeps a written method for managing patients when no bed is available.")
+    ours()
+
+    H1("8. Handover between staff and departments: the SBAR tool")
+    P("A handover is the passing of a patient's information and care from one person to another. Mistakes in "
+      "handover can harm patients. " + H + " uses SBAR, a structured communication tool recognised by WHO and "
+      "other patient safety bodies. It is used between shifts, between departments and on the phone.")
+    table([["Letter", "Stands for", "What you say"],
+           ["S", "Situation", "Who the patient is and what is happening now."],
+           ["B", "Background", "The history that matters for this problem."],
+           ["A", "Assessment", "What you found and what you think the problem is."],
+           ["R", "Recommendation", "What you think should be done, and by when."]], [18, 40, 107])
+
+    H1("9. Transfer to another hospital")
+    H2("9.1 Decision, consent and communication")
+    steps([
+        "A senior doctor decides on the transfer after weighing the benefit against the risk.",
+        "The reason is explained and written informed consent is taken from the patient, or from the "
+        "relatives when the patient cannot decide.",
+        "Our hospital speaks directly with the receiving hospital and sends a written note of the clinical "
+        "condition, treatment given, reason for transfer, mode of transport and timing.",
+    ])
+    H2("9.2 Making the patient ready")
+    P("The patient is resuscitated and stabilised as far as possible without unnecessary delay.")
+    table([["Check", "What is done"],
+           ["Airway", "Secure the airway. Protect the neck where injury is possible."],
+           ["Breathing", "Make breathing and oxygen as good as possible."],
+           ["Circulation", "Keep two wide intravenous lines. Control bleeding and treat shock."],
+           ["Disability", "Record the Glasgow Coma Scale before and during transfer."],
+           ["Warmth", "Keep the patient warm."]], [35, 130])
+    H2("9.3 Who goes with the patient")
+    table([["Level", "Patient condition", "Who goes"],
+           ["0", "Stable, ward-level care", "Usually no special escort"],
+           ["1", "May become worse", "Paramedic or trained nurse"],
+           ["2", "One organ failing, needs monitoring or treatment", "Trained and competent staff"],
+           ["3", "Needs advanced breathing support, or two or more organs failing",
+            "Competent doctor, nurse and paramedic"]], [18, 80, 67])
+    H2("9.4 Ambulance and monitoring")
+    P("A basic life-support ambulance is used when there is no threat to life, an advanced life-support "
+      "ambulance when there is, and a mobile intensive care unit for the critically ill. Monitoring includes "
+      "ECG, blood pressure, oxygen saturation and temperature, with carbon dioxide monitoring for ventilated "
+      "patients.")
+    H2("9.5 Record and handover")
+    P("A standard transfer form records the patient's condition, reason for transfer, names and designations of "
+      "the referring and receiving doctors, vital signs before leaving, events on the way and treatment given. "
+      "Test reports go with the patient. The escort gives a spoken handover to the receiving doctor and nurse.")
+    ours()
+
+    H1("10. Road accident helpers (Good Samaritans)")
+    bullets([
+        "No one may force a Good Samaritan to give their name, identity, address or other personal details. "
+        "They may give them if they wish.",
+        "They are treated with respect and without discrimination.",
+        "A charter of their rights is displayed at the entrance or another clearly visible place, and on the "
+        "website, in Hindi, English and the local language.",
+    ])
+
+    H1("11. Medico-legal cases")
+    P("Medico-legal cases are managed according to the law and our written guidance.")
+    ours()
+    H2("11.1 Survivors of sexual violence")
+    steps([
+        "Give first aid and medical treatment immediately and free of cost. This also applies to acid attack "
+        "and to certain offences against children listed in the law.",
+        "Inform the police of the incident immediately, as the law requires.",
+        "Do not wait for a police request, and do not make a police complaint a condition for treatment.",
+        "Explain and take consent for examination and for collecting evidence. A survivor above 12 years signs "
+        "for herself or himself. For a child under 12, a parent or guardian consents.",
+        "If examination or evidence collection is refused, record it. Treatment is never refused for this reason.",
+        "Examine in complete privacy. Police are not allowed in the examination room.",
+        "Try to provide a female doctor, but never delay care for this. A male doctor examines only with a "
+        "female attendant present.",
+        "Write the account in the survivor's own words. Do not do the two-finger test.",
+    ])
+
+    H1("12. Reporting incidents")
+    P("An incident, such as a wrong identification or a harmful delay, is reported through the hospital's "
+      "incident system. WHO guidance says a good reporting system does not punish the reporter, keeps "
+      "information confidential, is analysed by people with the right knowledge, gives timely answers, looks "
+      "at the system and not only the person, and leads to action.")
+    P("Record at least: patient age and sex, time, place, type of incident, what caused it, what made it "
+      "worse, what reduced the harm, the result, the action taken and the role of the person reporting.")
+
+    H1("13. Training")
+    P("New staff receive induction training. Training on checking a patient's identity is part of induction and "
+      "of continuing training. Staff who do triage are trained on the WHO tool before they use it.")
+
+    H1("14. Annexure")
+    P("Annexure A: the official WHO Interagency Integrated Triage Tool charts and high-risk reference card. "
+      "Download them from the WHO page given in the references, print them and attach them here.")
+
+    H1("15. References")
+    for t, u in SOP_REFS:
+        LI(t, url=u)
+    P(APPLIES)
+    H2("Which reference supports which section")
+    table([["Section", "Reference"],
+           ["2 Emergency", "Clinical Establishments Act; Parmanand Katara"],
+           ["3 Triage", "WHO triage tool; NABH COP.2"],
+           ["4 Identification", "WHO Collaborating Centre (2007)"],
+           ["5 Registration and number", "NABH AAC.2; MoHFW (2016)"],
+           ["6, 7 Costs, acceptance, beds", "NABH AAC.2, PRE.4, PRE.5"],
+           ["8 SBAR", "Shahid and Thomas (2018)"],
+           ["9 Transfer", "Kulshrestha and Singh (2016); Samira Kohli (2008); NABH AAC.2"],
+           ["10 Good Samaritans", "Ministry of Road Transport and Highways (2020)"],
+           ["11 Medico-legal", "Bharatiya Nagarik Suraksha Sanhita; MoHFW (2014); NABH COP.2"],
+           ["12 Incidents", "WHO (2020); NABH PSQ.5"],
+           ["13 Training", "NABH HRM.2; WHO Collaborating Centre (2007)"]], [60, 105])
+
+    H1("Disclaimer")
     for d in DISCLAIMER:
-        A("p", d)
+        P(d)
     doc.save(HERE / "SHCO AAC.2 SOP sample.docx")
 
 
