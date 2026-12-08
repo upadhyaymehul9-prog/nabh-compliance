@@ -9,6 +9,7 @@ from c456 import P4, S4A, S4B, P5, S5, P6, S6
 from c78 import P7, S7, P8, S8
 from records import R
 import aac2
+import permission
 
 for sub in ("policies", "sops", "records"):
     shutil.rmtree(OUT / sub, ignore_errors=True)
@@ -21,4 +22,5 @@ for s in (S1, S3, S4A, S4B, S5, S6, S7, S8):
 aac2.build()
 for r in R:
     E.record(r)
+permission.add(OUT)
 print({sub: len(list((OUT / sub).glob("*.docx"))) for sub in ("policies", "sops", "records")})

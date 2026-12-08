@@ -27,4 +27,6 @@ for s in (S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13):
     E.sop(s)
 for r in records.R:
     E.record(r)
+import permission
+permission.add(E.OUT)
 print({sub: len(list((E.OUT / sub).glob("*.docx"))) for sub in ("policies", "sops", "records")})

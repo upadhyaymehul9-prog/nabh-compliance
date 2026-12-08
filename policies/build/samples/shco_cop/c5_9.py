@@ -315,8 +315,8 @@ S7 = dict(file="SOP_COP.7.a_to_e_safe_obstetric_care.docx", no="«COP/SOP/07A»"
       ["Third stage", "Active management as ordered by the obstetrician. Check the placenta is complete."],
       ["First hours after birth", "Womb firm, bleeding, pulse, blood pressure every 15 minutes at first, then every "
                                   "30 minutes. Record blood loss."]], [45, 120]),
-      "The partograph is a chart of labour. If the line of progress crosses the alert line, the obstetrician is told "
-      "at once, or the woman is referred. The action line lies four hours to the right of the alert line."]),
+      "The partograph is a chart of labour. It is not printed here. Staff are trained on the chart we use. The "
+      "obstetrician is told at once, or the woman is referred, when it shows slow or abnormal progress."]),
     ("Early warning chart for mothers", [
       "Use a modified early obstetric warning chart for admitted pregnant women and mothers. The adult NEWS2 chart "
       "is not used for them.",
@@ -492,14 +492,11 @@ S9 = dict(file="SOP_COP.9.a_to_e_procedural_sedation.docx", no="«COP/SOP/09A»"
   purpose="To give the steps before, during and after sedation. The monitoring steps follow an American "
           "anaesthesiologists' guideline for moderate sedation. The anaesthetist in charge approves this procedure.",
   sections=[
-    ("Depth of sedation", [("table", [["Level", "How the patient responds"],
-        ["Minimal", "Answers normally."],
-        ["Moderate", "Responds purposefully to words, alone or with a light touch. Breathes without help."],
-        ["Deep", "Responds purposefully only after repeated or painful stimulation. May need help to keep the airway "
-                 "open."]],
-        [30, 135]),
-      "A patient can slip deeper than planned. The team must be able to rescue from the next deeper level. Pulling "
-      "away from pain is not a purposeful response."]),
+    ("Depth of sedation", [
+      "We name three levels, minimal, moderate and deep, as in the American Society of Anesthesiologists' Continuum "
+      "of Depth of Sedation. Its definitions are not printed here. Read them on the page in the references and take "
+      "permission wherever required, before using them.",
+      "A patient can slip deeper than planned. The team must be able to rescue from the next deeper level."]),
     ("Before sedation", [("steps", [
       "Check history, medicines, allergy, earlier sedation or anaesthesia problems and the airway. Examine the "
       "patient.",
@@ -541,8 +538,9 @@ S9 = dict(file="SOP_COP.9.a_to_e_procedural_sedation.docx", no="«COP/SOP/09A»"
       "goes home with a responsible adult, with written advice on food, medicines, activity and an emergency phone "
       "number."]),
   ],
-  refs=["ASA", "ALDRETE"],
-  map=[("Depth of sedation; Before sedation", "American Society of Anesthesiologists Task Force (2018)"),
+  refs=["ASA", "ASADEPTH", "ALDRETE"],
+  map=[("Depth of sedation", "American Society of Anesthesiologists (2024)"),
+       ("Before sedation", "American Society of Anesthesiologists Task Force (2018)"),
        ("People and equipment; Monitoring", "American Society of Anesthesiologists Task Force (2018)"),
        ("If the patient becomes too sleepy", "American Society of Anesthesiologists Task Force (2018)"),
        ("Recovery and discharge", "American Society of Anesthesiologists Task Force (2018); Aldrete (1995)")],

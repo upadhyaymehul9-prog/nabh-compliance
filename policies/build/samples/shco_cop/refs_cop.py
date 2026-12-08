@@ -97,6 +97,9 @@ REF["NCMEC"] = ("National Center for Missing & Exploited Children. (2014). For h
 REF["ASA"] = ("American Society of Anesthesiologists Task Force on Moderate Procedural Sedation and Analgesia. "
     "(2018). Practice guidelines for moderate procedural sedation and analgesia 2018. Anesthesiology, 128(3), "
     "437–479. ", "https://doi.org/10.1097/ALN.0000000000002043")
+REF["ASADEPTH"] = ("American Society of Anesthesiologists. (2024). Statement on continuum of depth of sedation: "
+    "Definition of general anesthesia and levels of sedation/analgesia. ",
+    "https://www.asahq.org/standards-and-practice-parameters/statement-on-continuum-of-depth-of-sedation-definition-of-general-anesthesia-and-levels-of-sedation-analgesia")
 REF["ALDRETE"] = ("Aldrete, J. A. (1995). The post-anesthesia recovery score revisited. Journal of Clinical "
     "Anesthesia, 7(1), 89–91. ",
     "https://doi.org/10.1016/0952-8180(94)00001-k")

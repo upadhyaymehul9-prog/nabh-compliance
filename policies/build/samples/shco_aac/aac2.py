@@ -108,20 +108,10 @@ def _sop(file, no, short, title, codes, keep, fill):
     n = len(keep) + 2
     if file == "SOP_AAC.2.f_transfer_referral.docx":
         A("h1", f"{n}. Glasgow Coma Scale (GCS)")
-        A("p", "The GCS shows how awake a patient is. Check three things, score the best response seen in each, "
-               "and add the scores. The total is from 3 (lowest) to 15 (fully alert).")
-        table([["Score", "Eye opening", "Speech", "Movement"],
-               ["6", "-", "-", "Obeys a two-part request"],
-               ["5", "-", "Knows name, place and date", "Hand reaches above the collar bone to the pressure"],
-               ["4", "Opens on own", "Talks but confused", "Bends the elbow quickly, in a normal way"],
-               ["3", "Opens to voice", "Single words", "Bends the elbow in a clearly abnormal way"],
-               ["2", "Opens to pressure", "Only sounds", "Straightens the arm at the elbow"],
-               ["1", "Does not open", "No sound", "No movement"]], [18, 35, 45, 67])
-        A("li", "Ask or call first. If there is no response, press on a finger tip, the shoulder muscle or the ridge "
-                "above the eye.")
-        A("li", "If a part cannot be tested, for example the eye is swollen shut or a breathing tube stops speech, "
-                "write NT (not testable) for that part.")
-        A("li", "Write each part separately, for example E3 V4 M5. Tell the doctor at once if any score falls.")
+        A("p", "The GCS shows how awake a patient is. It is not printed here. Read it on the owner's page in the "
+               "references and take permission wherever required, before using it.")
+        A("li", "Staff who use it are trained on it first.")
+        A("li", "Record it before and during transfer. Tell the doctor at once if the score falls.")
         n += 1
     A("h2", "Records to fill")
     for line in RECORDS[file]:
