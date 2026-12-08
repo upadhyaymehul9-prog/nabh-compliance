@@ -148,7 +148,9 @@ S3 = dict(file="SOP_AAC.3.a_initial_assessment.docx", no="«AAC/SOP/03A»", shor
         "Write the working diagnosis.",
         "A registered doctor decides the next step: out-patient treatment, tests, admission, or transfer or "
         "referral.",
-        "Write the date and time, and sign with your name."])]),
+        "Write the date and time, and sign with your name."]),
+      "A sample of records is checked for completeness and time taken (AAC.3 Record 01). Gaps are recorded and "
+      "acted on (AAC.3 Record 02)."]),
     ("The care plan", [
       ("steps", [
         "List the patient's main problems.",
@@ -183,7 +185,8 @@ S3 = dict(file="SOP_AAC.3.a_initial_assessment.docx", no="«AAC/SOP/03A»", shor
       ("steps", [
         "Find out why, and explain what could happen without the assessment.",
         "Record what was refused, what you explained, the date and time, and take a signature where possible.",
-        "Tell the senior doctor if the refusal puts the patient in danger."])]),
+        "Tell the senior doctor if the refusal puts the patient in danger.",
+        "Enter the refusal in AAC.3 Record 02."])]),
   ],
   refs=["H1", "H2", "IITT", "NEWS2", "WHOID"],
   map=[("2 First assessment", "MoHFW (n.d.-a, n.d.-b); WHO Collaborating Centre (2007); WHO (n.d.)"),

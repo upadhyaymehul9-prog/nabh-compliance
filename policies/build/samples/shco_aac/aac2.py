@@ -40,6 +40,16 @@ SPLIT = [
 ]
 
 
+RECORDS = {
+    "SOP_AAC.2.a_registration_admission.docx": [
+        "Registration and admission: AAC.2 Record 01.", "Unidentified patient: AAC.2 Record 02.",
+        "Check for duplicate ID numbers: AAC.2 Record 03.", "Patient not accepted: AAC.2 Record 04."],
+    "SOP_AAC.2.d_e_bed_availability_and_prioritization.docx": [
+        "No bed available: AAC.2 Record 05.", "Triage and priority: AAC.2 Record 06."],
+    "SOP_AAC.2.f_transfer_referral.docx": ["Every transfer or referral: AAC.2 Record 07."],
+}
+
+
 def build():
     import shutil
     shutil.copy(SAMPLE / "SHCO AAC.2 Policy sample.docx", OUT / "policies" / "AAC.2_v2_master.docx")
@@ -96,6 +106,9 @@ def _sop(file, no, short, title, codes, keep, fill):
             B.add(doc, clone)
         used.append(old)
     n = len(keep) + 2
+    A("h2", "Records to fill")
+    for line in RECORDS[file]:
+        A("li", line)
     A("h1", f"{n}. Training and incidents")
     A("li", "New staff are trained in this procedure when they join, and staff are trained again as part of "
             "continuing training. Staff who do triage are trained on the triage tool before they use it."
