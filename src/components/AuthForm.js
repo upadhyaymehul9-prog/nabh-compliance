@@ -43,7 +43,7 @@ export default function AuthForm({ onLogin, initialError, variant = "page", onBa
         await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ access_key: "2aaadfc3-c669-4b2b-92b8-6d6bee4faee1", subject: "New AccredReady Signup", name: "New User", email, message: `New signup:\nEmail: ${email}${whatsapp.trim() ? `\nWhatsApp: ${whatsapp.trim()}` : ""}`, }) });
         if (data.session) onLogin(data.user); else { setMsg("Account created. You can now sign in."); setMode("login"); }
       }
-      else if (mode === "reset") { if (!email.trim()) throw new Error("Enter your email address first."); const { error: err } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: "https://accredready.in" }); if (err) throw err; setMsg("Password reset email sent! Check your inbox."); setMode("login"); }
+      else if (mode === "reset") { if (!email.trim()) throw new Error("Enter your email address first."); const { error: err } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: "https://accredready.in" }); if (err) throw err; setMsg("Password reset email sent! Check your inbox and spam folder."); setMode("login"); }
     } catch (e) { setError(e.message); }
     setLoading(false);
   };
