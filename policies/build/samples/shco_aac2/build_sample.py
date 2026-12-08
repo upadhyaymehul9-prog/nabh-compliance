@@ -327,7 +327,7 @@ TOPICS = [
         + WHO_ID + ".",
     ], True),
     ("Medico-legal cases and victims of certain crimes", [
-        "Medico-legal cases are managed according to the law and our written guidance " + n("COP.2.b", 61) + ".",
+        "Rules for medico-legal cases may differ from State to State. We check the rules of our State and follow them.",
         "For victims of rape and certain other sexual offences, acid attack, and certain offences against "
         "children listed in the law, we give first aid or medical treatment immediately and free of cost "
         + BNSS + ".",
@@ -675,7 +675,7 @@ def build_sop():
     ])
 
     H1("11. Medico-legal cases")
-    P("Medico-legal cases are managed according to the law and our written guidance.")
+    P("Rules for medico-legal cases may differ from State to State. Check the rules of your State and follow them.")
     H2("11.1 Survivors of sexual violence")
     steps([
         "Give first aid and medical treatment immediately and free of cost. This also applies to acid attack "
