@@ -7628,15 +7628,15 @@ function ProfileScreen({ user, context, onContextUpdate }) {
           <div style={{display:"grid",gap:10}}>
             <div>
               <div style={{fontSize:11,color:T.muted,marginBottom:4}}>CURRENT PASSWORD</div>
-              <input type="password" value={pwCurrent} onChange={e=>setPwCurrent(e.target.value)} autoComplete="current-password" style={{width:"100%",padding:"8px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:14}}/>
+              <input type="password" value={pwCurrent} onChange={e=>setPwCurrent(e.target.value)} autoComplete="current-password" style={{width:"100%",padding:"8px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:14,boxSizing:"border-box"}}/>
             </div>
             <div>
               <div style={{fontSize:11,color:T.muted,marginBottom:4}}>NEW PASSWORD (min 6 characters)</div>
-              <input type="password" value={pwNew} onChange={e=>setPwNew(e.target.value)} autoComplete="new-password" style={{width:"100%",padding:"8px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:14}}/>
+              <input type="password" value={pwNew} onChange={e=>setPwNew(e.target.value)} autoComplete="new-password" style={{width:"100%",padding:"8px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:14,boxSizing:"border-box"}}/>
             </div>
             <div>
               <div style={{fontSize:11,color:T.muted,marginBottom:4}}>CONFIRM NEW PASSWORD</div>
-              <input type="password" value={pwConfirm} onChange={e=>setPwConfirm(e.target.value)} autoComplete="new-password" style={{width:"100%",padding:"8px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:14}}/>
+              <input type="password" value={pwConfirm} onChange={e=>setPwConfirm(e.target.value)} autoComplete="new-password" style={{width:"100%",padding:"8px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:14,boxSizing:"border-box"}}/>
             </div>
             <button onClick={changePassword} disabled={pwBusy} style={{padding:"9px 16px",borderRadius:8,border:`1px solid ${T.gold}40`,background:T.goldD,color:T.gold,fontSize:13,fontWeight:700,cursor:pwBusy?"not-allowed":"pointer",opacity:pwBusy?0.5:1,marginTop:4}}>{pwBusy?"Updating…":"Update Password"}</button>
             <div style={{fontSize:11,color:T.muted,lineHeight:1.5,marginTop:2}}>You will stay signed in after change. Use the new password next time you sign in on any device.</div>
@@ -7711,11 +7711,11 @@ function RecoveryScreen({ user, onDone }) {
             <div style={{display:"grid",gap:12}}>
               <div>
                 <div style={{fontSize:11,color:T.muted,marginBottom:5,letterSpacing:1}}>NEW PASSWORD (min 6 characters)</div>
-                <input type="password" value={pwNew} onChange={e=>setPwNew(e.target.value)} autoFocus autoComplete="new-password" style={{width:"100%",padding:"9px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:15}}/>
+                <input type="password" value={pwNew} onChange={e=>setPwNew(e.target.value)} autoFocus autoComplete="new-password" style={{width:"100%",padding:"9px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:15,boxSizing:"border-box"}}/>
               </div>
               <div>
                 <div style={{fontSize:11,color:T.muted,marginBottom:5,letterSpacing:1}}>CONFIRM NEW PASSWORD</div>
-                <input type="password" value={pwConfirm} onChange={e=>setPwConfirm(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")submit();}} autoComplete="new-password" style={{width:"100%",padding:"9px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:15}}/>
+                <input type="password" value={pwConfirm} onChange={e=>setPwConfirm(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")submit();}} autoComplete="new-password" style={{width:"100%",padding:"9px 12px",borderRadius:8,border:`1px solid ${T.border}`,background:T.panel2,color:T.text,fontSize:15,boxSizing:"border-box"}}/>
               </div>
 
               {err&&<div style={{padding:"8px 12px",background:T.redD,border:`1px solid ${T.red}40`,borderRadius:7,color:T.red,fontSize:13}}>⚠️ {err}</div>}

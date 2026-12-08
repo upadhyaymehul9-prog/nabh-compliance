@@ -84,16 +84,16 @@ export default function AuthForm({ onLogin, initialError, variant = "page", onBa
         </div>
       )}
       <div style={{ marginBottom: 14 }}>
-        <div style={lbl}>Email</div>
-        <input value={email} onChange={e => setEmail(e.target.value)} placeholder="admin@hospital.com" type="email" style={inp} />
+        <label htmlFor="auth-email" style={{ ...lbl, display: "block" }}>Email</label>
+        <input value={email} onChange={e => setEmail(e.target.value)} placeholder="admin@hospital.com" type="email" id="auth-email" name="email" autoComplete="username" style={inp} />
       </div>
       {mode === "signup" && <div style={{ marginBottom: 14 }}>
-        <div style={lbl}>WhatsApp number (optional)</div>
-        <input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="+91 98765 43210" type="tel" style={inp} />
+        <label htmlFor="auth-whatsapp" style={{ ...lbl, display: "block" }}>WhatsApp number (optional)</label>
+        <input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="+91 98765 43210" type="tel" id="auth-whatsapp" name="tel" autoComplete="tel" style={inp} />
       </div>}
       {mode !== "reset" && <div style={{ marginBottom: 20 }}>
-        <div style={lbl}>Password</div>
-        <input value={pass} onChange={e => setPass(e.target.value)} placeholder="••••••••" type="password" onKeyDown={e => e.key === "Enter" && handle()} style={inp} />
+        <label htmlFor="auth-password" style={{ ...lbl, display: "block" }}>Password</label>
+        <input value={pass} onChange={e => setPass(e.target.value)} placeholder="••••••••" type="password" id="auth-password" name="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} onKeyDown={e => e.key === "Enter" && handle()} style={inp} />
       </div>}
       {mode === "reset" && <div style={{ marginBottom: 20, fontSize: 13, color: HP.muted, lineHeight: 1.6 }}>Enter your email above and we'll send you a password reset link.</div>}
       {mode === "login" && <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "8px 0 16px" }}>
@@ -212,9 +212,9 @@ function ContactModal({ onClose }) {
         {success && <div style={{ color: HP.green, fontSize: 15, padding: 14, background: HP.greenBg, borderRadius: 10, marginBottom: 16 }}>Thank you! We'll get back to you soon.</div>}
         {err && <div style={{ color: HP.red, fontSize: 14, padding: 12, background: HP.redBg, borderRadius: 10, marginBottom: 16 }}>Something went wrong, please try again.</div>}
         <form onSubmit={submit}>
-          <div style={{ marginBottom: 14 }}><label style={lbl}>Name *</label><input type="text" required value={name} onChange={e => setName(e.target.value)} style={inp} /></div>
-          <div style={{ marginBottom: 14 }}><label style={lbl}>Email *</label><input type="email" required value={email} onChange={e => setEmail(e.target.value)} style={inp} /></div>
-          <div style={{ marginBottom: 14 }}><label style={lbl}>Mobile *</label><input type="tel" required value={phone} onChange={e => setPhone(e.target.value)} style={inp} /></div>
+          <div style={{ marginBottom: 14 }}><label style={lbl}>Name *</label><input type="text" required autoComplete="name" value={name} onChange={e => setName(e.target.value)} style={inp} /></div>
+          <div style={{ marginBottom: 14 }}><label style={lbl}>Email *</label><input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} style={inp} /></div>
+          <div style={{ marginBottom: 14 }}><label style={lbl}>Mobile *</label><input type="tel" required autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} style={inp} /></div>
           <div style={{ marginBottom: 18 }}><label style={lbl}>Message *</label><textarea required rows={4} value={message} onChange={e => setMessage(e.target.value)} style={{ ...inp, resize: "vertical" }} /></div>
           <button type="submit" disabled={loading} style={{ width: "100%", padding: 12, background: HP.brand, border: "none", borderRadius: 10, color: HP.white, fontSize: 15, fontWeight: 600, cursor: "pointer", opacity: loading ? 0.7 : 1, fontFamily: "Figtree,inherit" }}>{loading ? "Sending…" : "Send Message"}</button>
         </form>
