@@ -84,6 +84,7 @@ No drafting notes inside any file.
 3. Check chapter name, chapter number (AAC is chapter 1), objective element codes and record numbers.
 4. Check policy, SOP and record against each other.
 5. Test every reference link (see section 5).
+6. Check every score or scale table (each row, point and cut-off) against its original. If the original cannot be opened, check it against a second, independent copy. Never trust one copy: a printed table can miss rows. Tell Mk which tables were checked only against copies.
 
 ## 9. Saving and publishing
 

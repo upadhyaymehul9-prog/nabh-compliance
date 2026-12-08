@@ -316,7 +316,7 @@ x(12,4,"pressure_ulcer_risk_identification_management_record","Pressure Ulcer Ri
 x(12,5,"dvt_vte_risk_identification_management_record","Clot (VTE) Risk Record","COP.12.e",
   "Padua for medical, Caprini for surgical patients.",
   "Date|Patient ID|Score used and total|Bleeding risk|Mechanical method|Medicine ordered (Yes / No)|Leg or chest signs|Doctor",
-  "08-08-2026|SH-000230|Padua 5|Low|Stockings|Yes|None|Dr AB",["PADUA","VTE"])
+  "08-08-2026|SH-000230|Padua 5|Low|Stockings|Yes|None|Dr AB",["PADUA","CAPRINI","VTE"])
 x(12,6,"restraint_order_episode_record","Restraint Order and Monitoring","COP.12.f",
   "One sheet for each episode. Observe every 15 minutes; write further rows overleaf.",
   "Patient ID|Mental illness (Yes / No)|Reason and other ways tried|Type, start, end time|Authorised by|Family or representative told (time)|Observations|Stopped (time), injury",
@@ -329,7 +329,7 @@ x(13,1,"pain_assessment_record","Pain Assessment Record","COP.13.a",
 x(13,2,"pain_titration_record","Pain Treatment and Response","COP.13.b",
   "Response to each measure and what was changed.",
   "Time given|Patient ID|Medicine or measure|Score before|Recheck time|Score after|Side effects|Change and by whom",
-  "09:15|SH-000240|As prescribed|7|10:15|3|None|Continue, Dr AB",["WHOPAIN"])
+  "09:15|SH-000240|As prescribed|7|10:15|3|None|Continue, Dr AB",["PAINRX"])
 x(13,3,"rehabilitation_scope_alignment_record","Rehabilitation Scope Review","COP.13.c",
   "What we offer and where we refer.",
   "Review date|Services offered|Patient groups|Hours|Referral place for others|Barrier-free access checked|Confirmed by",
@@ -341,7 +341,7 @@ x(13,4,"collaborative_rehabilitation_plan_record","Rehabilitation Plan","COP.13.
 x(13,5,"nutritional_risk_screening_assessment_record","Nutrition Screening Record (NRS-2002)","COP.13.e",
   "Total of 3 or more means at risk.",
   "Screen date|Patient ID|Nutrition score|Illness score|Age point|Total|If at risk, assessment and plan|By",
-  "09-08-2026|SH-000241|2|2|1|5|Dietitian review, high protein|XY",["NRS"])
+  "09-08-2026|SH-000241|2|2|1|5|Dietitian review, high protein|XY",["NRS","KONDRUP"])
 x(13,6,"therapeutic_diet_plan_provision_record","Therapeutic Diet Record","COP.13.f",
   "Diet ordered, sent to the kitchen and received.",
   "Date|Patient ID|Diet ordered by|Diet type|Slip sent to kitchen (time)|Reached patient (nurse)|Eaten or refused|Action",

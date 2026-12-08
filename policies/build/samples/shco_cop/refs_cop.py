@@ -114,19 +114,19 @@ REF["ISAFAST"] = ("Dongare, P. A., Bhaskar, S. B., Harsoor, S. S., Garg, R., Kan
     "Gupta, S., Pandya, S. T., Keshavan, V. H., . . . Malhotra, N. (2020). Perioperative fasting and feeding in adults, "
     "obstetric, paediatric and bariatric population: Practice guidelines from the Indian Society of "
     "Anaesthesiologists. Indian Journal of Anaesthesia, 64(7), 556–584. ", _PMC + "PMC7413358/")
-REF["KOHLI"] = ("Samira Kohli v. Dr. Prabha Manchanda, (2008) 2 SCC 1 (India). ",
+REF["KOHLI"] = ("Samira Kohli v. Dr. Prabha Manchanda, (2008) 2 SCC 1 (India). [Paragraph 32, page 16 of the court copy.] ",
     "https://api.sci.gov.in/jonew/judis/30116.pdf")
 REF["WHOSSC"] = ("World Health Organization. (2009). Implementation manual: WHO surgical safety checklist 2009. ",
     "https://www.who.int/publications/i/item/9789241598590")
-REF["THOA"] = ("The Transplantation of Human Organs and Tissues Act, No. 42 of 1994 (India), §§ 3(1A), 14, 18, 19. ",
+REF["THOA"] = ("The Transplantation of Human Organs and Tissues Act, No. 42 of 1994 (India), §§ 3(1A), 14, 18, 19. [Pages 3, 11 and 14.] ",
     "https://aangdaan.delhi.gov.in/storage/act_and_rules/1758181246_act_and_rules_2.pdf")
 REF["THOR"] = ("Transplantation of Human Organs and Tissues Rules, 2014, r. 5 (India). ",
     "https://nuhospitals.com/wp-content/uploads/2017/11/Gazette-Notification-2.pdf")
 REF["VTE"] = ("National Academy of Medical Sciences (India). (2024). NAMS task force report on venous "
-    "thromboembolism. Annals of the National Academy of Medical Sciences (India), 60(1). ",
+    "thromboembolism. Annals of the National Academy of Medical Sciences (India), 60(1). [Pages 41–42 and 52–54.] ",
     "https://nams-india.in/anams/2024/NAMS%20task%20force%20report%20on%20Venous%20thromboembolism.pdf")
-REF["NG158"] = ("National Institute for Health and Care Excellence. (2020). Venous thromboembolic diseases: Diagnosis, "
-    "management and thrombophilia testing (NICE Guideline NG158). ", "https://www.nice.org.uk/guidance/ng158")
+REF["NHSPE"] = ("National Health Service. (n.d.). Pulmonary embolism. ",
+    "https://www.nhs.uk/conditions/pulmonary-embolism/")
 REF["MORSE"] = ("Morse, J. M., Morse, R. M., & Tylko, S. J. (1989). Development of a scale to identify the fall-prone "
     "patient. Canadian Journal on Aging, 8(4), 366–377. [Items as on the US Veterans Affairs pocket card.] ",
     "https://patientsafety.va.gov/patientsafety/docs/fallsToolkit/morse_falls_pocket_card.pdf")
@@ -134,15 +134,17 @@ REF["AHRQPU"] = ("Berlowitz, D., VanDeusen Lukas, C., Parker, V., Niederhauser, 
     "Zulkowski, K. (n.d.). Preventing pressure ulcers in hospitals: A toolkit for improving quality of care. Agency "
     "for Healthcare Research and Quality. ",
     "https://www.ahrq.gov/patient-safety/settings/hospital/resource/pressureulcer/tool/index.html")
-REF["MHCA"] = ("The Mental Healthcare Act, No. 10 of 2017 (India), § 97. ",
-    "https://www.advocatekhoj.com/library/bareacts/mentalhealthcare/97.php")
+REF["MHCA"] = ("The Mental Healthcare Act, No. 10 of 2017 (India), § 97. [Page 40.] ",
+    "https://qps.nhsrcindia.org/sites/default/files/2022-01/THE%20MENTAL%20HEALTHCARE%20ACT%2C%202017.pdf")
 REF["RAVEESH"] = ("Raveesh, B. N., & Lepping, P. (2019). Restraint guidelines for mental health services in India. "
     "Indian Journal of Psychiatry, 61(Suppl. 4), S698–S705. ", _PMC + "PMC6482694/")
 REF["ISSP"] = ("Chatterjee, A., Thota, R. S., Ramanjulu, R., Ahmed, A., Bhattacharya, D., Salins, N., Jain, P., & "
     "Bhatnagar, S. (2020). Indian Society for Study of Pain, Cancer Pain Special Interest Group guidelines, for the "
     "diagnosis and assessment of cancer pain. Indian Journal of Palliative Care, 26(2), 164–172. ", _PMC + "PMC7444567/")
-REF["WHOPAIN"] = ("World Health Organization. (2018). WHO guidelines for the pharmacological and radiotherapeutic "
-    "management of cancer pain in adults and adolescents. ", "https://www.who.int/publications/i/item/9789241550390")
+REF["PAINRX"] = ("Thota, R. S., Ramanjulu, R., Ahmed, A., Jain, P., Salins, N., Bhatnagar, S., Chatterjee, A., & "
+    "Bhattacharya, D. (2020). Indian Society for Study of Pain, Cancer Pain Special Interest Group guidelines on "
+    "pharmacological management of cancer pain (Part II). Indian Journal of Palliative Care, 26(2), 180–190. ",
+    _PMC + "PMC7444569/")
 REF["FLACC"] = ("Merkel, S. I., Voepel-Lewis, T., Shayevitz, J. R., & Malviya, S. (1997). The FLACC: A behavioral scale "
     "for scoring postoperative pain in young children. Pediatric Nursing, 23(3), 293–297. [Score table as printed in "
     "an open-access article.] ", _PMC + "PMC10562074/table/t1-kja-22681/")
@@ -153,9 +155,15 @@ REF["WHOREHAB"] = ("World Health Organization. (n.d.). Rehabilitation [Fact shee
 REF["NRS"] = ("Narayan, S. K., Gudivada, K. K., & Krishna, B. (2020). Assessment of nutritional status in the critically "
     "ill. Indian Journal of Critical Care Medicine, 24(Suppl. 4), S152–S156. ", _PMC + "PMC7724950/")
 REF["KITCHEN"] = ("Ministry of Health and Family Welfare. (2022). Guidelines for modern kitchen and dietary services. "
-    "Government of India. ",
+    "Government of India. [Pages 6–7, 10, 12–13, 29 and 39–40.] ",
     "https://nhsrcindia.org/sites/default/files/Guidelines%20for%20Modern%20Kitchen%20and%20Diatery%20Services.pdf")
 REF["PADUA"] = ("Barbar, S., Noventa, F., Rossetto, V., Ferrari, A., Brandolin, B., Perlati, M., De Bon, E., Tormene, D., "
     "Pagnan, A., & Prandoni, P. (2010). A risk assessment model for the identification of hospitalized medical "
     "patients at risk for venous thromboembolism: The Padua Prediction Score. Journal of Thrombosis and Haemostasis, "
     "8(11), 2450–2457. ", "https://doi.org/10.1111/j.1538-7836.2010.04044.x")
+REF["CAPRINI"] = ("Tsaplin, S., Schastlivtsev, I., Zhuravlev, S., Barinov, V., Lobastov, K., & Caprini, J. A. (2021). The "
+    "original and modified Caprini score equally predicts venous thromboembolism in COVID-19 patients. Journal of "
+    "Vascular Surgery: Venous and Lymphatic Disorders, 9(6), 1371–1381.e4. [Table I prints the score.] ",
+    _PMC + "PMC7965848/")
+REF["KONDRUP"] = ("Kondrup, J., Allison, S. P., Elia, M., Vellas, B., & Plauth, M. (2003). ESPEN guidelines for nutrition "
+    "screening 2002. Clinical Nutrition, 22(4), 415–421. ", "https://doi.org/10.1016/S0261-5614(03)00098-0")

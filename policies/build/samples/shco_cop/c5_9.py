@@ -327,6 +327,7 @@ S7 = dict(file="SOP_COP.7.a_to_e_safe_obstetric_care.docx", no="«COP/SOP/07A»"
         ["Systolic BP (mm Hg)", "90–100 or 150–160", "Below 90 or above 160"],
         ["Diastolic BP (mm Hg)", "90–100", "Above 100"],
         ["Heart rate a minute", "40–50 or 100–120", "Below 40 or above 120"],
+        ["Pain score (0 to 3)", "2 or 3", "–"],
         ["Response", "Responds to voice", "Only to pain, or none"]], [65, 50, 50]),
       "One red, or two yellows, means a doctor must assess the woman now."]),
     ("Newborn care at birth", [("steps", [
@@ -430,12 +431,12 @@ S8 = dict(file="SOP_COP.8.a_to_f_paediatric_neonatal_services.docx", no="«COP/S
       "Add the three parts.",
       ("table", [["Score", "Behaviour", "Circulation", "Breathing"],
         ["0", "Playing, normal", "Pink; refill 1–2 seconds", "Normal, no recession"],
-        ["1", "Sleeping", "Pale, or refill 3 seconds", "10 above normal, extra muscles, or oxygen 30% or 4 L/min"],
+        ["1", "Sleeping", "Pale, or refill 3 seconds", "10 above normal, extra muscles, or oxygen 30% or 4 L/min or more"],
         ["2", "Irritable", "Grey, refill 4 seconds, or heart rate 20 above normal",
-         "More than 20 above normal with recession, or oxygen 40% or 6 L/min"],
+         "More than 20 above normal with recession or tracheal tug (pull at the throat), or oxygen 40% or 6 L/min or more"],
         ["3", "Very sleepy, confused, or less response to pain",
-         "Grey and mottled, refill 5 seconds, heart rate 30 above normal or very slow",
-         "5 below normal with recession or grunting, or oxygen 50% or 8 L/min"]], [15, 40, 50, 60]),
+         "Grey and mottled, refill 5 seconds or more, heart rate 30 above normal or very slow",
+         "5 below normal with recession, tracheal tug or grunting, or oxygen 50% or 8 L/min or more"]], [15, 40, 50, 60]),
       "Add 2 points for nebuliser every 15 minutes or continued vomiting after surgery. The hospital sets the score "
       "at which a doctor is called. Call a doctor for any worry, whatever the score."]),
     ("Preventing abduction", [
