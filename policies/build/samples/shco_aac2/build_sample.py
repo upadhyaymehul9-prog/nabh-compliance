@@ -238,6 +238,10 @@ REF_GS = ("Ministry of Road Transport and Highways. (2020, October 1). Rules pub
           "Good Samaritans. Press Information Bureau. ", "https://pib.gov.in/PressReleasePage.aspx?PRID=1660551")
 REF_SK = ("Samira Kohli v. Dr. Prabha Manchanda, (2008) 2 SCC 1 (India). ", "https://api.sci.gov.in/jonew/judis/30116.pdf")
 REF_WHO_TR = ("World Health Organization. (n.d.). Interagency Integrated Triage Tool. ", "https://www.who.int/tools/triage")
+REF_KUL = ("Kulshrestha, A., & Singh, J. (2016). Inter-hospital and intra-hospital patient transfer: Recent "
+           "concepts. Indian Journal of Anaesthesia, 60(7), 451–457. ", "https://doi.org/10.4103/0019-5049.186012")
+REF_PB = ("Paschim Banga Khet Mazdoor Samity v. State of West Bengal, (1996) 4 SCC 37 (India). ",
+          "https://api.sci.gov.in/jonew/judis/15597.pdf")
 REF_CEA_H1 = ("Ministry of Health and Family Welfare. (n.d.-a). Clinical Establishment Act standards for hospital "
               "(Level 1A & 1B) (Standard No. CEA/Hospital-001). Government of India. ",
               "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2022-06/147.pdf")
@@ -245,7 +249,7 @@ REF_CEA_H2 = ("Ministry of Health and Family Welfare. (n.d.-b). Clinical Establi
               "(Level 2) (Standard No. CEA/Hospital-002). Government of India. ",
               "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2022-06/885.pdf")
 # alphabetical, ignoring a leading "The"
-REFS = [REF_BNSS, REF_CEA, REF_CEA_H1, REF_CEA_H2, REF_GS, REF_NABH, REF_KATARA, REF_SK, REF_WHO_TR, REF_WHO]
+REFS = [REF_BNSS, REF_CEA, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_GS, REF_NABH, REF_KATARA, REF_PB, REF_SK, REF_WHO_TR, REF_WHO]
 
 OWN = "Our hospital's method:  " + BLANK + BLANK + BLANK
 
@@ -290,6 +294,8 @@ TOPICS = [
         "When no bed is free, we refer the patient to another hospital.",
         "We send the clinical information or notes with the patient.",
         "We arrange safe transport for the patient.",
+        "We speak with the receiving hospital before we move the patient.",
+        "We write the date, time and the place where we sent the patient.",
         "In an emergency, we first give the treatment needed to stabilise the patient.",
     ], True),
     ("Who is seen first", [
@@ -426,8 +432,6 @@ REF_EHR = ("Ministry of Health and Family Welfare. (2016). Electronic health rec
 REF_SV = ("Ministry of Health and Family Welfare. (2014). Guidelines and protocols: Medico-legal care for "
           "survivors/victims of sexual violence. Government of India. ",
           "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/IND-GBV-19-01-GUIDELINE-2014-eng-MLC-for-Survivors-of-sexual-ViOlence.pdf")
-REF_KUL = ("Kulshrestha, A., & Singh, J. (2016). Inter-hospital and intra-hospital patient transfer: Recent "
-           "concepts. Indian Journal of Anaesthesia, 60(7), 451–457. ", "https://doi.org/10.4103/0019-5049.186012")
 REF_SBAR = ("Shahid, S., & Thomas, S. (2018). Situation, Background, Assessment, Recommendation (SBAR) "
             "communication tool for handoff in health care: A narrative review. Safety in Health, 4, Article 7. ",
             "https://doi.org/10.1186/s40886-018-0073-1")
@@ -435,7 +439,7 @@ REF_INC = ("World Health Organization. (2020). Patient safety incident reporting
            "Technical report and guidance. ", "https://www.who.int/publications/i/item/9789240010338")
 
 # alphabetical, ignoring a leading "The"
-SOP_REFS = [REF_BNSS, REF_CEA, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_SV, REF_EHR, REF_GS, REF_NABH, REF_KATARA, REF_SBAR,
+SOP_REFS = [REF_BNSS, REF_CEA, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_SV, REF_EHR, REF_GS, REF_NABH, REF_KATARA, REF_PB, REF_SBAR,
             REF_INC, REF_WHO_TR, REF_WHO]
 SOP_REFS.insert(SOP_REFS.index(REF_SBAR), REF_SK)
 
@@ -600,6 +604,8 @@ def build_sop():
         "A doctor refers the patient to another hospital.",
         "Send the clinical information or notes with the patient.",
         "Arrange safe transport.",
+        "Speak with the receiving hospital before moving the patient.",
+        "Write the date, time and the place where the patient was sent.",
         "Move the patient as described in section 9 (decision, consent, talking to the receiving hospital, "
         "making the patient ready, escort and handover).",
     ])
@@ -704,7 +710,7 @@ def build_sop():
            ["4 Identification", "WHO Collaborating Centre (2007)"],
            ["5 Registration and admission", "NABH AAC.2; MoHFW (2016); MoHFW (n.d.-a, n.d.-b)"],
            ["6 Costs and acceptance", "NABH AAC.2, PRE.4, PRE.5; MoHFW (n.d.-a, n.d.-b)"],
-           ["7 No free bed", "NABH AAC.2; MoHFW (n.d.-a, n.d.-b); Kulshrestha and Singh (2016)"],
+           ["7 No free bed", "NABH AAC.2; MoHFW (n.d.-a, n.d.-b); Kulshrestha and Singh (2016); Paschim Banga (1996)"],
            ["8 SBAR", "Shahid and Thomas (2018)"],
            ["9 Transfer", "Kulshrestha and Singh (2016); Samira Kohli (2008); NABH AAC.2"],
            ["10 Good Samaritans", "Ministry of Road Transport and Highways (2020)"],
