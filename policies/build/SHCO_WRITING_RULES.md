@@ -99,6 +99,6 @@ In easy English: what was done, which sources are only good practice, what a doc
 ## Still open on the AAC.2 sample
 
 1. Medico-legal cases: Mk decided (8 Dec 2026) not to write detailed steps. Write only that rules may differ by State and must be checked.
-2. No written method for two patients with the same name.
+2. Done (8 Dec 2026): same name method written. Brought dead follows State rules.
 3. Triage: whether to use the AIIMS Triage Protocol for age 14 and above, with the WHO chart for children.
 4. Whether to add India's National Patient Safety Implementation Framework as a reference.

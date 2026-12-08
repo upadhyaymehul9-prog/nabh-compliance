@@ -288,8 +288,8 @@ TOPICS = [
         "given " + WHO_ID + ".",
         "At least two details are used, for example name and date of birth. The room number is never one of "
         "them " + WHO_ID + ".",
-        "We have a clear method for a patient who has no identification, and for telling apart patients with "
-        "the same name " + WHO_ID + ".",
+        "We never rely on the name alone. For patients with the same name, we check the other identifiers and the "
+        "hospital number " + WHO_ID + ".",
         "We use a method that does not depend on speaking for a patient who is unconscious or confused "
         + WHO_ID + ".",
         "Patients are encouraged to take part in checking their identity " + WHO_ID + ".",
@@ -364,13 +364,10 @@ TOPICS = [
     ], True),
     ("Death on arrival", [
         "A doctor examines the person and declares death.",
-        "A person who is brought dead is treated as a medico-legal case, and the police are informed in writing.",
-        "We do not write a cause of death for a person who was brought dead.",
-        "The body is not handed over directly to relatives. It is handed to the police, or released with the "
-        "police's written clearance, and a handing-over certificate is taken.",
+        "Rules for a person who is brought dead, including police information and handing over the body, may "
+        "differ from State to State. We check the rules of our State and follow them.",
         "If a patient dies after we have started treatment, the attending doctor completes the cause of death "
-        "certificate. In violent or other medico-legal deaths, the police are informed and the cause is decided "
-        "through the legal process.",
+        "certificate. In violent or other medico-legal deaths, we follow the rules of our State.",
         "The death is reported to the Registrar of Births and Deaths.",
     ], False),
     ("Training and incidents", [
@@ -570,8 +567,8 @@ def build_sop():
         "Check again on admission and on transfer to another hospital or care setting.",
         "Ask the patient to take part in the check, and explain why it matters, while respecting privacy.",
         "Label blood and other sample containers in front of the patient.",
-        "For a patient with no identification, and for patients with the same name, follow a clear written "
-        "method.",
+        "Never rely on the name alone. For patients with the same name, check the other identifiers and the "
+        "hospital number.",
         "For a patient who is unconscious or confused, use a method that does not depend on speaking.",
     ])
 
@@ -705,17 +702,12 @@ def build_sop():
     H1("13. Death on arrival")
     steps([
         "A doctor examines the person and declares death.",
-        "Treat a person who is brought dead as a medico-legal case.",
-        "Inform the police in writing, and make an entry in the medico-legal register.",
-        "Do not write a cause of death. It is decided after the legal process, including post-mortem.",
-        "Do not hand the body directly to relatives. Hand it to the police, or release it with the police's "
-        "written clearance.",
-        "Take a handing-over certificate. Give nothing to the police or relatives without a receipt.",
+        "Rules for a person who is brought dead, including police information and handing over the body, may "
+        "differ from State to State. Check the rules of your State and follow them.",
         "Report the death to the Registrar of Births and Deaths.",
     ])
     P("If a patient dies after we have started treatment, the attending doctor completes the cause of death "
-      "certificate. In violent or other medico-legal deaths, inform the police; the cause is then decided "
-      "through the legal process.")
+      "certificate. In violent or other medico-legal deaths, follow the rules of your State.")
 
     H1("14. Reporting incidents")
     P("An incident, such as a wrong identification or a harmful delay, is reported through the hospital's "
