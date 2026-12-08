@@ -240,6 +240,12 @@ REF_SK = ("Samira Kohli v. Dr. Prabha Manchanda, (2008) 2 SCC 1 (India). ", "htt
 REF_WHO_TR = ("World Health Organization. (n.d.). Interagency Integrated Triage Tool. ", "https://www.who.int/tools/triage")
 REF_KUL = ("Kulshrestha, A., & Singh, J. (2016). Inter-hospital and intra-hospital patient transfer: Recent "
            "concepts. Indian Journal of Anaesthesia, 60(7), 451–457. ", "https://doi.org/10.4103/0019-5049.186012")
+REF_BNS = ("The Bharatiya Nyaya Sanhita, No. 45 of 2023, §§ 27, 30 (India).", None)
+REF_AFMS = ("Directorate General Armed Forces Medical Services. (n.d.). Medicolegal issues: Guidelines to medical "
+            "officers. Government of India. ", "https://qi.nhsrcindia.org/sites/default/files/medico_legal.pdf")
+REF_MCCD = ("Office of the Registrar General, India. (2012). Physicians' manual on medical certification of cause "
+            "of death (5th ed.). Ministry of Home Affairs. ",
+            "https://www.crstn.org/birth_death_tn/AboutUs/Physician_Manual_MCCD.pdf")
 REF_PB = ("Paschim Banga Khet Mazdoor Samity v. State of West Bengal, (1996) 4 SCC 37 (India). ",
           "https://api.sci.gov.in/jonew/judis/15597.pdf")
 REF_CEA_H1 = ("Ministry of Health and Family Welfare. (n.d.-a). Clinical Establishment Act standards for hospital "
@@ -249,9 +255,8 @@ REF_CEA_H2 = ("Ministry of Health and Family Welfare. (n.d.-b). Clinical Establi
               "(Level 2) (Standard No. CEA/Hospital-002). Government of India. ",
               "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2022-06/885.pdf")
 # alphabetical, ignoring a leading "The"
-REFS = [REF_BNSS, REF_CEA, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_GS, REF_NABH, REF_KATARA, REF_PB, REF_SK, REF_WHO_TR, REF_WHO]
+REFS = [REF_BNSS, REF_BNS, REF_CEA, REF_AFMS, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_GS, REF_NABH, REF_MCCD, REF_KATARA, REF_PB, REF_SK, REF_WHO_TR, REF_WHO]
 
-OWN = "Our hospital's method:  " + BLANK + BLANK + BLANK
 
 # (code, page, plain heading, [lines], blank for hospital method?)
 TOPICS = [
@@ -345,12 +350,23 @@ TOPICS = [
         "Informed consent is taken before blood transfusion, anaesthesia, surgery, research and other invasive "
         "or high-risk treatment " + n("PRE.2.g", 87) + ".",
         "It is taken by the person who will do the procedure " + n("PRE.3.d", 88) + ".",
-        "We state who may give consent when the patient cannot decide " + n("PRE.3.c", 88) + ".",
+        "If the patient cannot decide, informed consent is taken from the next of kin or the legal guardian.",
+        "For a child under 12 years, or a person of unsound mind, the guardian or the person in lawful charge "
+        "gives consent.",
+        "In an emergency, if the patient cannot give consent and no guardian can be reached in time, the doctor "
+        "may treat the patient in good faith for the patient's benefit.",
     ], True),
     ("Death on arrival", [
-        "A set method is followed when a person is already dead on reaching us, or dies very soon after "
-        "reaching us " + n("COP.2.g", 62) + ".",
-    ], True),
+        "A doctor examines the person and declares death.",
+        "A person who is brought dead is treated as a medico-legal case, and the police are informed in writing.",
+        "We do not write a cause of death for a person who was brought dead.",
+        "The body is not handed over directly to relatives. It is handed to the police, or released with the "
+        "police's written clearance, and a handing-over certificate is taken.",
+        "If a patient dies after we have started treatment, the attending doctor completes the cause of death "
+        "certificate. In violent or other medico-legal deaths, the police are informed and the cause is decided "
+        "through the legal process.",
+        "The death is reported to the Registrar of Births and Deaths.",
+    ], False),
     ("Training and incidents", [
         "New staff receive induction training " + n("HRM.2.a", 123) + ".",
         "Training on how to check a patient's identity is part of induction and continuing training "
@@ -359,8 +375,7 @@ TOPICS = [
     ], False),
 ]
 
-NOTE = ("The references for this document are listed at the end. Lines beginning \"Our hospital's method\" are "
-        "left blank on purpose: write your own method there before approval.")
+NOTE = "The references for this document are listed at the end."
 
 
 def topics(doc, kit, put):
@@ -368,8 +383,6 @@ def topics(doc, kit, put):
         put(kit.make("h2", f"2.{i} {title}"))
         for line in lines:
             put(kit.make("li", line))
-        if own:
-            put(kit.make("p", OWN))
 
 
 def control_rows(doc_no):
@@ -439,7 +452,7 @@ REF_INC = ("World Health Organization. (2020). Patient safety incident reporting
            "Technical report and guidance. ", "https://www.who.int/publications/i/item/9789240010338")
 
 # alphabetical, ignoring a leading "The"
-SOP_REFS = [REF_BNSS, REF_CEA, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_SV, REF_EHR, REF_GS, REF_NABH, REF_KATARA, REF_PB, REF_SBAR,
+SOP_REFS = [REF_BNSS, REF_BNS, REF_CEA, REF_AFMS, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_SV, REF_EHR, REF_GS, REF_NABH, REF_MCCD, REF_KATARA, REF_PB, REF_SBAR,
             REF_INC, REF_WHO_TR, REF_WHO]
 SOP_REFS.insert(SOP_REFS.index(REF_SBAR), REF_SK)
 
@@ -475,16 +488,12 @@ def build_sop():
         add(doc, kit.make("p", ""))
         return t
 
-    def ours():
-        P("Write here how our hospital does this:")
-        table([["Our method", ""], ["Who does it", ""], ["Time limit", ""]], [45, 120], head=False)
-
     A("title", "Standard Operating Procedure: Registration and Admission of Patients")
     A("title", H)
     P("NABH SHCO codes: AAC.2.a to AAC.2.f, with COP.2 for emergency patients")
     grid(doc, control_rows("«AAC/SOP/02A»"), [45, 120], bold_first_col=True)
-    P("The references for this document are listed at the end. Where it says \"Write here how our hospital does "
-      "this\", fill in your own method before approval.")
+    P("The references for this document are listed at the end. Fill Annexure B, on the last page, before "
+      "approval.")
 
     H1("1. Purpose")
     P("This procedure explains how " + H + " receives a patient, finds out how urgent the problem is, identifies "
@@ -545,7 +554,6 @@ def build_sop():
     P("Patients waiting in the emergency area are checked again for any change in their condition. If the "
       "condition has become worse, triage is done again. Admission, discharge home and transfer from the "
       "emergency area are written down, and the patient is given a discharge note.")
-    ours()
 
     H1("4. Identifying the patient")
     P("Many errors in medicines, blood, tests and procedures happen because the patient was not correctly "
@@ -560,7 +568,6 @@ def build_sop():
         "method.",
         "For a patient who is unconscious or confused, use a method that does not depend on speaking.",
     ])
-    ours()
 
     H1("5. Registration and the unique identification number")
     P("A unique identification number is created when registration is complete. It links all the records of "
@@ -586,7 +593,6 @@ def build_sop():
         "surgery, anaesthesia, blood transfusion and other high-risk treatment.",
         "Keep the medical record, on paper or in digital form, safe and private.",
     ])
-    ours()
 
     H1("6. Costs, language and accepting the patient")
     bullets([
@@ -596,7 +602,6 @@ def build_sop():
         "If it cannot, the patient is first stabilised in an emergency and then transferred as described in "
         "section 9.",
     ])
-    ours()
 
     H1("7. When no bed is free")
     steps([
@@ -609,7 +614,6 @@ def build_sop():
         "Move the patient as described in section 9 (decision, consent, talking to the receiving hospital, "
         "making the patient ready, escort and handover).",
     ])
-    ours()
 
     H1("8. Handover between staff and departments: the SBAR tool")
     P("A handover is the passing of a patient's information and care from one person to another. Mistakes in "
@@ -654,7 +658,6 @@ def build_sop():
     P("A standard transfer form records the patient's condition, reason for transfer, names and designations of "
       "the referring and receiving doctors, vital signs before leaving, events on the way and treatment given. "
       "Test reports go with the patient. The escort gives a spoken handover to the receiving doctor and nurse.")
-    ours()
 
     H1("10. Road accident helpers (Good Samaritans)")
     bullets([
@@ -667,7 +670,6 @@ def build_sop():
 
     H1("11. Medico-legal cases")
     P("Medico-legal cases are managed according to the law and our written guidance.")
-    ours()
     H2("11.1 Survivors of sexual violence")
     steps([
         "Give first aid and medical treatment immediately and free of cost. This also applies to acid attack "
@@ -683,7 +685,33 @@ def build_sop():
         "Write the account in the survivor's own words. Do not do the two-finger test.",
     ])
 
-    H1("12. Reporting incidents")
+    H1("12. Consent when the patient cannot decide")
+    steps([
+        "First check whether the patient can understand and decide. An adult who can decide gives consent "
+        "personally.",
+        "If the patient cannot decide, take informed consent from the next of kin or the legal guardian.",
+        "For a child under 12 years, or a person of unsound mind, the guardian or the person in lawful charge "
+        "gives consent.",
+        "In an emergency, if the patient cannot give consent and no guardian can be reached in time, the doctor "
+        "may act in good faith for the patient's benefit. This does not allow any act meant to cause death.",
+    ])
+
+    H1("13. Death on arrival")
+    steps([
+        "A doctor examines the person and declares death.",
+        "Treat a person who is brought dead as a medico-legal case.",
+        "Inform the police in writing, and make an entry in the medico-legal register.",
+        "Do not write a cause of death. It is decided after the legal process, including post-mortem.",
+        "Do not hand the body directly to relatives. Hand it to the police, or release it with the police's "
+        "written clearance.",
+        "Take a handing-over certificate. Give nothing to the police or relatives without a receipt.",
+        "Report the death to the Registrar of Births and Deaths.",
+    ])
+    P("If a patient dies after we have started treatment, the attending doctor completes the cause of death "
+      "certificate. In violent or other medico-legal deaths, inform the police; the cause is then decided "
+      "through the legal process.")
+
+    H1("14. Reporting incidents")
     P("An incident, such as a wrong identification or a harmful delay, is reported through the hospital's "
       "incident system. WHO guidance says a good reporting system does not punish the reporter, keeps "
       "information confidential, is analysed by people with the right knowledge, gives timely answers, looks "
@@ -691,15 +719,17 @@ def build_sop():
     P("Record at least: patient age and sex, time, place, type of incident, what caused it, what made it "
       "worse, what reduced the harm, the result, the action taken and the role of the person reporting.")
 
-    H1("13. Training")
+    H1("15. Training")
     P("New staff receive induction training. Training on checking a patient's identity is part of induction and "
       "of continuing training. Staff who do triage are trained on the WHO tool before they use it.")
 
-    H1("14. Annexure")
+    H1("16. Annexures")
     P("Annexure A: the official WHO Interagency Integrated Triage Tool charts and high-risk reference card. "
       "Download them from the WHO page given in the references, print them and attach them here.")
 
-    H1("15. References")
+    P("Annexure B: our hospital's own details, on the last page.")
+
+    H1("17. References")
     for t, u in SOP_REFS:
         LI(t, url=u)
     P(APPLIES)
@@ -715,12 +745,24 @@ def build_sop():
            ["9 Transfer", "Kulshrestha and Singh (2016); Samira Kohli (2008); NABH AAC.2"],
            ["10 Good Samaritans", "Ministry of Road Transport and Highways (2020)"],
            ["11 Medico-legal", "Bharatiya Nagarik Suraksha Sanhita; MoHFW (2014); NABH COP.2"],
-           ["12 Incidents", "WHO (2020); NABH PSQ.5"],
-           ["13 Training", "NABH HRM.2; WHO Collaborating Centre (2007)"]], [60, 105])
+           ["12 Consent", "Bharatiya Nyaya Sanhita §§ 27, 30; MoHFW (n.d.-a, n.d.-b); Samira Kohli (2008)"],
+           ["13 Death on arrival", "DGAFMS (n.d.); Registrar General (2012); NABH COP.2"],
+           ["14 Incidents", "WHO (2020); NABH PSQ.5"],
+           ["15 Training", "NABH HRM.2; WHO Collaborating Centre (2007)"]], [60, 105])
 
     H1("Disclaimer")
     for d in DISCLAIMER:
         P(d)
+    br = add(doc, kit.make("h1", "Annexure B: Fill once before use"))
+    Paragraph(br, doc._body).paragraph_format.page_break_before = True
+    table([["Item", "Our hospital's details"],
+           ["Person in charge of registration and admission", ""],
+           ["How our patient ID number looks", ""],
+           ["Who decides when no bed is free", ""],
+           ["Nearby referral hospitals and phone numbers", ""],
+           ["Ambulance phone number", ""],
+           ["Police station phone number", ""],
+           ["Staff trained in triage", ""]], [75, 90])
     doc.save(HERE / "SHCO AAC.2 SOP sample.docx")
 
 
