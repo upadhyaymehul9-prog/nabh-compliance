@@ -236,13 +236,8 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
                "Child protection steps are in the paediatric procedure (COP.8)."])]),
     ("Falls", [
       "Assess on admission, on transfer, when the condition changes and after a fall, using the Morse Fall Scale.",
-      ("table", [["Item", "Points"],
-        ["Has fallen before", "No 0; yes 25"],
-        ["Has a second medical diagnosis", "No 0; yes 15"],
-        ["Walking aid", "None, bed rest or nurse help 0; crutch, stick or walker 15; holds furniture 30"],
-        ["Intravenous line", "No 0; yes 20"],
-        ["Walking", "Normal, bed rest or wheelchair 0; weak 10; impaired 20"],
-        ["Mind", "Knows own limits 0; overestimates or forgets limits 15"]], [55, 110]),
+      "The Morse Fall Scale is owned by its authors. You can use it, but you need their permission. Its form is not printed here. The nurse scores six things on the form: earlier "
+      "falls, other illnesses, walking aid, intravenous line, way of walking and awareness of own limits.",
       "The hospital sets the score that means high risk, and acts on each risk item whatever the total.",
       ("bul", ["Bed low and locked, call bell within reach, good light, no clutter, non-slip footwear.",
                "Help to the toilet. Do not leave a high-risk patient alone there or during transfer.",
@@ -250,15 +245,8 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
                "After a fall: examine, treat, inform the doctor and family, record and find the cause."])]),
     ("Pressure ulcers", [
       "Check the whole skin on admission and at the set interval: warmth, colour, moisture, firmness and any break. "
-      "Score the risk with the Braden Scale. It has six parts. In every part a lower number means more risk. Add "
-      "the six numbers. A total of 18 or less means at risk.",
-      ("table", [["Part (score)", "What the nurse judges"],
-        ["Sensation (1 to 4)", "Can the patient feel discomfort from pressure and tell you?"],
-        ["Moisture (1 to 4)", "How often is the skin wet from sweat, urine or stool?"],
-        ["Activity (1 to 4)", "Is the patient in bed, in a chair, or walking?"],
-        ["Mobility (1 to 4)", "Can the patient change body position without help?"],
-        ["Nutrition (1 to 4)", "How much food does the patient usually take?"],
-        ["Friction and shear (1 to 3)", "Is the skin dragged or does the patient slide down when moved?"]], [55, 110]),
+      "Score the risk with the Braden Scale. A lower total means more risk. A total of 18 or less means at risk.",
+      "The Braden Scale is owned by its authors. You can use it, but you need their permission. Its form is not printed here.",
       ("bul", ["Change position of a bed-bound patient every 1 to 2 hours and record it.",
                "A patient in a chair shifts weight often and is helped to stand regularly.",
                "Keep skin clean and dry, avoid dragging, use pressure-relieving surfaces and feed well.",
@@ -271,21 +259,9 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
         ["Injury or surgery in the last month", "2"], ["Age 70 or more", "1"], ["Heart or breathing failure", "1"],
         ["Heart attack or stroke due to a blocked vessel", "1"], ["Acute infection or rheumatic disorder", "1"],
         ["Obesity (BMI 30 or more)", "1"], ["Hormone treatment", "1"]], [125, 40]),
-      "Padua 4 or more is high risk. For a surgical patient, add every Caprini item that applies.",
-      ("table", [["Points each", "Caprini items"],
-        ["1", "Age 41 to 60; BMI over 25; minor surgery; major surgery in the last month; swollen legs; varicose "
-              "veins; pregnancy or just after birth; contraceptive pill or hormone therapy; past unexplained or "
-              "repeated pregnancy loss; sepsis, serious lung disease such as pneumonia, or heart failure in the "
-              "last month; heart attack; poor lung function; medical patient on bed rest; inflammatory bowel disease"],
-        ["2", "Age 61 to 74; keyhole joint surgery; laparoscopy or general surgery over 45 minutes; cancer; plaster "
-              "cast; in bed over 72 hours; central venous line"],
-        ["3", "Age 75 or more; earlier deep vein or lung clot; clot in the family; known clotting disorder (such as "
-              "factor V Leiden, prothrombin 20210A, lupus anticoagulant, anticardiolipin antibody, high "
-              "homocysteine); low platelets caused by heparin"],
-        ["5", "Stroke in the last month; hip, pelvis or leg fracture; planned joint replacement of the leg; recent "
-              "spinal cord injury; multiple injuries"]], [25, 140]),
-      "A Caprini total of 0 to 1 is low risk and 5 or more is high. Published versions group 2 to 4 differently, "
-      "so the surgeon decides for these totals.",
+      "Padua 4 or more is high risk.",
+      "For surgical patients, the Caprini score is owned by its authors. You can use it, but you need their permission. Its form is not printed here. A higher total means more "
+      "risk. The surgeon decides on prevention from the total.",
       ("bul", ["The doctor checks bleeding risk before any blood thinner. When bleeding risk is high, use only "
                "mechanical methods and review.",
                "Encourage early walking. Use compression stockings or a pneumatic compression device when ordered.",
@@ -317,7 +293,8 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
        ("Restraint", "Mental Healthcare Act, 2017, § 97; Raveesh and Lepping (2019)")],
   fill=["Other groups we treat as vulnerable", "Morse score that means high fall risk",
         "How often skin and falls risk are checked again",
-        "Types of restraint allowed", "Psychiatrist to call"])
+        "Types of restraint allowed", "Psychiatrist to call",
+        "Permission for Morse, Braden and Caprini forms (from whom, date)"])
 
 # ---------------------------------------------------------------- COP.13
 P13 = dict(n=13, title="Policy on Pain Management, Rehabilitation and Nutrition",
@@ -352,13 +329,9 @@ S13 = dict(file="SOP_COP.13.a_to_f_pain_rehabilitation_nutrition.docx", no="«CO
                "7 to 10.",
                "Record site, type, timing, what makes it better or worse and its effect on sleep and movement.",
                "Adults who cannot answer: look for grimacing, moaning and guarding, and ask the family."]),
-      "Young children: use the FLACC scale. Add the five scores (1 to 3 mild, 4 to 6 moderate, 7 to 10 severe).",
-      ("table", [["Sign", "0", "1", "2"],
-        ["Face", "Calm or smiling", "Sometimes frowns, withdrawn", "Often frowns, tight jaw"],
-        ["Legs", "Relaxed", "Restless, tense", "Kicking or drawn up"],
-        ["Activity", "Lies quietly", "Squirming", "Arched, stiff or jerking"],
-        ["Cry", "No cry", "Moans or whimpers", "Cries steadily, screams"],
-        ["Comfort", "Content", "Settles with touch or talk", "Hard to comfort"]], [30, 40, 47, 48])]),
+      "Young children: use the FLACC scale. The nurse watches face, legs, activity, cry and how easily the child "
+      "is comforted. A higher total means more pain.",
+      "The FLACC scale is owned by its authors. You can use it, but you need their permission. Its form is not printed here."]),
     ("Pain treatment", [("bul", [
       "Treat the cause and give comfort measures: position, rest, support, calm talk, heat or cold if suitable.",
       "The doctor prescribes medicine by the strength of pain, starting from simple pain medicines up to opioids. "
@@ -404,4 +377,5 @@ S13 = dict(file="SOP_COP.13.a_to_f_pain_rehabilitation_nutrition.docx", no="«CO
        ("Nutrition screening and assessment", "Kondrup et al. (2003); Narayan et al. (2020)"),
        ("Therapeutic diet", "Ministry of Health and Family Welfare (2022)")],
   fill=["Times for checking pain again after a dose", "Rehabilitation services we offer and hours",
-        "Where we refer for other rehabilitation", "Dietitian and how to reach", "Diet types our kitchen provides"])
+        "Where we refer for other rehabilitation", "Dietitian and how to reach", "Diet types our kitchen provides",
+        "Permission for the FLACC form (from whom, date)"])

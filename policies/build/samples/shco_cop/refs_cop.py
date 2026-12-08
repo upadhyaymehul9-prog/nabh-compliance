@@ -146,8 +146,9 @@ REF["PAINRX"] = ("Thota, R. S., Ramanjulu, R., Ahmed, A., Jain, P., Salins, N., 
     "pharmacological management of cancer pain (Part II). Indian Journal of Palliative Care, 26(2), 180–190. ",
     _PMC + "PMC7444569/")
 REF["FLACC"] = ("Merkel, S. I., Voepel-Lewis, T., Shayevitz, J. R., & Malviya, S. (1997). The FLACC: A behavioral scale "
-    "for scoring postoperative pain in young children. Pediatric Nursing, 23(3), 293–297. [Score table as printed in "
-    "an open-access article.] ", _PMC + "PMC10562074/table/t1-kja-22681/")
+    "for scoring postoperative pain in young children. Pediatric Nursing, 23(3), 293–297. [The link is the University "
+    "of Michigan page for permission.] ",
+    "https://available-inventions.umich.edu/product/face-legs-activity-cry-consolability-observational-tool-as-a-measure-of-pain")
 REF["RPWD"] = ("The Rights of Persons with Disabilities Act, No. 49 of 2016 (India), § 25. ",
     "https://www.indiacode.nic.in/bitstream/123456789/15939/1/the_rights_of_persons_with_disabilities_act%2C_2016.pdf")
 REF["WHOREHAB"] = ("World Health Organization. (n.d.). Rehabilitation [Fact sheet]. ",
