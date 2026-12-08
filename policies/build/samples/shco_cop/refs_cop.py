@@ -18,6 +18,14 @@ REF["CCLS"] = ("Garg, R., Ahmed, S. M., Kapoor, M. C., Chakra Rao, S. S. C., Mis
                "of Anaesthesia, 61(11), 883–894. ", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703001/")
 REF["INCODE"] = ("Indian Nursing Council. (n.d.). Code of ethics and code of professional conduct for nurses in "
                  "India. ", "https://www.hmis.ap.nic.in/APNMC/pdfs/ethics.pdf")
+REF["PBLS25"] = ("Joyner, B. L., Dewan, M., Bavare, A., de Caen, A., DiMaria, K., Donofrio-Odmann, J., Fosse, G., "
+                 "Haskell, S., Mahgoub, M., Meckler, G., Requist, J., Schexnayder, S. M., Olech Smith, M., Werho, D., "
+                 "& Raymond, T. T. (2025). Part 6: Pediatric basic life support. Circulation, 152(Suppl. 2), "
+                 "S424–S447. ", "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/"
+                 "pediatric-basic-life-support")
+REF["PALS25"] = ("American Heart Association & American Academy of Pediatrics. (2025). Part 8: Pediatric advanced "
+                 "life support. ", "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/"
+                 "pediatric-advanced-life-support")
 REF["EQUIP"] = ("National Health Systems Resource Centre. (n.d.). Guidelines on equipment maintenance, calibration "
                 "and testing. ", "https://nhsrcindia.org/sites/default/files/2025-01/Guidelines%20on%20Equipment%20"
                 "Maintenance,%20Calibration%20and%20Testing.pdf")

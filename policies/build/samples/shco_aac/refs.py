@@ -40,6 +40,13 @@ REF["AIIMS"] = ("All India Institute of Medical Sciences, New Delhi. (2017). Nee
                 "https://aiims.edu/index.php/en/notices/265-biomedical/7355-needle-stick-injury")
 CEA_KEYS = {"CEA", "H1", "H2"}
 
+REF["BMW"] = ("Ministry of Environment, Forest and Climate Change. (2016). Bio-medical waste management rules, "
+              "2016. Government of India. (Copy published in a compendium by the Delhi Government) ",
+              "https://dpcc.delhi.gov.in/sites/default/files/DPCC/generic_multiple_files/"
+              "finalised-bmw-bookpagenumberpdf-386700f3867e507cfae009196f9a8629.pdf")
+REF["NCDC"] = ("National Centre for Disease Control. (2020). National guidelines for infection prevention and control "
+               "in healthcare facilities. Ministry of Health and Family Welfare. ",
+               "https://ncdc.mohfw.gov.in/uploads/pdf/amr19.pdf")
 REF["WHOHO"] = ("World Health Organization Collaborating Centre for Patient Safety Solutions. (2007, May). "
                 "Communication during patient hand-overs (Patient Safety Solutions, Vol. 1, Solution 3). "
                 "World Health Organization. ",

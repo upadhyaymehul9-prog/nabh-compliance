@@ -95,15 +95,24 @@ S4A = dict(file="SOP_AAC.4.c_d_e_lab_specimen_tat_critical_results.docx", no="«
         "Record the time, the person told and who called (AAC.4 Record 04)."])]),
     ("Keeping and disposing of samples", [("steps", [
       "Keep samples for the time written in the laboratory's list, under the right storage conditions.",
-      "Then segregate them into the correct colour-coded bags or sharps containers.",
-      "Hand them to the approved biomedical waste agency and record it (AAC.4 Record 01)."])]),
+      "Then put them in the correct colour container shown below.",
+      "Hand them to the approved biomedical waste agency and record it (AAC.4 Record 01)."]),
+      ("table", [["Container", "What goes in"],
+                 ["Yellow bag", "Body tissue; dressings and swabs soiled with blood or body fluid; discarded blood; "
+                  "expired medicines; chemical waste; laboratory cultures and specimens of germs, after pre-treatment"],
+                 ["Red bag", "Used plastic items: tubing, bottles, intravenous sets, catheters, urine bags, syringes "
+                  "without needles, vacuum blood tubes and gloves"],
+                 ["White puncture-proof container", "Needles, syringes with fixed needles, scalpels, blades and other "
+                  "metal sharps"],
+                 ["Blue-marked puncture-proof box", "Broken or discarded glass, including medicine vials and ampoules "
+                  "(not those with cytotoxic waste)"]], [40, 125])]),
   ],
-  refs=["GCLP", "WHOID", "WHOHO"],
+  refs=["BMW", "GCLP", "WHOID", "WHOHO"],
   map=[("2 to 5 Request, collection, transport, rejection", "ICMR (2021) §§ 8, 9; WHO Collaborating Centre (2007), Solution 2"),
        ("6 Turnaround time", "ICMR (2021) § 21; NABH (2022) AAC.4"),
        ("7 Reports", "ICMR (2021) § 11"),
        ("8 Critical results", "ICMR (2021) § 11.9; WHO Collaborating Centre (2007), Solution 3 (read-back)"),
-       ("9 Keeping and disposal", "ICMR (2021) § 12")],
+       ("9 Keeping and disposal", "ICMR (2021) § 12; Ministry of Environment, Forest and Climate Change (2016), Schedule I")],
   fill=["Laboratory in-charge", "Turnaround times for each test (attach list)", "Critical value list (attach)",
         "How long each sample type is kept", "Biomedical waste agency and phone number"])
 
@@ -292,12 +301,29 @@ S6 = dict(file="SOP_AAC.6.a_laboratory_safety_programme.docx", no="«AAC/SOP/06A
       "Do not leave the laboratory wearing contaminated protective clothing.",
       "Put needles and sharps straight into the sharps container.",
       "Clean and disinfect work surfaces after any spill and at the end of work.",
-      "Segregate waste into the colour-coded containers and hand it to the approved agency."])]),
-    ("Spills, splashes and injuries", [("steps", [
-      "Warn others and stop work in the area.",
-      "Wear protective equipment, cover the spill, apply the disinfectant, and then clear it safely.",
-      "For a chemical splash on the body or eyes, wash with running water for at least 20 minutes.",
-      "Record what happened, the likely cause and the first aid given (AAC.6 Record 01)."])]),
+      "Segregate waste into the colour containers shown below and hand it to the approved agency."]),
+      ("table", [["Container", "What goes in"],
+                 ["Yellow bag", "Body tissue; dressings and swabs soiled with blood or body fluid; discarded blood; "
+                  "expired medicines; chemical waste; laboratory cultures and specimens of germs, after pre-treatment"],
+                 ["Red bag", "Used plastic items: tubing, bottles, intravenous sets, catheters, urine bags, syringes "
+                  "without needles, vacuum blood tubes and gloves"],
+                 ["White puncture-proof container", "Needles, syringes with fixed needles, scalpels, blades and other "
+                  "metal sharps"],
+                 ["Blue-marked puncture-proof box", "Broken or discarded glass, including medicine vials and ampoules "
+                  "(not those with cytotoxic waste)"]], [40, 125])]),
+    ("Spills, splashes and injuries", [
+      "For blood and body fluid use 1% sodium hypochlorite: 1 part of 5% solution made up to 5 parts with clean "
+      "water. If the solution bought is of another strength, the dilution changes.",
+      ("steps", [
+        "Warn others and stop work in the area.",
+        "Wear gloves and other protective equipment.",
+        "Cover the spill with the 1% solution. For a large spill, cover it with absorbent paper or cloth and leave "
+        "10 to 20 minutes.",
+        "Pick up the material, put it in the infectious waste container, and mop the area with soap and hot water.",
+        "Mop the area again with 1% hypochlorite. Wash the mop with detergent and hot water and dry it.",
+        "Record what happened, the likely cause and the first aid given (AAC.6 Record 01)."]),
+      ("bul", ["Use the solution in a well-aired place. Never mix it with acids. It damages metal.",
+               "For a chemical splash on the body or eyes, wash with running water for at least 20 minutes."])]),
     ("Needle prick, cut or blood splash", [("steps", [
       "Wash the wound at once with soap and running water. Do not scrub, squeeze or suck it, and do not put "
       "antiseptic or bleach on it.",
@@ -322,6 +348,28 @@ S6 = dict(file="SOP_AAC.6.a_laboratory_safety_programme.docx", no="«AAC/SOP/06A
                   "The doctor weighs risk and benefit before contrast is given"],
                  ["MRI", "Pacemaker, implant, clip, metal fragment or other metal",
                   "Do not enter the MRI room until it is confirmed safe"]], [30, 65, 70])]),
+    ("If a patient reacts to contrast", [
+      "Skip this section if the hospital does not give contrast. The steps are for adults. For children, use the "
+      "American College of Radiology's child card.",
+      "Call the doctor and keep the intravenous line open. Check pulse, blood pressure, breathing "
+      "and oxygen saturation.",
+      ("table", [["What you see", "What to do"],
+                 ["Hives or red skin only", "Watch, and check vital signs every 15 minutes. If severe or spreading, "
+                  "the doctor may give diphenhydramine 50 mg, remembering that it can lower blood pressure."],
+                 ["Noisy breathing in (stridor)", "Oxygen 6 to 10 litres a minute by face mask. Adrenaline. Call the "
+                  "resuscitation team."],
+                 ["Wheeze", "Oxygen as above. Beta-2 agonist inhaler 2 puffs, up to 3 times. If severe or no "
+                  "response, adrenaline and call the team."],
+                 ["Low blood pressure with fast pulse (anaphylaxis)", "Oxygen as above, raise the legs, run 0.9% "
+                  "saline fast. Adrenaline. Call the team."],
+                 ["Low blood pressure with slow pulse", "Oxygen as above, raise the legs, run 0.9% saline fast. If "
+                  "it does not improve, the doctor gives atropine 0.6 to 1 mg into the vein."]], [50, 115]),
+      "Adrenaline into the muscle, adult: 0.3 mg, which is 0.3 mL of the 1 mg/mL solution. The intravenous dose is "
+      "different and is given only by a doctor, as on the card. Never give the 1 mg/mL solution into a vein.",
+      "If contrast leaks under the skin: raise the arm, apply a cool compress, remove rings and watch. Ask a surgeon "
+      "if pain grows or blood flow, feeling or movement gets worse.",
+      "If the heart or breathing stops, follow the CPR SOP (COP.3). Keep the adult reaction card in the contrast "
+      "room. Record the reaction in the patient record and report it as an incident."]),
     ("Radiation safety", [("bul", [
       "Only authorised persons operate X-ray equipment.",
       "Wear the personal monitoring badge during work and send it for reading as scheduled.",
@@ -333,13 +381,15 @@ S6 = dict(file="SOP_AAC.6.a_laboratory_safety_programme.docx", no="«AAC/SOP/06A
       "Check MRI warning signs and the PC-PNDT notice where these services exist.",
       "Replace damaged or faded signs."])]),
   ],
-  refs=["ACRCM", "ACRMR", "AERB16", "AERB25", "AIIMS", "GCLP", "PNDTR"],
+  refs=["ACRCM", "ACRMR", "AERB16", "AERB25", "AIIMS", "BMW", "GCLP", "NCDC", "PNDTR"],
   map=[("2 Daily laboratory safety", "ICMR (2021) §§ 12, 13"),
-       ("3 Spills and injuries", "ICMR (2021) § 13"),
+       ("2 Waste colours", "Ministry of Environment, Forest and Climate Change (2016), Schedule I"),
+       ("3 Spills and injuries", "National Centre for Disease Control (2020), pp. 70, 71, 200; ICMR (2021) § 13"),
        ("4 Needle prick or splash", "All India Institute of Medical Sciences (2017)"),
        ("5 Staff protection", "ICMR (2021) §§ 5.3, 13.3"),
        ("6 Screening", "AERB (2016); American College of Radiology (n.d., 2024)"),
-       ("7 Radiation safety", "AERB (2016) §§ 5.4, 6.5.7, 7; AERB (2025) §§ 4.4, 7.3"),
-       ("8 Signs", "AERB (2016) § 5.4.1; AERB (2025) § 3.5; PC-PNDT Rules, 1996")],
-  fill=["Laboratory safety officer", "Where the spill kit is kept", "Disinfectant used and strength",
+       ("7 Contrast reaction", "American College of Radiology (n.d.), adult contrast reaction card"),
+       ("8 Radiation safety", "AERB (2016) §§ 5.4, 6.5.7, 7; AERB (2025) §§ 4.4, 7.3"),
+       ("9 Signs", "AERB (2016) § 5.4.1; AERB (2025) § 3.5; PC-PNDT Rules, 1996")],
+  fill=["Laboratory safety officer", "Where the spill kit is kept", "Strength of hypochlorite solution we buy and who prepares the 1% solution",
         "Doctor to contact after a needle injury", "Radiation badge service provider"])

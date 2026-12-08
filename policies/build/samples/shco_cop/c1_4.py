@@ -228,9 +228,10 @@ P3 = dict(n=3, title="Policy on Cardio-Pulmonary Resuscitation",
   refs=["CCLS", "H2", "NABH"])
 
 S3 = dict(file="SOP_COP.3.a_to_d_cardio_pulmonary_resuscitation.docx", no="«COP/SOP/03A»", short="SOP: CPR",
-  title="Cardio-Pulmonary Resuscitation (Adult)", codes="COP.3.a to COP.3.d",
-  purpose="This procedure follows the Indian Resuscitation Council's in-hospital guideline for adults. Children "
-          "and newborns need their own algorithms.",
+  title="Cardio-Pulmonary Resuscitation (Adult and Child)", codes="COP.3.a to COP.3.d",
+  purpose="Sections 2 to 6 follow the Indian Resuscitation Council's in-hospital guideline for adults. Use the "
+          "adult steps from puberty onwards. Section 7 is for infants and children. Resuscitation of a newborn at "
+          "birth has its own steps and is not covered here.",
   sections=[
     ("Recognise and call", [("steps", [
       "Make the place safe without delaying help.",
@@ -239,8 +240,13 @@ S3 = dict(file="SOP_COP.3.a_to_d_cardio_pulmonary_resuscitation.docx", no="«COP
       "Check pulse and breathing together for 5 to 10 seconds, never more than 10.",
       "Pulse present but not breathing normally: give a breath about every 5 seconds and check again every "
       "2 minutes.",
-      "No pulse, or you are not sure: start CPR."])]),
+      "No pulse, or you are not sure: start CPR."]),
+      ("h2", "Opening the airway"),
+      ("bul", ["Tilt the head back and lift the chin.",
+               "If a neck injury is suspected, lift the chin without tilting the head."])]),
     ("CPR", [("bul", [
+      "Find the lower end of the breastbone. Put the heel of one hand two fingers above it, the other hand on top, "
+      "fingers locked together. Keep the elbows straight and press with your body weight.",
       "Give 30 chest compressions and then 2 breaths, each breath over 1 second.",
       "Compress 5 to 6 cm deep at 120 a minute. Let the chest come back up fully.",
       "Change the person compressing after every 5 cycles, about 2 minutes.",
@@ -283,6 +289,34 @@ S3 = dict(file="SOP_COP.3.a_to_d_cardio_pulmonary_resuscitation.docx", no="«COP
         "Get preventive maintenance and calibration done 2 times a year by a trained service person, including "
         "tests of the energy delivered and the battery. Keep the service reports.",
         "Report a fault at once, label the machine as not working and bring in the standby unit."])]),
+    ("After the heart restarts", [("bul", [
+      "Adjust oxygen to keep oxygen saturation 95% or more.",
+      "Support breathing as needed. If carbon dioxide is monitored, keep end-tidal CO2 at 35 to 40 mmHg.",
+      "Monitor blood pressure and keep the mean arterial pressure above 65 mmHg.",
+      "If the patient stays unconscious, keep the temperature not above 36 °C and do not actively warm.",
+      "Do not give seizure medicine to prevent fits. Treat a fit if it happens.",
+      "Get a specialist's opinion on the need for heart or brain treatment.",
+      "Move the patient to a high dependency or critical care unit, or arrange transfer."])]),
+    ("Infants and children", [
+      "Infant means under 1 year (not a newborn at birth). Child means 1 year up to puberty.",
+      ("steps", [
+        "If there are no signs of life, a trained person may feel for a pulse for no more than 10 seconds. Start "
+        "compressions unless a pulse is definitely felt.",
+        "Pulse present but breathing absent or poor: give 1 breath every 2 to 3 seconds (20 to 30 a minute).",
+        "Heart rate below 60 a minute with poor circulation, even after good breaths with oxygen: start CPR."]),
+      ("table", [["Point", "Infant", "Child"],
+                 ["Hands", "Heel of one hand, or two thumbs with hands around the chest", "One or two hands"],
+                 ["Depth", "One third of the chest, about 4 cm", "One third of the chest, about 5 cm"],
+                 ["Rate", "100 to 120 a minute", "100 to 120 a minute"],
+                 ["Compressions to breaths", "30:2 alone, 15:2 with two rescuers", "30:2 alone, 15:2 with two rescuers"],
+                 ["With a breathing tube", "20 to 30 breaths a minute", "20 to 30 breaths a minute"]], [40, 63, 62]),
+      ("bul", [
+        "Let the chest come back up fully after each compression.",
+        "Manual defibrillator: first shock 2 J per kg, next shocks 4 J per kg. Never above 10 J per kg or the adult "
+        "maximum.",
+        "Use the largest pads that fit on the chest without touching each other.",
+        "With an automatic defibrillator (AED), use child pads or a dose reducer for a child under 8 years. If there "
+        "is none, and no manual defibrillator, an adult AED may be used."])]),
     ("Roles and record", [
       ("table", [["Role", "Job"],
                  ["Leader", "Directs, decides, keeps the team in order"],
@@ -291,8 +325,7 @@ S3 = dict(file="SOP_COP.3.a_to_d_cardio_pulmonary_resuscitation.docx", no="«COP
                  ["Medicines and defibrillator", "Venous access, medicines, shocks"],
                  ["Recorder", "Writes times, actions and medicines"]], [55, 110]),
       "With few staff one person takes more than one role. Record the call and arrival times (COP.3 Record 01) and "
-      "the event (COP.3 Record 02). After the heart restarts, move the patient to a higher level of care or "
-      "arrange transfer."]),
+      "the event (COP.3 Record 02)."]),
     ("Emergency trolley", [
       "Keep at least: laryngoscope, endotracheal tubes, oral and nasal airways, bag and mask for adult and child, "
       "suction, oxygen, defibrillator, ECG machine, pulse oximeter and the emergency medicines.",
@@ -304,13 +337,16 @@ S3 = dict(file="SOP_COP.3.a_to_d_cardio_pulmonary_resuscitation.docx", no="«COP
       "It checks delays, roles, equipment, records and early warning signs that were missed.",
       "It names actions, owners and dates, and follows them to completion (COP.3 Record 04)."])]),
   ],
-  refs=["CCLS", "H2", "EQUIP", "ALS25"],
+  refs=["CCLS", "H2", "EQUIP", "ALS25", "PBLS25", "PALS25"],
   map=[("2 to 4 Recognition, CPR, medicines", "Garg et al. (2017)"),
        ("5 Giving a shock and shock energy", "Garg et al. (2017); Soar et al. (2025) for oxygen and implanted devices"),
        ("5 Checks and maintenance", "National Health Systems Resource Centre (n.d.), pp. 12, 18, 38; maker's manual"),
-       ("6 Roles and record", "NABH (2022) COP.3; Garg et al. (2017)"),
-       ("7 Emergency trolley", "MoHFW (n.d.-b) Annexures 3 and 4"),
-       ("8 Review", "NABH (2022) COP.3")],
+       ("6 After the heart restarts", "Garg et al. (2017)"),
+       ("7 Infants and children", "Joyner et al. (2025); American Heart Association & American Academy of Pediatrics "
+        "(2025) for heart rate below 60 and manual shock energy"),
+       ("8 Roles and record", "NABH (2022) COP.3; Garg et al. (2017)"),
+       ("9 Emergency trolley", "MoHFW (n.d.-b) Annexures 3 and 4"),
+       ("10 Review", "NABH (2022) COP.3")],
   fill=["How to call the resuscitation team (code and phone)", "Areas that hold an emergency trolley",
         "Review committee members", "Time within which an event is reviewed", "Doctor who approves the drug chart",
         "Type of defibrillator (biphasic or monophasic) and shock energy", "Where the standby defibrillator is kept"])

@@ -106,6 +106,23 @@ def _sop(file, no, short, title, codes, keep, fill):
             B.add(doc, clone)
         used.append(old)
     n = len(keep) + 2
+    if file == "SOP_AAC.2.f_transfer_referral.docx":
+        A("h1", f"{n}. Glasgow Coma Scale (GCS)")
+        A("p", "The GCS shows how awake a patient is. Check three things, score the best response seen in each, "
+               "and add the scores. The total is from 3 (lowest) to 15 (fully alert).")
+        table([["Score", "Eye opening", "Speech", "Movement"],
+               ["6", "-", "-", "Obeys a two-part request"],
+               ["5", "-", "Knows name, place and date", "Hand reaches above the collar bone to the pressure"],
+               ["4", "Opens on own", "Talks but confused", "Bends the elbow quickly, in a normal way"],
+               ["3", "Opens to voice", "Single words", "Bends the elbow in a clearly abnormal way"],
+               ["2", "Opens to pressure", "Only sounds", "Straightens the arm at the elbow"],
+               ["1", "Does not open", "No sound", "No movement"]], [18, 35, 45, 67])
+        A("li", "Ask or call first. If there is no response, press on a finger tip, the shoulder muscle or the ridge "
+                "above the eye.")
+        A("li", "If a part cannot be tested, for example the eye is swollen shut or a breathing tube stops speech, "
+                "write NT (not testable) for that part.")
+        A("li", "Write each part separately, for example E3 V4 M5. Tell the doctor at once if any score falls.")
+        n += 1
     A("h2", "Records to fill")
     for line in RECORDS[file]:
         A("li", line)
@@ -127,6 +144,8 @@ def _sop(file, no, short, title, codes, keep, fill):
         m = re.match(r"(\d+) (.*)", a)
         if m and m.group(1) in keep:
             rows.append((new_no[m.group(1)] + " " + m.group(2), b))
+    if file == "SOP_AAC.2.f_transfer_referral.docx":
+        rows.append((str(len(keep) + 2) + " Glasgow Coma Scale", "Glasgow Coma Scale: Do it this way (n.d.)"))
     cited = " ".join(b for _, b in rows) + " NABH (2022); WHO (2020)"
     A("h1", f"{n + 1}. References")
     wanted = {
@@ -137,6 +156,9 @@ def _sop(file, no, short, title, codes, keep, fill):
         "Paschim Banga": "Paschim", "Samira Kohli": "Samira", "SBAR": "Shahid", "incident reporting": "WHO (2020)",
         "Interagency": "triage", "Patient identification": "Collaborating",
     }
+    if file == "SOP_AAC.2.f_transfer_referral.docx":
+        A("li", "Glasgow Coma Scale: Do it this way [Assessment aid]. (n.d.). ",
+          url="https://www.glasgowcomascale.org/gcs-aid/")
     cea = False
     for text, url in refs:
         mark = next((v for k, v in wanted.items() if k in text), None)
