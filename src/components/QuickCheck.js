@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { supabase } from "../supabaseClient";
 
 // 10-question self-check, open to anyone from the home page and /quick-check (no sign-up).
-// The answers stay in the visitor's browser, so that after sign-up the same result can be
-// shown with the free document, without asking again. Nothing is sent to our servers.
+// The answers stay in the visitor's browser (so a reload keeps the result). Nothing is sent
+// to our servers.
 // Order = the order in which gaps are listed (patient safety first).
 // Each item is based on a Core objective element in both HCO Full and SHCO Full.
 // Score bands and actions are our own suggestions, not NABH rules.
@@ -22,12 +21,6 @@ const QUESTIONS = [
 
 const ANSWERS = [["Yes, and we can show proof", 2], ["Partly", 1], ["No, or not sure", 0]];
 
-// The free document is from the AAC chapter, which trial users can already download.
-const DOCS = {
-  shco: { fn: "download-v2-policy", code: "AAC.7", body: {} },
-  hco: { fn: "download-v2-hco-document", code: "AAC.10", body: { document_type: "policy" } },
-};
-
 const STORE_KEY = "ar_quickcheck";
 const KEEP_FOR = 7 * 24 * 60 * 60 * 1000;
 
@@ -37,7 +30,7 @@ const track = (name) => { if (window.gtag) window.gtag("event", name); };
 export function loadQuickCheck() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-    const complete = saved && DOCS[saved.beds] && Array.isArray(saved.answers) && saved.answers.length === QUESTIONS.length;
+    const complete = saved && (saved.beds === "shco" || saved.beds === "hco") && Array.isArray(saved.answers) && saved.answers.length === QUESTIONS.length;
     return complete && Date.now() - saved.at < KEEP_FOR ? saved : null;
   } catch (_) { return null; }
 }
@@ -46,11 +39,16 @@ function storeQuickCheck(beds, answers) {
   try { localStorage.setItem(STORE_KEY, JSON.stringify({ beds, answers, at: Date.now() })); } catch (_) {}
 }
 
-export function clearQuickCheck() {
+function clearQuickCheck() {
   try { localStorage.removeItem(STORE_KEY); } catch (_) {}
 }
 
-export function trackQuickCheckSignup() { track("quick_check_signup"); }
+// Counts a new hospital that signed up after taking the check, once.
+export function countQuickCheckSignup() {
+  if (!loadQuickCheck()) return;
+  track("quick_check_signup");
+  clearQuickCheck();
+}
 
 const green = "#065f46";
 const ink = "#10241d";
@@ -69,19 +67,11 @@ const S = {
   small: { fontSize: 12, color: "#6b7f77", textAlign: "center", margin: "14px 0 0" },
 };
 
-// member = false: public visitor. onSignUp and onExit are used.
-// member = true: just signed up. Shows the saved result and the free document. onDone is used.
-export default function QuickCheck({ member = false, hospitalName, onDone, onSignUp, onExit, ConsentModal, consentVersion }) {
+export default function QuickCheck({ onSignUp, onExit }) {
   const [saved] = useState(loadQuickCheck);
   const [beds, setBeds] = useState(saved ? saved.beds : null);
   const [answers, setAnswers] = useState(saved ? saved.answers : []);
   const [step, setStep] = useState(saved ? QUESTIONS.length : 0);
-  const [consentOpen, setConsentOpen] = useState(false);
-  const [consent, setConsent] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-
-  const cleanHospital = (hospitalName || "Hospital").replace(/\s+(New|Trial|Active|Expired)$/i, "").trim();
 
   const chooseBeds = (value) => { setBeds(value); track("quick_check_start"); };
 
@@ -94,39 +84,6 @@ export default function QuickCheck({ member = false, hospitalName, onDone, onSig
       storeQuickCheck(beds, next);
       track("quick_check_finish");
     }
-  };
-
-  const download = async () => {
-    setConsentOpen(false);
-    setBusy(true);
-    setMessage("Preparing your document…");
-    try {
-      const doc = DOCS[beds];
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error("Your session has expired. Please sign in again.");
-      const res = await fetch(`${supabase.functionsUrl}/${doc.fn}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: supabase.supabaseKey, Authorization: `Bearer ${session.access_token}` },
-        body: JSON.stringify({ standard_code: doc.code, ...doc.body, hospital_name: cleanHospital, consent_acknowledged: true, consent_version: consentVersion }),
-      });
-      if (!res.ok) {
-        let msg = `Download failed (HTTP ${res.status}).`;
-        try { const j = await res.json(); if (j?.error) msg = j.error; } catch (_) {}
-        throw new Error(msg);
-      }
-      const url = URL.createObjectURL(await res.blob());
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Continuity_of_care_and_handover_policy_${cleanHospital.replace(/[^a-zA-Z0-9]/g, "_")}.docx`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
-      setMessage("Saved to your downloads.");
-      track("quick_check_download");
-    } catch (e) {
-      console.error("Quick check download failed:", e);
-      setMessage(e.message || "Could not download the document.");
-    }
-    setBusy(false);
   };
 
   let content;
@@ -178,27 +135,13 @@ export default function QuickCheck({ member = false, hospitalName, onDone, onSig
             <div style={{ fontSize: 13, color: muted }}>{g.q[2]}</div>
           </div>
         ))}
-        {member ? (
-          <>
-            <div style={S.offer}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>Your ready document: Continuity of care and hand-over policy</div>
-              <div style={{ fontSize: 13, color: muted, marginTop: 6 }}>With your hospital's name on it. Included in your free trial.</div>
-            </div>
-            <button style={{ ...S.main, opacity: busy ? 0.6 : 1 }} disabled={busy} onClick={() => { setConsent(false); setConsentOpen(true); }}>Download the document</button>
-            {message && <div role="status" style={S.small}>{message}</div>}
-            <button style={S.main} onClick={onDone}>Start full scoring</button>
-          </>
-        ) : (
-          <>
-            <div style={S.offer}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>Want the detail?</div>
-              <div style={{ fontSize: 13, color: muted, marginTop: 6 }}>Sign up free to check every standard and get a ready hand-over policy with your hospital's name on it.</div>
-            </div>
-            <button style={S.main} onClick={() => { track("quick_check_signup_click"); onSignUp(); }}>Sign up free</button>
-            <button style={S.link} onClick={() => { clearQuickCheck(); setBeds(null); setStep(0); setAnswers([]); }}>Take the check again</button>
-            <button style={{ ...S.link, marginTop: 0 }} onClick={onExit}>Back to home page</button>
-          </>
-        )}
+        <div style={S.offer}>
+          <div style={{ fontWeight: 700, fontSize: 14 }}>Want the detail?</div>
+          <div style={{ fontSize: 13, color: muted, marginTop: 6 }}>Sign up free to check every standard and download ready AAC chapter policies with your hospital's name on them.</div>
+        </div>
+        <button style={S.main} onClick={() => { track("quick_check_signup_click"); onSignUp(); }}>Sign up free</button>
+        <button style={S.link} onClick={() => { clearQuickCheck(); setBeds(null); setStep(0); setAnswers([]); }}>Take the check again</button>
+        <button style={{ ...S.link, marginTop: 0 }} onClick={onExit}>Back to home page</button>
         <div style={S.small}>This is a quick self-check, not a NABH assessment.</div>
       </>
     );
@@ -207,7 +150,6 @@ export default function QuickCheck({ member = false, hospitalName, onDone, onSig
   return (
     <div style={S.page}>
       <div style={S.card}>{content}</div>
-      {member && <ConsentModal open={consentOpen} docLabel="Continuity of care and hand-over policy" checked={consent} onCheck={setConsent} onCancel={() => setConsentOpen(false)} onConfirm={download} />}
     </div>
   );
 }
