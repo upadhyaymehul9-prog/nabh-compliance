@@ -53,6 +53,7 @@ For every source, check:
 9. Use the official website first (government, court, journal DOI, WHO). Use a copy only if there is no official page, and tell Mk.
 10. If a source has no working link, tell Mk and decide together.
 11. One agreed exception: the NABH standards book is listed without a link, because no free official copy has been found.
+12. For a law or a long document, write the **page number** of each section we use, and link straight to that page (add `#page=N` to the PDF link). Use the page number shown by the PDF viewer. Open the page and read the section before writing the number.
 
 ## 6. No scattered blanks
 
