@@ -18,6 +18,7 @@ P7 = dict(n=7, title="Policy on Continuity and Team Care",
     ("Standard handover", [
       "Handover during a shift, between shifts and between units uses one standard method: SBAR (Situation, "
       "Background, Assessment, Recommendation).",
+      "SBAR started in the US Navy. Dr M. Leonard and colleagues at Kaiser Permanente adapted it for health care.",
       "The person receiving may ask questions, and repeats back the important points."]),
     ("Safe movement inside the hospital", [
       "A patient is moved inside the hospital only after the doctor or nurse in charge confirms the patient is "
@@ -28,7 +29,7 @@ P7 = dict(n=7, title="Policy on Continuity and Team Care",
        ("AAC.7.b", "Commitment", "The care team and referred departments share information", "2.2"),
        ("AAC.7.c", "CORE", "One standard handover method at shifts and moves", "2.3"),
        ("AAC.7.d", "Commitment", "Moves inside the hospital are safe", "2.4")],
-  refs=["KUL", "NABH", "SBAR", "WHOHO", "WHOID"])
+  refs=["KUL", "NABH", "NHSSBAR", "SBAR", "WHOHO", "WHOID"])
 
 S7 = dict(file="SOP_AAC.7.a_b_c_d_continuity_multidisciplinary_care.docx", no="Â«AAC/SOP/07AÂ»",
   short="SOP: Continuity of Care and Handover", title="Continuity of Care, Handover and Internal Transfer",
@@ -49,6 +50,7 @@ S7 = dict(file="SOP_AAC.7.a_b_c_d_continuity_multidisciplinary_care.docx", no="Â
       "person who gave it (AAC.7 Record 02)."])]),
     ("Handover with SBAR", [
       "Handover means passing information and responsibility from one person or team to another.",
+      "SBAR started in the US Navy. Dr M. Leonard and colleagues at Kaiser Permanente adapted it for health care.",
       ("table", [["Letter", "Stands for", "What you say"],
                  ["S", "Situation", "Who the patient is and what is happening now"],
                  ["B", "Background", "The history that matters for this problem"],
@@ -70,10 +72,10 @@ S7 = dict(file="SOP_AAC.7.a_b_c_d_continuity_multidisciplinary_care.docx", no="Â
       "Check identity and hand over with SBAR on arrival.",
       "Record the move (AAC.7 Record 04)."])]),
   ],
-  refs=["KUL", "SBAR", "WHOHO", "WHOID"],
+  refs=["KUL", "NHSSBAR", "SBAR", "WHOHO", "WHOID"],
   map=[("2 Responsible person", "NABH (2022) AAC.7"),
        ("3 Sharing information", "NABH (2022) AAC.7; WHO Collaborating Centre (2007), Solution 3"),
-       ("4 Handover with SBAR", "Shahid and Thomas (2018); WHO Collaborating Centre (2007), Solutions 2 and 3"),
+       ("4 Handover with SBAR", "Shahid and Thomas (2018); NHS Institute (n.d.); WHO Collaborating Centre (2007), Solutions 2 and 3"),
        ("5 Moving inside the hospital", "Kulshrestha and Singh (2016)")],
   fill=["Duty rota and covering doctor arrangement", "Shift change times", "Where the SBAR sheet is kept",
         "Who arranges escort for internal moves"])

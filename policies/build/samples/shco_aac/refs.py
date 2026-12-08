@@ -8,7 +8,7 @@ import build_sample as B  # noqa: E402
 
 REF = {
     "NABH": B.REF_NABH, "CEA": B.REF_CEA, "H1": B.REF_CEA_H1, "H2": B.REF_CEA_H2, "EHR": B.REF_EHR,
-    "SBAR": B.REF_SBAR, "INC": B.REF_INC, "KUL": B.REF_KUL, "MCCD": B.REF_MCCD, "WHOID": B.REF_WHO,
+    "SBAR": B.REF_SBAR, "NHSSBAR": B.REF_SBARNHS, "INC": B.REF_INC, "KUL": B.REF_KUL, "MCCD": B.REF_MCCD, "WHOID": B.REF_WHO,
     "IITT": B.REF_WHO_TR, "SK": B.REF_SK,
     "GCLP": ("Indian Council of Medical Research. (2021). Guidelines for good clinical laboratory practices "
              "(GCLP) (2nd ed.). ",

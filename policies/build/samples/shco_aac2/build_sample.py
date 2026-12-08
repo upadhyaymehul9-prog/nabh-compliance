@@ -451,11 +451,13 @@ REF_SV = ("Ministry of Health and Family Welfare. (2014). Guidelines and protoco
 REF_SBAR = ("Shahid, S., & Thomas, S. (2018). Situation, Background, Assessment, Recommendation (SBAR) "
             "communication tool for handoff in health care: A narrative review. Safety in Health, 4, Article 7. ",
             "https://doi.org/10.1186/s40886-018-0073-1")
+REF_SBARNHS = ("NHS Institute for Innovation and Improvement. (n.d.). SBAR prompt pad. NHS England. ",
+               "https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2018/04/A5-Primary-Care-SBAR-Prompt-Pad.pdf")
 REF_INC = ("World Health Organization. (2020). Patient safety incident reporting and learning systems: "
            "Technical report and guidance. ", "https://www.who.int/publications/i/item/9789240010338")
 
 # alphabetical, ignoring a leading "The"
-SOP_REFS = [REF_BNSS, REF_BNS, REF_CEA, REF_AFMS, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_SV, REF_EHR, REF_GS, REF_NABH, REF_MCCD, REF_KATARA, REF_PB, REF_SBAR,
+SOP_REFS = [REF_BNSS, REF_BNS, REF_CEA, REF_AFMS, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_SV, REF_EHR, REF_GS, REF_NABH, REF_SBARNHS, REF_MCCD, REF_KATARA, REF_PB, REF_SBAR,
             REF_INC, REF_WHO_TR, REF_WHO]
 SOP_REFS.insert(SOP_REFS.index(REF_SBAR), REF_SK)
 
@@ -621,7 +623,8 @@ def build_sop():
     H1("8. Handover between staff and departments: the SBAR tool")
     P("A handover is the passing of a patient's information and care from one person to another. Mistakes in "
       "handover can harm patients. " + H + " uses SBAR, a structured communication tool recognised by WHO and "
-      "other patient safety bodies. It is used between shifts, between departments and on the phone.")
+      "other patient safety bodies. It is used between shifts, between departments and on the phone. "
+      "SBAR started in the US Navy. Dr M. Leonard and colleagues at Kaiser Permanente adapted it for health care.")
     table([["Letter", "Stands for", "What you say"],
            ["S", "Situation", "Who the patient is and what is happening now."],
            ["B", "Background", "The history that matters for this problem."],
@@ -739,7 +742,7 @@ def build_sop():
            ["5 Registration and admission", "NABH AAC.2; MoHFW (2016); MoHFW (n.d.-a, n.d.-b)"],
            ["6 Costs and acceptance", "NABH AAC.2, PRE.4, PRE.5; MoHFW (n.d.-a, n.d.-b)"],
            ["7 No free bed", "NABH AAC.2; MoHFW (n.d.-a, n.d.-b); Kulshrestha and Singh (2016); Paschim Banga (1996)"],
-           ["8 SBAR", "Shahid and Thomas (2018)"],
+           ["8 SBAR", "Shahid and Thomas (2018); NHS Institute (n.d.)"],
            ["9 Transfer", "Kulshrestha and Singh (2016); Samira Kohli (2008); NABH AAC.2"],
            ["10 Good Samaritans", "Ministry of Road Transport and Highways (2020)"],
            ["11 Medico-legal", "Bharatiya Nagarik Suraksha Sanhita; MoHFW (2014); NABH COP.2"],

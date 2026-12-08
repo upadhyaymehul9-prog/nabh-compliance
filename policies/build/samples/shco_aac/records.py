@@ -154,10 +154,10 @@ r("AAC.7_Record_02_referral_information_sharing_log", 7, 2, "Referral and Spoken
   ["14-07-2026, 11:00", "SH-000142", "Referral", "Dr AB", "Surgery, Dr EF", "Abdominal pain; urgent", "Not applicable", "Dr EF, 12:10"],
   ["WHOHO"])
 r("AAC.7_Record_03_shift_handover_register", 7, 3, "Shift Handover Register (SBAR)", "AAC.7.c",
-  ["Handover uses SBAR: Situation, Background, Assessment, Recommendation."],
+  ["Handover uses SBAR: Situation, Background, Assessment, Recommendation. SBAR was adapted for health care at Kaiser Permanente."],
   ["Date and shift", "Patient ID", "Situation", "Background", "Assessment", "Recommendation", "Given by", "Received by"],
   ["14-07-2026, night", "SH-000142", "Fever, day 2", "Diabetes", "Pulse 96, early warning score 2", "Check sugar 06:00", "Nurse AB", "Nurse CD"],
-  ["SBAR", "WHOHO"])
+  ["NHSSBAR", "SBAR", "WHOHO"])
 r("AAC.7_Record_04_internal_transfer_log", 7, 4, "Internal Transfer Log", "AAC.7.d",
   ["Patients are moved inside the hospital with checks, escort and handover."],
   ["Date and time", "Patient ID", "From", "To", "Fit to move (Yes / No)", "Escort and equipment", "Received by and time"],
