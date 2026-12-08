@@ -29,11 +29,13 @@ BLANK = "«________»"
 REF_NABH = ("National Accreditation Board for Hospitals and Healthcare Providers. (2022). "
             "NABH accreditation standards for small healthcare organizations (3rd ed.).", None)
 REF_CEA = ("The Clinical Establishments (Registration and Regulation) Act, No. 23 of 2010, § 12(2) (India). ",
-           "https://www.indiacode.nic.in/bitstream/123456789/2048/1/201023.pdf")
-REF_KATARA = ("Parmanand Katara v. Union of India, (1989) 4 SCC 286 (India).", None)
+           "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2023-07/Act%202010-23.pdf")
+REF_KATARA = ("Parmanand Katara v. Union of India, (1989) 4 SCC 286 (India). ",
+              "https://indiankanoon.org/doc/498126/")
 REF_WHO = ("World Health Organization Collaborating Centre for Patient Safety Solutions. (2007, May). "
            "Patient identification (Patient Safety Solutions, Vol. 1, Solution 2). World Health Organization. ",
-           "https://www.who.int/teams/integrated-health-services/patient-safety/research/patient-safety-solutions")
+           "https://cdn.who.int/media/docs/default-source/patient-safety/patient-safety-solutions/"
+           "ps-solution2-patient-identification.pdf?sfvrsn=ff81d7f9_6")
 REF_DPDP = ("The Digital Personal Data Protection Act, No. 22 of 2023 (India).", None)
 # APA reference lists are alphabetical; a leading "The" is ignored when sorting.
 REFS = [REF_CEA, REF_DPDP, REF_NABH, REF_KATARA, REF_WHO]
@@ -233,14 +235,16 @@ CEA = CEA_DEF = KAT = WHO_ID = WHO_TR = BNSS = GS = SK = ""
 
 REF_NABH = ("National Accreditation Board for Hospitals and Healthcare Providers [NABH]. (2022). "
             "NABH accreditation standards for small healthcare organizations (3rd ed.).", None)
-REF_BNSS = ("The Bharatiya Nagarik Suraksha Sanhita, No. 46 of 2023, § 397 (India).", None)
+REF_BNSS = ("The Bharatiya Nagarik Suraksha Sanhita, No. 46 of 2023, § 397 (India). ",
+            "https://indiacode.gov.in/items/72592ac7-d084-4545-95d3-0c98dc49fac3")
 REF_GS = ("Ministry of Road Transport and Highways. (2020, October 1). Rules published for protection of "
           "Good Samaritans. Press Information Bureau. ", "https://pib.gov.in/PressReleasePage.aspx?PRID=1660551")
 REF_SK = ("Samira Kohli v. Dr. Prabha Manchanda, (2008) 2 SCC 1 (India). ", "https://api.sci.gov.in/jonew/judis/30116.pdf")
 REF_WHO_TR = ("World Health Organization. (n.d.). Interagency Integrated Triage Tool. ", "https://www.who.int/tools/triage")
 REF_KUL = ("Kulshrestha, A., & Singh, J. (2016). Inter-hospital and intra-hospital patient transfer: Recent "
-           "concepts. Indian Journal of Anaesthesia, 60(7), 451–457. ", "https://doi.org/10.4103/0019-5049.186012")
-REF_BNS = ("The Bharatiya Nyaya Sanhita, No. 45 of 2023, §§ 27, 30 (India).", None)
+           "concepts. Indian Journal of Anaesthesia, 60(7), 451–457. ", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4966347/")
+REF_BNS = ("The Bharatiya Nyaya Sanhita, No. 45 of 2023, §§ 27, 30 (India). ",
+           "https://indiacode.gov.in/items/4bb3e636-ed67-4731-8fb1-7ebfd83e1584")
 REF_AFMS = ("Directorate General Armed Forces Medical Services. (n.d.). Medicolegal issues: Guidelines to medical "
             "officers. Government of India. ", "https://qi.nhsrcindia.org/sites/default/files/medico_legal.pdf")
 REF_MCCD = ("Office of the Registrar General, India. (2012). Physicians' manual on medical certification of cause "

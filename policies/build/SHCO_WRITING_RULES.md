@@ -52,6 +52,7 @@ For every source, check:
 8. Click every link before showing Mk. It must open, and it must open the **correct document**, not a home page, a search page or a different document.
 9. Use the official website first (government, court, journal DOI, WHO). Use a copy only if there is no official page, and tell Mk.
 10. If a source has no working link, tell Mk and decide together.
+11. One agreed exception: the NABH standards book is listed without a link, because no free official copy has been found.
 
 ## 6. No scattered blanks
 
