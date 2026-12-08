@@ -38,8 +38,8 @@ REF_DPDP = ("The Digital Personal Data Protection Act, No. 22 of 2023 (India).",
 # APA reference lists are alphabetical; a leading "The" is ignored when sorting.
 REFS = [REF_CEA, REF_DPDP, REF_NABH, REF_KATARA, REF_WHO]
 
-APPLIES = ("The Clinical Establishments Act applies only in the States and Union Territories that have "
-           "adopted it. Some States have their own law. Check which law applies to " + H + ".")
+APPLIES = ("The Clinical Establishments Act, and the hospital standards made under it, apply only in the "
+           "States and Union Territories that have adopted it. Some States have their own law. Check which law applies to " + H + ".")
 
 
 def link(par, url):
@@ -238,8 +238,14 @@ REF_GS = ("Ministry of Road Transport and Highways. (2020, October 1). Rules pub
           "Good Samaritans. Press Information Bureau. ", "https://pib.gov.in/PressReleasePage.aspx?PRID=1660551")
 REF_SK = ("Samira Kohli v. Dr. Prabha Manchanda, (2008) 2 SCC 1 (India). ", "https://api.sci.gov.in/jonew/judis/30116.pdf")
 REF_WHO_TR = ("World Health Organization. (n.d.). Interagency Integrated Triage Tool. ", "https://www.who.int/tools/triage")
+REF_CEA_H1 = ("Ministry of Health and Family Welfare. (n.d.-a). Clinical Establishment Act standards for hospital "
+              "(Level 1A & 1B) (Standard No. CEA/Hospital-001). Government of India. ",
+              "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2022-06/147.pdf")
+REF_CEA_H2 = ("Ministry of Health and Family Welfare. (n.d.-b). Clinical Establishment Act standards for hospital "
+              "(Level 2) (Standard No. CEA/Hospital-002). Government of India. ",
+              "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2022-06/885.pdf")
 # alphabetical, ignoring a leading "The"
-REFS = [REF_BNSS, REF_CEA, REF_GS, REF_NABH, REF_KATARA, REF_SK, REF_WHO_TR, REF_WHO]
+REFS = [REF_BNSS, REF_CEA, REF_CEA_H1, REF_CEA_H2, REF_GS, REF_NABH, REF_KATARA, REF_SK, REF_WHO_TR, REF_WHO]
 
 OWN = "Our hospital's method:  " + BLANK + BLANK + BLANK
 
@@ -254,7 +260,13 @@ TOPICS = [
         "Emergency care follows the law and our written guidance " + n("COP.2.b", 61) + ".",
     ], False),
     ("Registering and admitting", [
-        "We have a set way of registering and admitting patients " + n("AAC.2.a", 50) + ".",
+        "We register every patient who visits the hospital.",
+        "If we do not have the service that is needed, we guide the patient to the nearest suitable hospital.",
+        "We explain the patient's rights and duties, the expected cost and the insurance services.",
+        "Qualified or trained staff do the first assessment.",
+        "A registered doctor decides whether the patient needs out-patient treatment, admission or referral.",
+        "At admission, we take general consent.",
+        "We keep the medical record safe and private.",
     ], True),
     ("Identifying the patient", [
         "Staff check the patient's identity and match the right patient with the right care before care is "
@@ -275,7 +287,10 @@ TOPICS = [
         "In an emergency, we first give the treatment needed to stabilise the patient " + CEA + ".",
     ], False),
     ("When no bed is free", [
-        "We have a method for managing patients when no bed is available " + n("AAC.2.d", 50) + ".",
+        "When no bed is free, we refer the patient to another hospital.",
+        "We send the clinical information or notes with the patient.",
+        "We arrange safe transport for the patient.",
+        "In an emergency, we first give the treatment needed to stabilise the patient.",
     ], True),
     ("Who is seen first", [
         "Access to our services is given in order of the patient's medical need " + n("AAC.2.e", 51) + ".",
@@ -420,7 +435,7 @@ REF_INC = ("World Health Organization. (2020). Patient safety incident reporting
            "Technical report and guidance. ", "https://www.who.int/publications/i/item/9789240010338")
 
 # alphabetical, ignoring a leading "The"
-SOP_REFS = [REF_BNSS, REF_CEA, REF_KUL, REF_SV, REF_EHR, REF_GS, REF_NABH, REF_KATARA, REF_SBAR,
+SOP_REFS = [REF_BNSS, REF_CEA, REF_KUL, REF_CEA_H1, REF_CEA_H2, REF_SV, REF_EHR, REF_GS, REF_NABH, REF_KATARA, REF_SBAR,
             REF_INC, REF_WHO_TR, REF_WHO]
 SOP_REFS.insert(SOP_REFS.index(REF_SBAR), REF_SK)
 
@@ -556,6 +571,17 @@ def build_sop():
         "again.",
         "Patient information is kept confidential.",
     ])
+    H2("5.1 Steps from registration to admission")
+    steps([
+        "Register every patient who visits the hospital.",
+        "If the service needed is not available, guide the patient to the nearest suitable hospital.",
+        "Explain the patient's rights and duties, the expected cost and the insurance services.",
+        "Qualified or trained staff do the first assessment.",
+        "A registered doctor decides: out-patient treatment, admission or referral.",
+        "At admission, take general consent. It does not replace the separate informed consent needed for "
+        "surgery, anaesthesia, blood transfusion and other high-risk treatment.",
+        "Keep the medical record, on paper or in digital form, safe and private.",
+    ])
     ours()
 
     H1("6. Costs, language and accepting the patient")
@@ -569,7 +595,14 @@ def build_sop():
     ours()
 
     H1("7. When no bed is free")
-    P(H + " keeps a written method for managing patients when no bed is available.")
+    steps([
+        "In an emergency, first give the treatment needed to stabilise the patient.",
+        "A doctor refers the patient to another hospital.",
+        "Send the clinical information or notes with the patient.",
+        "Arrange safe transport.",
+        "Move the patient as described in section 9 (decision, consent, talking to the receiving hospital, "
+        "making the patient ready, escort and handover).",
+    ])
     ours()
 
     H1("8. Handover between staff and departments: the SBAR tool")
@@ -669,8 +702,9 @@ def build_sop():
            ["2 Emergency", "Clinical Establishments Act; Parmanand Katara"],
            ["3 Triage", "WHO triage tool; NABH COP.2"],
            ["4 Identification", "WHO Collaborating Centre (2007)"],
-           ["5 Registration and number", "NABH AAC.2; MoHFW (2016)"],
-           ["6, 7 Costs, acceptance, beds", "NABH AAC.2, PRE.4, PRE.5"],
+           ["5 Registration and admission", "NABH AAC.2; MoHFW (2016); MoHFW (n.d.-a, n.d.-b)"],
+           ["6 Costs and acceptance", "NABH AAC.2, PRE.4, PRE.5; MoHFW (n.d.-a, n.d.-b)"],
+           ["7 No free bed", "NABH AAC.2; MoHFW (n.d.-a, n.d.-b); Kulshrestha and Singh (2016)"],
            ["8 SBAR", "Shahid and Thomas (2018)"],
            ["9 Transfer", "Kulshrestha and Singh (2016); Samira Kohli (2008); NABH AAC.2"],
            ["10 Good Samaritans", "Ministry of Road Transport and Highways (2020)"],
@@ -699,21 +733,22 @@ def build_record():
     LI("A unique identification number is created at the end of registration " + n("AAC.2.b", 50) + ".")
     LI("Identity is checked with at least two details, never the room number " + WHO_ID + ".")
     LI("Admission from the emergency area is written down " + n("COP.2.e", 62) + ".")
+    LI("General consent for admission is taken at the time of admission.")
     LI("Patient information is kept confidential " + n("PRE.2.d", 86) + ".")
     cols = ["Date and time", "Unique ID No.", "Patient name", "Age / Sex", "Two details checked",
-            "Visit type", "Admitted (Yes / No)", "Ward / bed", "Entry by"]
+            "Visit type", "Admitted (Yes / No)", "General consent (Yes / No)", "Ward / bed", "Entry by"]
 
     br = add(doc, kit.make("h1", "Log sheet"))
     Paragraph(br, doc._body).paragraph_format.page_break_before = True
     P("Month and year: " + BLANK + "      Sheet No.: " + BLANK)
     head = cols
-    note = ["WORKED EXAMPLE, FOR TRAINING ONLY. This is not a real patient."] + [""] * 8
+    note = ["WORKED EXAMPLE, FOR TRAINING ONLY. This is not a real patient."] + [""] * 9
     example = ["14-02-2026, 10:05", "SH-000142", "Example Patient A", "52 y / F", "Name and date of birth",
-               "In-patient", "Yes", "General ward / Bed 4", "XY"]
-    rows = [head, note, example] + [[""] * 9 for _ in range(12)]
-    t = grid(doc, rows, [26, 24, 38, 16, 32, 24, 22, 46, 22], bold_first_row=True,
+               "In-patient", "Yes", "Yes", "General ward / Bed 4", "XY"]
+    rows = [head, note, example] + [[""] * 10 for _ in range(12)]
+    t = grid(doc, rows, [24, 23, 34, 15, 28, 22, 21, 24, 40, 19], bold_first_row=True,
              fill_rows={0: "D9E2F3", 1: "FFF2CC", 2: "FFF2CC"})
-    m = t.rows[1].cells[0].merge(t.rows[1].cells[8])
+    m = t.rows[1].cells[0].merge(t.rows[1].cells[9])
     for extra in m.paragraphs[1:]:
         if not extra.text:
             extra._p.getparent().remove(extra._p)
@@ -722,7 +757,7 @@ def build_record():
     P("Checked by: " + BLANK + "   Date: " + BLANK)
 
     H1("References")
-    for t_, u in [REF_NABH, REF_WHO]:
+    for t_, u in [REF_CEA_H1, REF_CEA_H2, REF_NABH, REF_WHO]:
         LI(t_, url=u)
     doc.save(HERE / "SHCO AAC.2 Record sample.docx")
 
