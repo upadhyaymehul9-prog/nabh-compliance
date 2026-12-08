@@ -48,6 +48,10 @@ For every source, check:
 4. If no year is printed, write (n.d.). Do not guess a year.
 5. The SOP also has a table: "Which reference supports which section".
 6. Every reference listed must be used, and every part must have a reference.
+7. Every reference must have a **clickable link**.
+8. Click every link before showing Mk. It must open, and it must open the **correct document**, not a home page, a search page or a different document.
+9. Use the official website first (government, court, journal DOI, WHO). Use a copy only if there is no official page, and tell Mk.
+10. If a source has no working link, tell Mk and decide together.
 
 ## 6. No scattered blanks
 
@@ -76,6 +80,7 @@ No drafting notes inside any file.
 2. Compare the text with the NABH book for copied sentences.
 3. Check chapter name, chapter number (AAC is chapter 1), objective element codes and record numbers.
 4. Check policy, SOP and record against each other.
+5. Test every reference link (see section 5).
 
 ## 9. Saving and publishing
 
