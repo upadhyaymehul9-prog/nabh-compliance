@@ -478,6 +478,30 @@ def build_sop():
     H2 = lambda t: add(doc, kit.make("h2", t))
     LI = lambda t, **k: add(doc, kit.make("li", t, **k))
 
+    def table(rows, widths):
+        t = grid(doc, rows, widths, bold_first_row=True, fill_rows={0: "D9E2F3"})
+        t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+        for r in t.rows:
+            r._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        prev = t._tbl.getprevious()
+        if prev is not None and prev.tag == qn("w:p"):
+            Paragraph(prev, doc._body).paragraph_format.keep_with_next = True
+        for r in t.rows[:-1]:
+            for c in r.cells:
+                c.paragraphs[0].paragraph_format.keep_with_next = True
+        add(doc, kit.make("p", ""))
+
+    def step(title, why, who, steps, source=None, say=None):
+        H2(title)
+        P(" " + why, bold_lead="Why this step matters:")
+        P(" " + who, bold_lead="Who does it:")
+        for i, s in enumerate(steps, 1):
+            P(f"{i}. {s}")
+        if say:
+            P(" “" + say + "”", bold_lead="What you can say:")
+        if source:
+            P(" " + source, bold_lead="Source:")
+
     add(doc, kit.make("title", "Standard Operating Procedure: Registration and Admission of Patients"))
     add(doc, kit.make("title", H))
     P("NABH SHCO codes: AAC.2.a, AAC.2.b and AAC.2.c")
@@ -497,96 +521,320 @@ def build_sop():
 
     H1("1. Purpose")
     P("To give registration staff, nurses and doctors one clear way to register a patient, give a hospital ID "
-      "number and admit a patient safely.")
+      "number and admit a patient safely. A new staff member should be able to work at the desk by following "
+      "these steps, and should know when to stop and call for help.")
     H1("2. Scope")
     P("Use this SOP at the registration counter, OPD, emergency area, day care and admission desk, at every "
-      "hour of the day.")
-    H1("3. Who does what")
+      "hour of the day, including nights, Sundays and holidays.")
+    P("It covers new patients, returning patients, children, patients who cannot speak for themselves, "
+      "patients sent by another hospital and patients brought in by police or members of the public.")
+
+    H1("3. Words used in this SOP")
+    table([
+        ["Word", "What it means"],
+        ["Registration", "Entering a person's details in our records."],
+        ["Admission", "Taking a patient in for care in a ward or day-care bed, on a doctor's advice."],
+        ["Hospital ID number", "The one number a patient keeps for every visit to this hospital."],
+        ["Triage", "Sorting patients by how urgently they need care."],
+        ["Stabilise", "To treat the patient so that the condition is not likely to become much worse."],
+        ["General consent", "Agreement to ordinary examination, nursing care and treatment. It does not "
+                            "cover operations or other procedures, which need their own consent."],
+        ["Attendant", "The family member or other person who comes with the patient."],
+        ["Medico-legal case", "A case that may involve the police or a court, such as a road accident, "
+                              "assault, burn or suspected poisoning."],
+    ], [40, 125])
+
+    H1("4. Who does what")
     for role, text in [
-        ("Registration staff", "identify the patient, register, give the ID number and fill in the log."),
-        ("Nurse on duty", "looks at any patient who seems very unwell and calls the doctor."),
+        ("Registration staff", "identify the patient, register, give the ID number, explain what happens next "
+                               "and fill in the log."),
+        ("Nurse on duty", "looks at any patient who seems very unwell, decides how urgent the case is where "
+                          "trained to do so, and calls the doctor."),
         ("Doctor on duty", "starts emergency treatment, decides on admission and checks that we can give the "
                            "care needed."),
-        ("Registration In-Charge", "checks the log every day and looks for duplicate ID numbers every month."),
+        ("Registration In-Charge", "checks the log every day, solves problems at the desk and looks for "
+                                   "duplicate ID numbers every month."),
+        ("Quality Coordinator", "checks every three months that the steps are being followed."),
     ]:
         LI(" " + text, bold_lead=role + ":")
 
-    H1("4. Procedure")
+    H1("5. Keep ready at the start of every shift")
+    P("The person taking over the desk checks the items below before the first patient. Anything missing is "
+      "reported to the «Registration In-Charge» during the same shift.")
+    for t in [
+        "Computer or software working, with your own login. Never use another person's login.",
+        "Printer, ID cards or slips, and blank case papers.",
+        "General consent forms in «Gujarati, Hindi and English».",
+        "Registration and admission log (AAC.2 Record 01) and temporary name log (AAC.2 Record 02).",
+        "Manual register and the block of spare numbers, for use if the software stops working.",
+        "Current list of services of " + H + " and the list of doctors on duty.",
+        "Phone numbers of the emergency area, doctor on duty, wards, «ambulance» and «police station».",
+        "Number of free beds in each ward, taken from «the nurse in charge or the bed board».",
+        "Wheelchair and stretcher at the entrance.",
+        "Handover from the last shift: patients still waiting, patients with temporary names and any "
+        "registration not yet completed.",
+    ]:
+        LI(t)
 
-    def step(title, why, steps, source=None):
-        H2(title)
-        P(" " + why, bold_lead="Why this step matters:")
-        for i, s in enumerate(steps, 1):
-            P(f"{i}. {s}")
-        if source:
-            P(" " + source, bold_lead="Source:")
+    H1("6. Procedure")
+    P("Follow the steps in this order. Step 6.1 comes first for every person, even when there is a queue.")
 
-    step("4.1 First, look for an emergency",
+    step("6.1 First, look for an emergency",
          "A few minutes spent on a form can cost a life.",
-         ["Look at every person as soon as they arrive. Is the person unconscious, struggling to breathe, "
-          "bleeding heavily, having chest pain or having a fit?",
-          "If yes, call the nurse and doctor at once and take the patient to the emergency area. Do not ask "
-          "for papers or payment first.",
+         "Whoever sees the patient first, including registration and security staff.",
+         ["Look at every person as soon as they arrive. Is the person unconscious or very drowsy, struggling "
+          "to breathe, bleeding heavily, having chest pain, having a fit, badly burnt, badly injured or "
+          "suddenly unable to move one side of the body?",
+          "Also act at once for a pregnant woman with pain or bleeding, and for a baby or child who is limp, "
+          "not responding or breathing with difficulty.",
+          "If the answer is yes, or if you are not sure, call the nurse and doctor immediately and help take "
+          "the patient to the emergency area on a stretcher or wheelchair. Do not ask for papers or payment "
+          "first. Do not send the patient to stand in a queue.",
           "Register the patient while treatment is going on, or after the patient is stable. Take the details "
-          "from the family member or the person who brought the patient."],
-         "Clinical Establishments Act, 2010, § 12(2); Parmanand Katara v. Union of India (1989).")
-    step("4.2 Identify the patient",
+          "from the attendant or the person who brought the patient.",
+          "If it may be a medico-legal case, tell the doctor and follow the «medico-legal case procedure». "
+          "Informing the police never delays treatment."],
+         "Clinical Establishments Act, 2010, § 12(2); Parmanand Katara v. Union of India (1989).",
+         "Please come this way. The doctor will see you now. We will take your details afterwards.")
+
+    step("6.2 Greet the patient and find out why they have come",
+         "Knowing the reason early sends the patient to the right place and avoids paying for the wrong visit.",
+         "Registration staff.",
+         ["Greet the person and speak in a language they understand. If nobody on duty speaks it, ask the "
+          "attendant or a staff member who does.",
+          "Ask what the problem is, whether they have visited before, and whether another hospital or doctor "
+          "has sent them. Keep any referral letter and reports with the case paper.",
+          "Offer a seat or priority service to «senior citizens, pregnant women, persons with disability and "
+          "parents with small babies».",
+          "Tell the patient the charges for registration and consultation before collecting any money.",
+          "Do not ask about the illness loudly where other people can hear."],
+         None,
+         "Good morning. Have you been to our hospital before? What problem have you come with today?")
+
+    step("6.3 Identify the patient",
          "If the patient is identified wrongly, the wrong medicine or test result can reach the patient.",
+         "Registration staff.",
          ["Ask the patient to say their full name and date of birth. Ask them to say it; do not read it out "
           "for them to agree.",
           "Where there is no date of birth, use the full name with the mobile number or a photo identity "
           "document. Never use the bed or room number.",
-          "If the patient cannot be identified, register as «Unknown Male 1» or «Unknown Female 1» with the "
-          "date, note who brought the patient, and enter this in the temporary name log (AAC.2 Record 02)."],
-         "World Health Organization Collaborating Centre for Patient Safety Solutions (2007).")
-    step("4.3 Give one hospital ID number",
-         "One person with two numbers has a history split into two files.",
-         ["Search the software or index register by name, date of birth and mobile number.",
-          "If the patient already has a number, use it again. If not, create a new number at the end of "
-          "registration.",
-          "Write or print the number on the case paper and give the patient a card or slip with it. Ask the "
-          "patient to bring it on every visit.",
-          "When an unknown patient is identified later, correct the name and keep the same number."])
-    step("4.4 Check that we can give the care needed",
-         "Admitting a patient we cannot treat wastes time that the patient may not have.",
-         ["Look at the current list of services of " + H + " (AAC.1).",
-          "If you are not sure, ask the doctor on duty. The doctor decides.",
-          "If we cannot give the care, the doctor explains this to the patient and family and tells them "
-          "where to go. In an emergency, first stabilise the patient and then follow the transfer procedure.",
-          "Enter the reason and the advice in the log of patients not admitted (AAC.2 Record 04)."])
-    step("4.5 Admit the patient",
-         "A clear admission record tells every later staff member who is responsible and where the patient is.",
-         ["Admit only on the doctor's written advice.",
-          "Record the admitting doctor, date, time, ward, bed and first (provisional) diagnosis.",
-          "Explain general consent in a language the patient or family understands, then take the signature "
-          "or thumb impression.",
-          "If no bed is free, inform the «Registration In-Charge» and follow section 5.4 of the policy.",
-          "Take the patient to the ward with «a staff member» and hand over the case paper to the nurse.",
-          "Enter the registration in the registration and admission log (AAC.2 Record 01)."])
-    H2("4.6 If the computer or software is not working")
-    P("Use the «manual registration register» and temporary numbers from a block kept only for this purpose. "
-      "When the software works again, enter the details the same day and check that no patient has received "
-      "two numbers.")
+          "Do not refuse care only because the patient has no identity document.",
+          "For a child, record the child's name and date of birth and the name, relationship and mobile "
+          "number of the parent or guardian.",
+          "For a newborn not yet named, use «Baby of» followed by the mother's name, with the date and time "
+          "of birth. For twins, add «Twin 1» and «Twin 2».",
+          "If two patients have the same or very similar names, mark both files with a «name alert» and "
+          "check a third detail every time."],
+         "World Health Organization Collaborating Centre for Patient Safety Solutions (2007).",
+         "Please tell me your full name and your date of birth.")
 
-    H1("5. Records")
+    step("6.4 When the patient cannot be identified",
+         "Treatment cannot wait for a name, but the patient must still be traceable.",
+         "Registration staff, with the nurse on duty.",
+         ["Register the patient as «Unknown Male 1» or «Unknown Female 1» with the date. Use the next number "
+          "for the next unknown patient.",
+          "Give a hospital ID number and put the temporary name and number on the patient's wrist band, case "
+          "paper and sample labels.",
+          "Write down who brought the patient, with name and phone number, the time and the place where the "
+          "patient was found, if known.",
+          "Ask the nurse to list the belongings in front of a witness and keep them under the «patient "
+          "belongings procedure».",
+          "Enter the case in the temporary name log (AAC.2 Record 02) and inform the «police» where the "
+          "medico-legal case procedure requires it.",
+          "When the real identity is known, correct the name in all places, keep the same ID number and tell "
+          "the ward, laboratory and pharmacy about the change."])
+
+    step("6.5 Search first, then give one hospital ID number",
+         "One person with two numbers has a history split into two files, so an allergy can be missed.",
+         "Registration staff.",
+         ["Search the software or index register by mobile number, then by name and date of birth. Try other "
+          "spellings of the name, and the name before marriage if the patient says it has changed.",
+          "If the patient already has a number, use it again. Update the address and phone number if they "
+          "have changed.",
+          "If there is no earlier number, enter the «name, age or date of birth, sex, address, mobile number "
+          "and family contact person» and create one new number.",
+          "Collect only the details needed for care, billing and legal duties.",
+          "Read the main details back to the patient so that spelling mistakes are caught at once.",
+          "Write or print the number on the case paper and give the patient a card or slip with it.",
+          "If you find that one person already has two numbers, do not delete either one yourself. Tell the "
+          "«Registration In-Charge», who joins the records and notes it in the duplicate number check "
+          "(AAC.2 Record 03)."],
+         "The Digital Personal Data Protection Act, 2023.",
+         "This is your hospital number. Please bring it every time you come.")
+
+    step("6.6 Send the patient to the right place",
+         "A registered patient who does not know where to go can sit unnoticed while becoming worse.",
+         "Registration staff.",
+         ["Tell the patient which doctor or department they will see, where it is, their turn number and the "
+          "expected waiting time.",
+          "Send the case paper to the OPD nurse within «5 minutes».",
+          "Explain that urgent patients are taken first, so the order can change.",
+          "Keep watching the waiting area. If a patient looks worse, sweats, faints, vomits repeatedly or "
+          "complains of chest pain or breathing difficulty, call the nurse at once.",
+          "If the wait becomes much longer than you said, tell the patients and give the new time."],
+         None,
+         "Please sit near room number two. It may take about twenty minutes. If you feel worse, tell me "
+         "immediately.")
+
+    step("6.7 Check that we can give the care needed",
+         "Admitting a patient we cannot treat wastes time that the patient may not have.",
+         "Doctor on duty. Registration staff help with the information.",
+         ["Look at the current list of services of " + H + " (AAC.1).",
+          "The doctor checks that a suitable doctor, the needed tests, equipment, medicines and a suitable "
+          "bed are available now, not only on the printed list.",
+          "If we cannot give the care, the doctor explains this to the patient and family and tells them "
+          "which hospital can. Offer help to contact that hospital and to arrange transport.",
+          "In an emergency, first stabilise the patient and then follow the transfer procedure.",
+          "Enter the reason and the advice in the log of patients not admitted (AAC.2 Record 04). Do this "
+          "even when the family leaves quickly."],
+         None,
+         "We do not have the treatment you need here. The doctor will explain, and we will help you reach "
+         "the right hospital.")
+
+    step("6.8 Admit the patient",
+         "A clear admission record tells every later staff member who is responsible and where the patient is.",
+         "Doctor on duty advises. Registration staff and nurse complete the admission.",
+         ["Admit only on the doctor's written advice, which shows the date, time, reason and ward needed.",
+          "Check the bed board. If no bed is free, inform the «Registration In-Charge», keep the patient "
+          "where a nurse can watch them, and follow section 5.4 of the policy. Enter it in the bed shortage "
+          "log (AAC.2 Record 05).",
+          "Record the admitting doctor, date, time, ward, bed and first (provisional) diagnosis.",
+          "Explain the expected charges, the deposit if any, the visiting rules and any insurance or scheme "
+          "papers needed. For cashless cases, start the «insurance approval» without holding back urgent "
+          "treatment.",
+          "Ask about allergies and current medicines, and tell the ward nurse. The nurse and doctor confirm "
+          "them during assessment.",
+          "Put an identification band on the patient with «the full name and hospital ID number»."])
+
+    step("6.9 Take general consent",
+         "The patient has a right to know what they are agreeing to before they sign.",
+         "«Registration staff or nurse trained for this task».",
+         ["Explain the form in simple words, in the patient's language: what care it covers, that "
+          "information is kept private, and that operations and procedures need separate consent.",
+          "Ask if there are questions. Call the doctor for any question about the illness or treatment.",
+          "Take the signature or thumb impression of the patient if the patient is an adult who can "
+          "understand and decide.",
+          "For a child, or a patient who cannot decide, take it from the parent, guardian or family member, "
+          "and write the relationship and the reason.",
+          "Record the date, time and the name of the staff member who explained. «A thumb impression also "
+          "needs a witness.»",
+          "In an emergency where no one can consent, do not delay life-saving treatment. The doctor records "
+          "the reason in the case paper."],
+         None,
+         "This form says you agree to examination and routine treatment. For any operation we will explain "
+         "again and ask you separately. Do you have any question?")
+
+    step("6.10 Take the patient to the ward and hand over",
+         "Patients are most easily forgotten while they are moving from one place to another.",
+         "«Ward attendant or nurse».",
+         ["Call the ward before moving the patient and make sure the bed is ready.",
+          "Take the patient by wheelchair or stretcher if the patient is weak, giddy or in pain. A very ill "
+          "patient goes with a nurse.",
+          "Hand over the case paper, reports and belongings list to the ward nurse. The nurse checks the "
+          "identification band and notes the time of arrival.",
+          "Enter the registration and admission in the log (AAC.2 Record 01)."])
+
+    H1("7. Difficult situations")
+    table([
+        ["If this happens", "Do this"],
+        ["The family cannot pay at once.",
+         "Do not delay emergency treatment. Inform the «Medical Superintendent» or duty manager about "
+         "payment and any government scheme."],
+        ["The patient refuses admission although the doctor advises it.",
+         "The doctor explains the risks. Record the refusal with signature and time, and tell the patient "
+         "when to come back."],
+        ["The patient refuses to sign general consent.",
+         "Do not force or sign for them. Call the doctor. Emergency life-saving care continues."],
+        ["The patient does not want to give a mobile number or identity document.",
+         "Explain why it is asked. Register with the details available and note what is missing."],
+        ["Many injured people arrive together.",
+         "Call the doctor and «Medical Superintendent», use temporary numbers and follow the «disaster "
+         "plan»."],
+        ["A relative or visitor asks about a patient.",
+         "Do not give medical information at the desk. Follow the patient's wishes and refer them to the "
+         "treating doctor."],
+        ["Someone is angry about the waiting time.",
+         "Stay calm, explain the order of urgency and give a new time. Call the «Registration In-Charge» if "
+         "needed."],
+        ["The patient is dead on arrival.",
+         "Call the doctor, who examines and records. Follow the «medico-legal case procedure». Treat the "
+         "family with privacy and respect."],
+    ], [60, 105])
+
+    H1("8. If the computer or software is not working")
+    for i, s in enumerate([
+        "Tell the «Registration In-Charge» and «IT support» at once, and note the time it stopped.",
+        "Use the manual register and take numbers only from the spare block kept for this purpose.",
+        "Ask every patient for the old hospital card. If they have one, write the old number.",
+        "When the software works again, enter all manual entries the same day, search for earlier numbers "
+        "and join any duplicates.",
+        "Note the start and end time of the breakdown in the manual register and sign it.",
+    ], 1):
+        P(f"{i}. {s}")
+
+    H1("9. Time targets")
+    P("These are suggested targets for " + H + " to confirm or change. They are not figures set by NABH.")
+    table([
+        ["Activity", "Target"],
+        ["A patient with signs of an emergency is taken to a nurse or doctor", "Immediately"],
+        ["Registration of a returning patient", "Within «3 minutes»"],
+        ["Registration of a new patient", "Within «7 minutes»"],
+        ["Case paper reaches the OPD nurse", "Within «5 minutes» of registration"],
+        ["Admission formalities after the doctor's advice, when a bed is free", "Within «30 minutes»"],
+        ["Manual entries typed into the software after a breakdown", "Same day"],
+    ], [120, 45])
+
+    H1("10. Checking the work")
+    P("At the end of each day, the «Registration In-Charge» checks that every row of the log is complete, that "
+      "admitted patients have consent on file and that temporary names are being followed up.")
+    P("Every three months, the Quality Coordinator checks a sample of «20» registrations. For each repeated "
+      "problem, the team finds the cause, agrees on one action, names the person responsible and sets a date.")
+    P("A wrong identification, or a delay that may have harmed a patient, is reported the same day through the "
+      "«incident reporting form». Honest reporting is not punished.")
+
+    H1("11. Training")
+    P("Every new registration staff member learns this SOP before working alone, and again «once a year». The "
+      "trainer asks the person to show these five tasks: act on an emergency, identify a patient, find an old "
+      "ID number, register an unknown patient and explain general consent.")
+
+    H1("12. Records")
     for t in ["AAC.2 Record 01: Registration and admission log.",
               "AAC.2 Record 02: Patients registered with a temporary name.",
               "AAC.2 Record 03: Duplicate ID number check.",
-              "AAC.2 Record 04: Patients not admitted."]:
+              "AAC.2 Record 04: Patients not admitted.",
+              "AAC.2 Record 05: Bed shortage log."]:
         LI(t)
-    H1("6. Related documents")
+    H1("13. Related documents")
     for t in ["Policy on Registration, Admission and Transfer («AAC/POL/02»).",
               "Policy on Defined Healthcare Services («AAC/POL/01»).",
               "SOP on bed shortage and urgency (AAC.2.d and AAC.2.e).",
-              "SOP on transfer and referral (AAC.2.f)."]:
+              "SOP on transfer and referral (AAC.2.f).",
+              "«Medico-legal case procedure, patient belongings procedure, disaster plan and incident "
+              "reporting form»."]:
         LI(t)
-    H1("7. References")
+    H1("14. References")
     for t, u in REFS:
         LI(t, url=u)
     P(APPLIES)
-    H1("8. Review")
+    H1("15. Review")
     P("The Registration In-Charge and Quality Coordinator review this SOP «once a year», and sooner after a "
       "wrong identification, a duplicate number or a complaint about delay at registration.")
+
+    head = add(doc, kit.make("h1", "Desk checklist (print this page and keep it at the counter)"))
+    Paragraph(head, doc._body).paragraph_format.page_break_before = True
+    table([
+        ["No.", "Ask yourself"],
+        ["1", "Is this an emergency? If yes or not sure, call the nurse and doctor now."],
+        ["2", "Have I spoken in a language the patient understands?"],
+        ["3", "Have I checked two details to identify the patient?"],
+        ["4", "Have I searched for an old hospital ID number?"],
+        ["5", "Have I read the main details back to the patient?"],
+        ["6", "Does the patient know where to go and how long to wait?"],
+        ["7", "For admission: is there a doctor's written advice?"],
+        ["8", "For admission: is general consent explained, signed, dated and timed?"],
+        ["9", "For admission: is the identification band on, and has the ward been called?"],
+        ["10", "Have I filled in the log now, not later?"],
+    ], [15, 150])
     doc.save(HERE / "SHCO AAC.2 SOP sample.docx")
 
 
