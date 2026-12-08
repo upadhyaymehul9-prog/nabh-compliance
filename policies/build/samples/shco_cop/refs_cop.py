@@ -18,3 +18,10 @@ REF["CCLS"] = ("Garg, R., Ahmed, S. M., Kapoor, M. C., Chakra Rao, S. S. C., Mis
                "of Anaesthesia, 61(11), 883–894. ", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703001/")
 REF["INCODE"] = ("Indian Nursing Council. (n.d.). Code of ethics and code of professional conduct for nurses in "
                  "India. ", "https://www.hmis.ap.nic.in/APNMC/pdfs/ethics.pdf")
+REF["EQUIP"] = ("National Health Systems Resource Centre. (n.d.). Guidelines on equipment maintenance, calibration "
+                "and testing. ", "https://nhsrcindia.org/sites/default/files/2025-01/Guidelines%20on%20Equipment%20"
+                "Maintenance,%20Calibration%20and%20Testing.pdf")
+REF["ALS25"] = ("Soar, J., Yeung, J., Couper, K., Deakin, C., DeBono, J., Nolan, J., Oliver, C., Pocock, H., Venn, E., "
+                "Wragg, V., & Benson Clarke, A. (2025). Adult advanced life support guidelines. Resuscitation Council "
+                "UK. ", "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/"
+                "adult-advanced-life-support-guidelines")

@@ -250,9 +250,39 @@ S3 = dict(file="SOP_COP.3.a_to_d_cardio_pulmonary_resuscitation.docx", no="«COP
       "Attach the defibrillator as early as possible. For a shockable rhythm, give a shock and restart CPR at once.",
       "Check the rhythm about every 2 minutes.",
       "Get venous access during CPR. If it fails, use the bone (intraosseous) route if trained.",
-      "Give medicines and shock energy as in the current advanced life support chart fixed on the emergency "
-      "trolley. The hospital's physician or anaesthetist approves the chart and updates it when guidelines change.",
+      "Give medicines as in the current advanced life support chart fixed on the emergency trolley. The "
+      "hospital's physician or anaesthetist approves the chart and updates it when guidelines change.",
       "Look for causes that can be corrected."])]),
+    ("Using and caring for the defibrillator", [
+      ("h2", "Giving a shock (manual defibrillator, adult)"),
+      ("steps", [
+        "Switch on the machine. Keep compressions going while pads, paddles or leads are put on.",
+        "Place one pad or paddle below the right collar bone, in line with the middle of that bone. Place the "
+        "other on the left side of the chest at the apex of the heart, below the armpit.",
+        "If the patient has a pacemaker or implanted defibrillator, keep the pad more than 8 cm away from it, or "
+        "use another pad position.",
+        "Stop touching the patient while the rhythm is read. Keep this pause under 10 seconds.",
+        "Shock only ventricular fibrillation or pulseless ventricular tachycardia. Do not shock asystole or "
+        "pulseless electrical activity; restart CPR.",
+        "Charge while compressions continue.",
+        "Remove the oxygen mask, nasal prongs or bag and mask and keep them at least 1 metre from the chest. A bag "
+        "or ventilator joined to a tube in the airway may stay joined; point any escaping oxygen away from the chest.",
+        "Say clearly that a shock is coming. Check that nobody is touching the patient or the bed. Give the shock.",
+        "Restart CPR at once, starting with compressions."]),
+      ("h2", "Shock energy"),
+      ("table", [["Type of machine", "First shock", "Later shocks"],
+                 ["Biphasic", "120 J", "Same or higher, up to 200 J"],
+                 ["Monophasic", "360 J", "360 J"]], [55, 40, 70]),
+      "If the maker of your machine advises a different energy, follow the maker. Write the type of machine and "
+      "its energy on a label on the machine.",
+      ("h2", "Checks and maintenance"),
+      ("bul", [
+        "Check the defibrillator every day, and every shift if the hospital so decides: power, battery charge, "
+        "self-test as the maker's manual says, cables, pads or paddles, gel and ECG paper. Record it (COP.3 Record 03).",
+        "In casualty, ICU and operation theatre, keep a working standby unit ready in case the main one fails.",
+        "Get preventive maintenance and calibration done 2 times a year by a trained service person, including "
+        "tests of the energy delivered and the battery. Keep the service reports.",
+        "Report a fault at once, label the machine as not working and bring in the standby unit."])]),
     ("Roles and record", [
       ("table", [["Role", "Job"],
                  ["Leader", "Directs, decides, keeps the team in order"],
@@ -274,13 +304,16 @@ S3 = dict(file="SOP_COP.3.a_to_d_cardio_pulmonary_resuscitation.docx", no="«COP
       "It checks delays, roles, equipment, records and early warning signs that were missed.",
       "It names actions, owners and dates, and follows them to completion (COP.3 Record 04)."])]),
   ],
-  refs=["CCLS", "H2"],
-  map=[("2 to 4 Recognition, CPR, defibrillation", "Garg et al. (2017)"),
-       ("5 Roles and record", "NABH (2022) COP.3; Garg et al. (2017)"),
-       ("6 Emergency trolley", "MoHFW (n.d.-b) Annexures 3 and 4"),
-       ("7 Review", "NABH (2022) COP.3")],
+  refs=["CCLS", "H2", "EQUIP", "ALS25"],
+  map=[("2 to 4 Recognition, CPR, medicines", "Garg et al. (2017)"),
+       ("5 Giving a shock and shock energy", "Garg et al. (2017); Soar et al. (2025) for oxygen and implanted devices"),
+       ("5 Checks and maintenance", "National Health Systems Resource Centre (n.d.), pp. 12, 18, 38; maker's manual"),
+       ("6 Roles and record", "NABH (2022) COP.3; Garg et al. (2017)"),
+       ("7 Emergency trolley", "MoHFW (n.d.-b) Annexures 3 and 4"),
+       ("8 Review", "NABH (2022) COP.3")],
   fill=["How to call the resuscitation team (code and phone)", "Areas that hold an emergency trolley",
-        "Review committee members", "Time within which an event is reviewed", "Doctor who approves the drug chart"])
+        "Review committee members", "Time within which an event is reviewed", "Doctor who approves the drug chart",
+        "Type of defibrillator (biphasic or monophasic) and shock energy", "Where the standby defibrillator is kept"])
 
 P4 = dict(n=4, title="Policy on Nursing Care",
   purpose=["To give nursing care that is safe, planned with the rest of the patient's care, and written down.",
