@@ -19,6 +19,7 @@ from refs import REF, CEA_KEYS  # noqa: E402
 H = B.H
 BLANK = B.BLANK
 OUT = HERE / "out"
+CH = "AAC"  # chapter code; another chapter sets E.CH and E.OUT before building
 
 DISCLAIMER = [
     "This is a template for " + H + ". Fill every blank and get it approved before use.",
@@ -68,12 +69,12 @@ def disclaimer(A):
 
 def policy(d):
     n = d["n"]
-    no = f"«AAC/POL/0{n}»"
+    no = f"«{CH}/POL/{n:02d}»"
     doc, kit = B.shell(no, d["title"])
     A, table, references = writer(doc, kit)
     A("title", d["title"])
     A("title", H)
-    A("p", f"NABH SHCO standard AAC.{n}")
+    A("p", f"NABH SHCO standard {CH}.{n}")
     B.grid(doc, B.control_rows(no), [45, 120], bold_first_col=True)
     A("p", B.NOTE)
     A("h1", "1. Purpose and scope")
@@ -91,7 +92,7 @@ def policy(d):
         A("p", "* The standard asks for written guidance.")
     references(d["refs"], "4. References")
     disclaimer(A)
-    doc.save(OUT / "policies" / f"AAC.{n}_v2_master.docx")
+    doc.save(OUT / "policies" / f"{CH}.{n}_v2_master.docx")
 
 
 def sop(d):
@@ -144,10 +145,10 @@ def sop(d):
 
 def record(r):
     name, code, num, title, codes, shows, cols, example, refs = r
-    no = f"«AAC/REC/0{code}-0{num}»"
+    no = f"«{CH}/REC/{code:02d}-{num:02d}»"
     doc, kit = B.shell(no, title, landscape=True)
     A, table, references = writer(doc, kit)
-    A("title", f"AAC.{code} Record 0{num}: {title}")
+    A("title", f"{CH}.{code} Record {num:02d}: {title}")
     A("title", H)
     A("p", "NABH SHCO codes: " + codes)
     A("h1", "What this record shows")
