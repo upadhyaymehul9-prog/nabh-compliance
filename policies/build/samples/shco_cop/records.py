@@ -316,7 +316,7 @@ x(12,4,"pressure_ulcer_risk_identification_management_record","Pressure Ulcer Ri
 x(12,5,"dvt_vte_risk_identification_management_record","Clot (VTE) Risk Record","COP.12.e",
   "Padua for medical, Caprini for surgical patients.",
   "Date|Patient ID|Score used and total|Bleeding risk|Mechanical method|Medicine ordered (Yes / No)|Leg or chest signs|Doctor",
-  "08-08-2026|SH-000230|Padua 5|Low|Stockings|Yes|None|Dr AB",["VTE"])
+  "08-08-2026|SH-000230|Padua 5|Low|Stockings|Yes|None|Dr AB",["PADUA","VTE"])
 x(12,6,"restraint_order_episode_record","Restraint Order and Monitoring","COP.12.f",
   "One sheet for each episode. Observe every 15 minutes; write further rows overleaf.",
   "Patient ID|Mental illness (Yes / No)|Reason and other ways tried|Type, start, end time|Authorised by|Family or representative told (time)|Observations|Stopped (time), injury",

@@ -215,7 +215,7 @@ P12 = dict(n=12, title="Policy on Patients at Higher Risk",
        ("COP.12.d", "CORE", "Risk of pressure ulcers", "2.4"),
        ("COP.12.e", "CORE", "Risk of deep vein thrombosis", "2.5"),
        ("COP.12.f", "Commitment*", "Restraints", "2.6")],
-  refs=["MORSE", "AHRQPU", "VTE", "MHCA", "RAVEESH", "RPWD", "NABH"])
+  refs=["MORSE", "AHRQPU", "VTE", "PADUA", "MHCA", "RAVEESH", "RPWD", "NABH"])
 
 S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A»", short="SOP: Higher risk patients",
   title="Patients at Higher Risk", codes="COP.12.a to COP.12.f",
@@ -257,10 +257,11 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
     ("Deep vein thrombosis", [
       "Assess on admission and again when the condition changes. Use the Padua score for medical patients and the "
       "Caprini score for surgical patients.",
-      ("table", [["Padua risk factor", "Points"], ["Reduced mobility", "3"], ["Known clotting disorder", "3"],
+      ("table", [["Padua risk factor", "Points"], ["Active cancer (spread, or chemotherapy or radiotherapy in the last 6 months)", "3"],
+        ["Earlier deep vein clot or lung clot", "3"], ["Reduced mobility (in bed for 3 days or more)", "3"], ["Known clotting disorder", "3"],
         ["Injury or surgery in the last month", "2"], ["Age 70 or more", "1"], ["Heart or breathing failure", "1"],
         ["Heart attack or stroke due to a blocked vessel", "1"], ["Acute infection or rheumatic disorder", "1"],
-        ["Obesity", "1"], ["Hormone treatment", "1"]], [125, 40]),
+        ["Obesity (BMI 30 or more)", "1"], ["Hormone treatment", "1"]], [125, 40]),
       "Padua 4 or more is high risk. Caprini 5 or more is high, 3 to 4 moderate.",
       ("bul", ["The doctor checks bleeding risk before any blood thinner. When bleeding risk is high, use only "
                "mechanical methods and review.",
@@ -285,11 +286,11 @@ S12 = dict(file="SOP_COP.12.a_to_f_higher_risk_patients.docx", no="«COP/SOP/12A
       "Board.",
       "Medicine given only to control behaviour is also restraint: it needs an order, watching and a record."])]),
   ],
-  refs=["RPWD", "MORSE", "AHRQPU", "VTE", "NG158", "MHCA", "RAVEESH"],
+  refs=["RPWD", "MORSE", "AHRQPU", "VTE", "PADUA", "NG158", "MHCA", "RAVEESH"],
   map=[("Vulnerable patients and their surroundings", "Rights of Persons with Disabilities Act, 2016, § 25; Morse et al. (1989)"),
        ("Falls", "Morse et al. (1989)"),
        ("Pressure ulcers", "Berlowitz et al. (n.d.)"),
-       ("Deep vein thrombosis", "National Academy of Medical Sciences (2024); National Institute for Health and Care Excellence (2020)"),
+       ("Deep vein thrombosis", "Barbar et al. (2010); National Academy of Medical Sciences (2024); National Institute for Health and Care Excellence (2020)"),
        ("Restraint", "Mental Healthcare Act, 2017, § 97; Raveesh and Lepping (2019)")],
   fill=["Other groups we treat as vulnerable", "Morse score that means high fall risk",
         "How often skin and falls risk are checked again", "Where the Caprini form is kept",

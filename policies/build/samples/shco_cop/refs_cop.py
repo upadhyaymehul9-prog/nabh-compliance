@@ -155,3 +155,7 @@ REF["NRS"] = ("Narayan, S. K., Gudivada, K. K., & Krishna, B. (2020). Assessment
 REF["KITCHEN"] = ("Ministry of Health and Family Welfare. (2022). Guidelines for modern kitchen and dietary services. "
     "Government of India. ",
     "https://nhsrcindia.org/sites/default/files/Guidelines%20for%20Modern%20Kitchen%20and%20Diatery%20Services.pdf")
+REF["PADUA"] = ("Barbar, S., Noventa, F., Rossetto, V., Ferrari, A., Brandolin, B., Perlati, M., De Bon, E., Tormene, D., "
+    "Pagnan, A., & Prandoni, P. (2010). A risk assessment model for the identification of hospitalized medical "
+    "patients at risk for venous thromboembolism: The Padua Prediction Score. Journal of Thrombosis and Haemostasis, "
+    "8(11), 2450–2457. ", "https://doi.org/10.1111/j.1538-7836.2010.04044.x")
