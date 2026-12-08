@@ -100,3 +100,58 @@ REF["ASA"] = ("American Society of Anesthesiologists Task Force on Moderate Proc
 REF["ALDRETE"] = ("Aldrete, J. A. (1995). The post-anesthesia recovery score revisited. Journal of Clinical "
     "Anesthesia, 7(1), 89–91. [Score table as printed in an open-access article.] ",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9577618/table/tbl1/")
+
+# ---- COP.10 to COP.13 ----
+_PMC = "https://pmc.ncbi.nlm.nih.gov/articles/"
+REF["PREANAES"] = ("American Society of Anesthesiologists Task Force on Preanesthesia Evaluation. (2012). Practice "
+    "advisory for preanesthesia evaluation: An updated report. Anesthesiology, 116(3), 522–538. ",
+    "https://doi.org/10.1097/ALN.0b013e31823c1067")
+REF["AAMON"] = ("Klein, A. A., Meek, T., Allcock, E., Cook, T. M., Mincher, N., Morris, C., Nimmo, A. F., Pandit, J. J., "
+    "Pawa, A., Rodney, G., Sheraton, T., & Young, P. (2021). Recommendations for standards of monitoring during "
+    "anaesthesia and recovery 2021. Anaesthesia, 76(9), 1212–1223. ", "https://doi.org/10.1111/anae.15501")
+REF["ISAFAST"] = ("Dongare, P. A., Bhaskar, S. B., Harsoor, S. S., Garg, R., Kannan, S., Goneppanavar, U., Ali, Z., "
+    "Gopinath, R., Sood, J., Mani, K., Bhatia, P., Rohatgi, P., Das, R., Ghosh, S., Mahankali, S. S., Bajwa, S. J. S., "
+    "Gupta, S., Pandya, S. T., Keshavan, V. H., . . . Malhotra, N. (2020). Perioperative fasting and feeding in adults, "
+    "obstetric, paediatric and bariatric population: Practice guidelines from the Indian Society of "
+    "Anaesthesiologists. Indian Journal of Anaesthesia, 64(7), 556–584. ", _PMC + "PMC7413358/")
+REF["KOHLI"] = ("Samira Kohli v. Dr. Prabha Manchanda, (2008) 2 SCC 1 (India). ",
+    "https://api.sci.gov.in/jonew/judis/30116.pdf")
+REF["WHOSSC"] = ("World Health Organization. (2009). Implementation manual: WHO surgical safety checklist 2009. ",
+    "https://www.who.int/publications/i/item/9789241598590")
+REF["THOA"] = ("The Transplantation of Human Organs and Tissues Act, No. 42 of 1994 (India), §§ 3(1A), 14, 18, 19. ",
+    "https://aangdaan.delhi.gov.in/storage/act_and_rules/1758181246_act_and_rules_2.pdf")
+REF["THOR"] = ("Transplantation of Human Organs and Tissues Rules, 2014, r. 5 (India). ",
+    "https://nuhospitals.com/wp-content/uploads/2017/11/Gazette-Notification-2.pdf")
+REF["VTE"] = ("National Academy of Medical Sciences (India). (2024). NAMS task force report on venous "
+    "thromboembolism. Annals of the National Academy of Medical Sciences (India), 60(1). ",
+    "https://nams-india.in/anams/2024/NAMS%20task%20force%20report%20on%20Venous%20thromboembolism.pdf")
+REF["NG158"] = ("National Institute for Health and Care Excellence. (2020). Venous thromboembolic diseases: Diagnosis, "
+    "management and thrombophilia testing (NICE Guideline NG158). ", "https://www.nice.org.uk/guidance/ng158")
+REF["MORSE"] = ("Morse, J. M., Morse, R. M., & Tylko, S. J. (1989). Development of a scale to identify the fall-prone "
+    "patient. Canadian Journal on Aging, 8(4), 366–377. [Items as on the US Veterans Affairs pocket card.] ",
+    "https://patientsafety.va.gov/patientsafety/docs/fallsToolkit/morse_falls_pocket_card.pdf")
+REF["AHRQPU"] = ("Berlowitz, D., VanDeusen Lukas, C., Parker, V., Niederhauser, A., Silver, J., Logan, C., Ayello, E., & "
+    "Zulkowski, K. (n.d.). Preventing pressure ulcers in hospitals: A toolkit for improving quality of care. Agency "
+    "for Healthcare Research and Quality. ",
+    "https://www.ahrq.gov/patient-safety/settings/hospital/resource/pressureulcer/tool/index.html")
+REF["MHCA"] = ("The Mental Healthcare Act, No. 10 of 2017 (India), § 97. ",
+    "https://www.advocatekhoj.com/library/bareacts/mentalhealthcare/97.php")
+REF["RAVEESH"] = ("Raveesh, B. N., & Lepping, P. (2019). Restraint guidelines for mental health services in India. "
+    "Indian Journal of Psychiatry, 61(Suppl. 4), S698–S705. ", _PMC + "PMC6482694/")
+REF["ISSP"] = ("Chatterjee, A., Thota, R. S., Ramanjulu, R., Ahmed, A., Bhattacharya, D., Salins, N., Jain, P., & "
+    "Bhatnagar, S. (2020). Indian Society for Study of Pain, Cancer Pain Special Interest Group guidelines, for the "
+    "diagnosis and assessment of cancer pain. Indian Journal of Palliative Care, 26(2), 164–172. ", _PMC + "PMC7444567/")
+REF["WHOPAIN"] = ("World Health Organization. (2018). WHO guidelines for the pharmacological and radiotherapeutic "
+    "management of cancer pain in adults and adolescents. ", "https://www.who.int/publications/i/item/9789241550390")
+REF["FLACC"] = ("Merkel, S. I., Voepel-Lewis, T., Shayevitz, J. R., & Malviya, S. (1997). The FLACC: A behavioral scale "
+    "for scoring postoperative pain in young children. Pediatric Nursing, 23(3), 293–297. [Score table as printed in "
+    "an open-access article.] ", _PMC + "PMC10562074/table/t1-kja-22681/")
+REF["RPWD"] = ("The Rights of Persons with Disabilities Act, No. 49 of 2016 (India), § 25. ",
+    "https://www.indiacode.nic.in/bitstream/123456789/15939/1/the_rights_of_persons_with_disabilities_act%2C_2016.pdf")
+REF["WHOREHAB"] = ("World Health Organization. (n.d.). Rehabilitation [Fact sheet]. ",
+    "https://www.who.int/news-room/fact-sheets/detail/rehabilitation")
+REF["NRS"] = ("Narayan, S. K., Gudivada, K. K., & Krishna, B. (2020). Assessment of nutritional status in the critically "
+    "ill. Indian Journal of Critical Care Medicine, 24(Suppl. 4), S152–S156. ", _PMC + "PMC7724950/")
+REF["KITCHEN"] = ("Ministry of Health and Family Welfare. (2022). Guidelines for modern kitchen and dietary services. "
+    "Government of India. ",
+    "https://nhsrcindia.org/sites/default/files/Guidelines%20for%20Modern%20Kitchen%20and%20Diatery%20Services.pdf")

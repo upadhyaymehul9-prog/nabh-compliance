@@ -221,3 +221,128 @@ x(9,6,"recovery_discharge_record","Sedation Recovery and Discharge Record","COP.
   "Modified Aldrete score: five signs, 0 to 2 each. Discharge at 9 or 10, compared with the patient's baseline.",
   "Time|Patient ID|Movement|Breathing|Blood pressure|Consciousness|SpO2|Total|Discharged by and to",
   "10:30|SH-000210|2|2|2|2|2|10|Dr EF, home with son",["ALDRETE","ASA"])
+
+# ---- COP.10 to COP.13 ----
+x(10,1,"anaesthesia_guidance_location_role_register","Anaesthesia Places and Persons Register","COP.10.a",
+  "Where anaesthesia is given, by whom, and the procedure in use.",
+  "Location|Types of anaesthesia|Anaesthetist|Registration checked (date)|Procedure version|Confirmed by",
+  "Theatre 1|General, spinal|Dr EF|01-04-2026|Version 1|AB",[])
+x(10,2,"pre_anaesthesia_assessment_plan_record","Pre-Anaesthesia Assessment and Plan","COP.10.b",
+  "One row per patient: findings and the written plan. If an emergency, note what was not done and why.",
+  "Date and time|Patient ID|History, allergy, medicines|Airway, heart, lungs|Tests|Plan: type, airway, monitoring, back-up|Fasting advice|Anaesthetist",
+  "06-08-2026, 17:00|SH-000220|Diabetes; no allergy|Airway normal, chest clear|Hb, sugar, ECG|Spinal; back-up general|Light meal up to 02:00|Dr EF",["PREANAES","ISAFAST"])
+x(10,3,"pre_induction_assessment_record","Pre-Induction Check","COP.10.c",
+  "Assessment and checks done immediately before anaesthesia.",
+  "Date and time|Patient ID|Identity, consent, site mark|Machine, drugs, oximeter checked|Last food and drink|Pulse, BP, SpO2|Change in plan|Anaesthetist",
+  "07-08-2026, 08:20|SH-000220|Yes|Yes|02:00 light meal, 06:00 water|78, 128/80, 99%|None|Dr EF",["WHOSSC"])
+x(10,4,"anaesthesia_informed_consent_log","Anaesthesia Consent Register","COP.10.d",
+  "Consent was signed before anaesthesia.",
+  "Date|Patient ID|Type explained|Signed by (relation)|Language|Consent time|Induction time|Doctor",
+  "07-08-2026|SH-000220|Spinal, may need general|Self|Gujarati|07:50|08:30|Dr EF",["KOHLI"])
+x(10,5,"intra_anaesthesia_monitoring_record","Anaesthesia Monitoring Chart","COP.10.e",
+  "One row at least every 5 minutes. Write patient ID, date and anaesthetist on the sheet.",
+  "Time|Heart rate and rhythm|Blood pressure|SpO2|EtCO2|Temperature|Medicine and dose|Fluids and blood loss|Event|By",
+  "08:35|76, sinus|118/74|99%|36|36.6|As prescribed|NS 200 ml; 50 ml|-|Dr EF",["AAMON"])
+x(10,6,"post_anaesthesia_recovery_discharge_record","Recovery and Discharge from Recovery","COP.10.f",
+  "Modified Aldrete score, 0 to 2 for each of five signs. Discharge at 9 or 10 when pain, vomiting and bleeding are acceptable.",
+  "Time|Patient ID|Aldrete total|Pulse, BP, SpO2|Pain score|Vomiting, bleeding|Discharged to|Anaesthetist",
+  "10:45|SH-000220|10|80, 122/78, 98%|2|None, none|Ward|Dr EF",["ALDRETE","AAMON"])
+x(10,7,"anaesthesia_type_medicines_record","Type of Anaesthesia and Medicines","COP.10.g",
+  "Filed in the patient record.",
+  "Date|Patient ID|Planned type|Type given|Reason for change|Medicines, doses, times|Anaesthetist",
+  "07-08-2026|SH-000220|Spinal|Spinal|-|As prescribed, 08:30|Dr EF",[])
+x(10,8,"intraoperative_adverse_event_register","Anaesthesia Adverse Event Register","COP.10.h",
+  "Every adverse event, its management and review.",
+  "Date|Patient ID|Event|Immediate care|Outcome|Family informed|Reviewed (date)|Action, owner, due date",
+  "07-08-2026|SH-000221|Severe low BP after spinal|Fluids, medicine|Recovered|Yes|05-09-2026|Preload protocol, EF, 15-09-2026",[])
+
+x(11,1,"procedural_guidance_in_use_register","Theatre and Procedure Room Register","COP.11.a",
+  "Where procedures are done and the written guidance in use.",
+  "Room|Procedures allowed|Persons authorised|Guidance version|Confirmed by and date",
+  "Theatre 1|General surgery|Dr GH|Version 1|AB, 01-04-2026",[])
+x(11,2,"preoperative_assessment_diagnosis_instructions_record","Pre-Operative Assessment and Instructions","COP.11.b",
+  "Assessment, diagnosis and instructions before surgery.",
+  "Date|Patient ID|Findings|Diagnosis|Planned operation and side|Instructions given|Surgeon",
+  "06-08-2026|SH-000220|Right groin swelling|Right inguinal hernia|Hernia repair, right|Fasting, shave not needed, BP tablet|Dr GH",[])
+x(11,3,"procedural_informed_consent_log","Procedure Consent Register","COP.11.c",
+  "Consent by the doctor, for the named procedure, before it is done.",
+  "Date and time|Patient ID|Procedure and side|Signed by (relation)|Doctor who explained|Emergency without consent (reason)",
+  "06-08-2026, 18:00|SH-000220|Hernia repair, right|Self|Dr GH|-",["KOHLI"])
+x(11,4,"surgical_safety_checklist_wrong_site_prevention_log","Surgical Safety Checklist Record","COP.11.d",
+  "Times of the three pauses. Use the full checklist from the manual for each patient.",
+  "Date|Patient ID|Site marked|Sign In time|Time Out time|Sign Out time|Counts correct|Mismatch or near miss|Coordinator",
+  "07-08-2026|SH-000220|Right|08:20|08:45|09:40|Yes|None|Nurse XY",["WHOSSC"])
+x(11,5,"theatre_standard_precautions_briefing_log","Theatre Standard Precautions Check","COP.11.e",
+  "Spot checks of precautions.",
+  "Date|Theatre|Hand antisepsis|Gown, gloves, mask, eye cover|Sterile field|Sharps and waste|Gap and action|Checked by",
+  "07-08-2026|1|Yes|Eye cover missing|Yes|Yes|Reminded staff|XY",["NCDC"])
+x(11,6,"operation_note_postoperative_plan_record","Operation Note and After-Care Plan","COP.11.f",
+  "One sheet per patient may be used; one row shows the headings.",
+  "Date|Patient ID|Procedure and side|Team|Findings, implants, specimens|Blood loss, counts, complications|After-care plan|Surgeon and time",
+  "07-08-2026|SH-000220|Hernia repair, right|GH, EF, XY|Indirect hernia; mesh|30 ml, correct, none|Observe 4-hourly, diet at 6 h|Dr GH, 09:45",[])
+x(11,7,"theatre_facilities_equipment_supplies_checklist","Theatre Readiness Checklist","COP.11.g",
+  "Checked before the day's list.",
+  "Date|Theatre|Lights, table, suction, diathermy|Anaesthesia machine and monitors|Sterile sets and indicators|Implants and supplies|Gap and action|Checked by",
+  "07-08-2026|1|OK|OK|OK|Mesh available|-|XY",[])
+x(11,8,"theatre_quality_assurance_programme_log","Theatre Quality Indicator Review","COP.11.h",
+  "Monthly review of theatre safety.",
+  "Month|Cases|Checklist in real time (%)|Consent before procedure (%)|Cancellations and reasons|Wrong-site events and near misses|Site infections, returns|Action, owner, date",
+  "July 2026|60|95|100|2, fever|0, 1 near miss|1, 0|Mark audit, XY, 15-08-2026",["WHOSSC","NCDC"])
+x(11,9,"organ_transplant_programme_status_compliance_record","Organ Transplant Status Review","COP.11.i",
+  "Yearly statement of whether we do transplant work, and the legal position.",
+  "Review date|Transplant or retrieval done here (Yes / No)|Registration No. and validity|Transplant coordinator|If none, where we refer|Confirmed by",
+  "01-04-2026|No|-|-|Example Medical College|AB",["THOA","THOR"])
+x(11,10,"organ_donation_awareness_record","Organ and Eye Donation Awareness Record","COP.11.j",
+  "Awareness activities and requests made to families.",
+  "Date|Activity or request|Audience or patient ID|By|Result or referral",
+  "13-08-2026|Staff session on donation|18 staff|AB|2 pledges",["THOA","THOR"])
+
+x(12,1,"vulnerable_patient_identification_register","Vulnerable Patient Register","COP.12.a",
+  "Patients identified as vulnerable and the extra care given.",
+  "Date|Patient ID|Why vulnerable|Where identified|Extra care|By",
+  "08-08-2026|SH-000230|Age 82, confused|Emergency|Bed near nurses, family stays|XY",[])
+x(12,2,"care_environment_measures_log","Safe Surroundings Check","COP.12.b",
+  "Safety of the surroundings of vulnerable patients.",
+  "Date and shift|Patient ID|Bed low, locked, rails|Call bell and water in reach|Identity band|Carer present|Missing patient or other event|Checked by",
+  "08-08-2026, Night|SH-000230|Yes|Yes|Yes|Yes|None|XY",["MORSE","RPWD"])
+x(12,3,"falls_risk_identification_management_record","Falls Risk Assessment (Morse)","COP.12.c",
+  "Scores: fall history 0/25, second diagnosis 0/15, walking aid 0/15/30, IV 0/20, walking 0/10/20, mind 0/15.",
+  "Date|Patient ID|History|Diagnosis|Aid|IV|Walking|Mind|Total|Measures|Fall (time, harm)|By",
+  "08-08-2026|SH-000230|25|15|15|20|10|15|100|Low bed, help to toilet|None|XY",["MORSE"])
+x(12,4,"pressure_ulcer_risk_identification_management_record","Pressure Ulcer Risk Record (Braden)","COP.12.d",
+  "Total of the six Braden scores. 18 or less means at risk.",
+  "Date and time|Patient ID|Braden total|Skin findings|Position changed to|Other measures|New sore (Yes / No)|By",
+  "08-08-2026, 10:00|SH-000230|14|Skin intact|Left side|Air mattress|No|XY",["AHRQPU"])
+x(12,5,"dvt_vte_risk_identification_management_record","Clot (VTE) Risk Record","COP.12.e",
+  "Padua for medical, Caprini for surgical patients.",
+  "Date|Patient ID|Score used and total|Bleeding risk|Mechanical method|Medicine ordered (Yes / No)|Leg or chest signs|Doctor",
+  "08-08-2026|SH-000230|Padua 5|Low|Stockings|Yes|None|Dr AB",["VTE"])
+x(12,6,"restraint_order_episode_record","Restraint Order and Monitoring","COP.12.f",
+  "One sheet for each episode. Observe every 15 minutes; write further rows overleaf.",
+  "Patient ID|Mental illness (Yes / No)|Reason and other ways tried|Type, start, end time|Authorised by|Family or representative told (time)|Observations|Stopped (time), injury",
+  "SH-000231|No|Pulling tube; talk, family tried|Wrist, 22:00 to 23:00|Dr AB|Son, 22:10|Circulation good|22:45, none",["MHCA","RAVEESH"])
+
+x(13,1,"pain_assessment_record","Pain Assessment Record","COP.13.a",
+  "Scale used, score and plan.",
+  "Date and time|Patient ID|Scale and score|Site and type|Effect on sleep and movement|Plan|By",
+  "09-08-2026, 09:00|SH-000240|NRS 7|Right knee, aching|Cannot walk|Medicine, ice, rest|XY",["ISSP","FLACC"])
+x(13,2,"pain_titration_record","Pain Treatment and Response","COP.13.b",
+  "Response to each measure and what was changed.",
+  "Time given|Patient ID|Medicine or measure|Score before|Recheck time|Score after|Side effects|Change and by whom",
+  "09:15|SH-000240|As prescribed|7|10:15|3|None|Continue, Dr AB",["WHOPAIN"])
+x(13,3,"rehabilitation_scope_alignment_record","Rehabilitation Scope Review","COP.13.c",
+  "What we offer and where we refer.",
+  "Review date|Services offered|Patient groups|Hours|Referral place for others|Barrier-free access checked|Confirmed by",
+  "01-04-2026|Physiotherapy|Adults, orthopaedic|9 to 5|Example Rehab Centre|Yes|AB",["RPWD","WHOREHAB"])
+x(13,4,"collaborative_rehabilitation_plan_record","Rehabilitation Plan","COP.13.d",
+  "Joint goals and review.",
+  "Date|Patient ID|Goal|Therapy and how often|Who planned (including patient, family)|Review date|Progress",
+  "09-08-2026|SH-000240|Walk 20 metres|Exercises twice daily|Dr, physiotherapist, nurse, patient, daughter|12-08-2026|Walking with frame",["WHOREHAB"])
+x(13,5,"nutritional_risk_screening_assessment_record","Nutrition Screening Record (NRS-2002)","COP.13.e",
+  "Total of 3 or more means at risk.",
+  "Screen date|Patient ID|Nutrition score|Illness score|Age point|Total|If at risk, assessment and plan|By",
+  "09-08-2026|SH-000241|2|2|1|5|Dietitian review, high protein|XY",["NRS"])
+x(13,6,"therapeutic_diet_plan_provision_record","Therapeutic Diet Record","COP.13.f",
+  "Diet ordered, sent to the kitchen and received.",
+  "Date|Patient ID|Diet ordered by|Diet type|Slip sent to kitchen (time)|Reached patient (nurse)|Eaten or refused|Action",
+  "09-08-2026|SH-000241|Dr AB|Diabetic, soft|08:00|XY|Half eaten|Dietitian informed",["KITCHEN"])
