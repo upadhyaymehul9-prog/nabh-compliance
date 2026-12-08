@@ -30,7 +30,7 @@ REF_NABH = ("National Accreditation Board for Hospitals and Healthcare Providers
             "NABH accreditation standards for small healthcare organizations (3rd ed.).", None)
 REF_CEA = ("The Clinical Establishments (Registration and Regulation) Act, No. 23 of 2010, §§ 2(d), 2(o), 12(2) (India). "
            "[Section 12(2): page 8; meanings in section 2: pages 4 and 5.] ",
-           "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2023-07/Act%202010-23.pdf#page=8")
+           "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2023-07/Act%202010-23.pdf")
 REF_KATARA = ("Parmanand Katara v. Union of India, (1989) 4 SCC 286 (India). ",
               "https://indiankanoon.org/doc/498126/")
 REF_WHO = ("World Health Organization Collaborating Centre for Patient Safety Solutions. (2007, May). "
@@ -237,7 +237,7 @@ CEA = CEA_DEF = KAT = WHO_ID = WHO_TR = BNSS = GS = SK = ""
 REF_NABH = ("National Accreditation Board for Hospitals and Healthcare Providers [NABH]. (2022). "
             "NABH accreditation standards for small healthcare organizations (3rd ed.).", None)
 REF_BNSS = ("The Bharatiya Nagarik Suraksha Sanhita, No. 46 of 2023, § 397 (India). [Section 397: page 141.] ",
-            "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=141")
+            "https://indiacode.gov.in/items/72592ac7-d084-4545-95d3-0c98dc49fac3")
 REF_GS = ("Ministry of Road Transport and Highways. (2020, October 1). Rules published for protection of "
           "Good Samaritans. Press Information Bureau. ", "https://pib.gov.in/PressReleasePage.aspx?PRID=1660551")
 REF_SK = ("Samira Kohli v. Dr. Prabha Manchanda, (2008) 2 SCC 1 (India). ", "https://api.sci.gov.in/jonew/judis/30116.pdf")
@@ -246,7 +246,7 @@ REF_KUL = ("Kulshrestha, A., & Singh, J. (2016). Inter-hospital and intra-hospit
            "concepts. Indian Journal of Anaesthesia, 60(7), 451–457. ", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4966347/")
 REF_BNS = ("The Bharatiya Nyaya Sanhita, No. 45 of 2023, §§ 27, 30 (India). "
            "[Section 27: page 26; section 30: page 27.] ",
-           "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content#page=26")
+           "https://indiacode.gov.in/items/4bb3e636-ed67-4731-8fb1-7ebfd83e1584")
 REF_AFMS = ("Directorate General Armed Forces Medical Services. (n.d.). Medicolegal issues: Guidelines to medical "
             "officers. Government of India. ", "https://qi.nhsrcindia.org/sites/default/files/medico_legal.pdf")
 REF_MCCD = ("Office of the Registrar General, India. (2012). Physicians' manual on medical certification of cause "
