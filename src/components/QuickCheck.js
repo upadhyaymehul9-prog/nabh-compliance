@@ -79,7 +79,7 @@ export default function QuickCheck({ hospitalName, onDone, ConsentModal, consent
       const url = URL.createObjectURL(await res.blob());
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Patient_handover_policy_${cleanHospital.replace(/[^a-zA-Z0-9]/g, "_")}.docx`;
+      a.download = `Continuity_of_care_and_handover_policy_${cleanHospital.replace(/[^a-zA-Z0-9]/g, "_")}.docx`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
       setMessage("Saved to your downloads.");
@@ -140,7 +140,7 @@ export default function QuickCheck({ hospitalName, onDone, ConsentModal, consent
           </div>
         ))}
         <div style={{ border: "1.5px solid #059669", background: "#ecfdf5", borderRadius: 10, padding: 14, marginTop: 14 }}>
-          <div style={{ fontWeight: 700, fontSize: 14 }}>Your ready document: Patient hand-over policy</div>
+          <div style={{ fontWeight: 700, fontSize: 14 }}>Your ready document: Continuity of care and hand-over policy</div>
           <div style={{ fontSize: 13, color: muted, marginTop: 6 }}>With your hospital's name on it. Included in your free trial.</div>
         </div>
         <button style={{ ...S.main, opacity: busy ? 0.6 : 1 }} disabled={busy} onClick={() => { setConsent(false); setConsentOpen(true); }}>Download the document</button>
@@ -155,7 +155,7 @@ export default function QuickCheck({ hospitalName, onDone, ConsentModal, consent
   return (
     <div style={S.page}>
       <div style={S.card}>{content}</div>
-      <ConsentModal open={consentOpen} docLabel="Patient hand-over policy" checked={consent} onCheck={setConsent} onCancel={() => setConsentOpen(false)} onConfirm={download} />
+      <ConsentModal open={consentOpen} docLabel="Continuity of care and hand-over policy" checked={consent} onCheck={setConsent} onCancel={() => setConsentOpen(false)} onConfirm={download} />
     </div>
   );
 }
