@@ -4,7 +4,6 @@ Allow: /
 Allow: /blog/
 Disallow: /static/
 Disallow: /build/
-Disallow: /*.html$
 
 Sitemap: https://accredready.in/sitemap.xml
 
