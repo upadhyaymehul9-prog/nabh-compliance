@@ -4,6 +4,14 @@
 
 Before implementing, coding, or deploying ANY change — no matter how small or obvious it looks — discuss it with Mk first and get explicit agreement on the approach. This applies to pricing/paywall logic, marketing copy, trial lengths, document access rules, and any other decision, not just code. Research, verification, and pointing out problems is fine without asking; writing or changing anything is not.
 
+## One Folder Rule (hard rule)
+
+Mk works from one permanent folder only: `C:\Users\ADMIN\Desktop\nabh-compliance-deploy`.
+
+- Never ask him to clone or copy the project into a new folder.
+- To test changes, use a branch inside this folder, and say clearly how to switch back to `master`.
+- Never deploy from a branch other than `master`.
+
 ## Session Start Rule
 
 At the start of every session, first check the current branch:
