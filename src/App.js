@@ -6,6 +6,7 @@ import QuickChecklistTab, { sanitizeForPdf } from "./components/QuickChecklist";
 import HomepageScreen from "./components/HomepageScreen";
 import AuthForm from "./components/AuthForm";
 import QuickCheck, { countQuickCheckSignup } from "./components/QuickCheck";
+import StartHere, { markFirstDownload } from "./components/StartHere";
 import { supabase } from "./supabaseClient";
 
 // ── PDF text safety ──────────────────────────────────────────────────────
@@ -3243,7 +3244,7 @@ function DocumentConsentModal({ open, docLabel, checked, onCheck, onCancel, onCo
   );
 }
 
-function ScoringScreen({ assessmentId, oes, standards, onRefresh, hospitalName, onNavPricing }) {
+function ScoringScreen({ assessmentId, oes, standards, onRefresh, hospitalName, hospitalId, onNavPricing }) {
   const [filter,setFilter]=useState("ALL"); const [chFilter,setChFilter]=useState("ALL");
   const [search,setSearch]=useState("");
   const [toast,setToast]=useState(null); const [saving,setSaving]=useState({});
@@ -3320,6 +3321,7 @@ function ScoringScreen({ assessmentId, oes, standards, onRefresh, hospitalName, 
       a.download=`${doc.standard_code}_${doc.document_type}_${cleanHospital.replace(/[^a-zA-Z0-9]/g,'_')}.docx`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),10000);
+      markFirstDownload(hospitalId);
       hcoDocToastFor({type:'DOWNLOADED',sev:'SUCCESS',msg:`${doc.standard_code} ${doc.document_type} saved, personalised for ${cleanHospital}.`});
     }catch(e){
       console.error('HCO v2 document download failed:',e);
@@ -7921,6 +7923,7 @@ export default function App() {
       a.download=`${doc.standard_code}_${doc.document_type}_${cleanHospital.replace(/[^a-zA-Z0-9]/g,'_')}.docx`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),10000);
+      markFirstDownload(context?.hospitalId);
       shcoPolicyToastFor({type:'DOWNLOADED',sev:'SUCCESS',msg:`${doc.standard_code} ${doc.document_type} saved, personalised for ${cleanHospital}.`});
     }catch(e){
       console.error('SHCO v2 document download failed:',e);
@@ -8834,6 +8837,7 @@ export default function App() {
       a.download = `${stdCode}_${cleanHospital.replace(/[^a-zA-Z0-9]/g,'_')}.docx`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),10000);
+      markFirstDownload(context?.hospitalId);
       shcoPolicyToastFor({type:'DOWNLOADED',sev:'SUCCESS',msg:`${stdCode} policy saved, personalised for ${cleanHospital}.`});
     } catch(e){
       console.error('SHCO v2 policy download failed:',e);
@@ -11470,6 +11474,7 @@ export default function App() {
     // ── Dashboard sub-render ──────────────────────────────────────────────
     const renderDashboard=()=>(
       <div style={{padding:'12px 16px 40px'}}>
+        {!isPaid&&<StartHere programme="shco" hospitalId={context?.hospitalId} hospitalName={context?.hospitalName} T={T} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION} onNavPricing={()=>setScreen('pricing')}/>}
         {/* Assessment mode cards */}
         <div id="shco-tour-assess-mode" style={{marginBottom:12}}>
           <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:1,marginBottom:8}}>ASSESSMENT MODE</div>
@@ -14081,8 +14086,9 @@ export default function App() {
       )}
 
       <div style={{maxWidth:1200,margin:"0 auto",padding:"16px"}}>
+        {screen==="dashboard"&&!isPaid&&<StartHere programme="hco" hospitalId={context?.hospitalId} hospitalName={context?.hospitalName} T={T} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION} onNavPricing={()=>setScreen('pricing')}/>}
         {screen==="dashboard"&&<Dashboard decision={decision} gaps={gaps} onNav={id=>navigate({screen:id})} onExportPDF={generatePDF} pdfLoading={pdfLoading}/>}
-        {screen==="scoring"&&<ScoringScreen assessmentId={context?.assessmentId} oes={oes} standards={standards} onRefresh={()=>loadData(context)} hospitalName={context?.hospitalName} onNavPricing={()=>setScreen('pricing')}/>}
+        {screen==="scoring"&&<ScoringScreen assessmentId={context?.assessmentId} oes={oes} standards={standards} onRefresh={()=>loadData(context)} hospitalName={context?.hospitalName} hospitalId={context?.hospitalId} onNavPricing={()=>setScreen('pricing')}/>}
         {screen==="gaps"&&<GapFixScreen assessmentId={context?.assessmentId} gaps={gaps} onRefresh={()=>loadData(context)} onDownloadReport={generatePDF} pdfLoading={pdfLoading}/>}
         {screen==="checklist"&&<QuickChecklistTab T={T} programme="hco" hospitalId={context?.hospitalId} assessmentId={context?.assessmentId} hospitalName={context?.hospitalName} refData={QUICK_CHECKLIST_REF}/>}
         {screen==="committees"&&<CommitteesScreen hospitalId={context?.hospitalId} committeesView={committeesView} navigate={navigate} selectedProgramme={selectedProgramme}/>}
