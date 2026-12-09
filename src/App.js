@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, CartesianGrid } from "recharts";
 import jsPDF from 'jspdf';
-import AIAssistantWidget from "./components/AIAssistantWidget";
 import QuickChecklistTab, { sanitizeForPdf } from "./components/QuickChecklist";
 import HomepageScreen from "./components/HomepageScreen";
 import AuthForm from "./components/AuthForm";
@@ -7935,8 +7934,6 @@ export default function App() {
   const [shcoFullShowTip, setShcoFullShowTip] = useState({});
   const [shcoFullGapFilter, setShcoFullGapFilter] = useState('ALL');
   const [shcoFullGapSearch, setShcoFullGapSearch] = useState('');
-  const [aiWidgetOpen, setAiWidgetOpen] = useState(false);
-  const [aiWidgetTrigger, setAiWidgetTrigger] = useState({ code: null, id: 0 });
   const [shcoFullCapaForm, setShcoFullCapaForm] = useState({});
   const [shcoFullCapaSaving, setShcoFullCapaSaving] = useState({});
   const [shcoFullCapaDb, setShcoFullCapaDb] = useState({});
@@ -11742,11 +11739,6 @@ export default function App() {
                             color:shcoFullShowTip[oe.oe_code]?T.blue:T.muted}}>
                           {shcoFullShowTip[oe.oe_code]?'▲ Hide':'? How to achieve'}
                         </button>
-                        <button onClick={()=>{setAiWidgetOpen(true);setAiWidgetTrigger({code:oe.oe_code,id:Date.now()});}}
-                          style={{padding:'3px 10px',borderRadius:7,fontSize:11,cursor:'pointer',
-                            background:T.gold+'18',border:`1px solid ${T.gold}55`,color:T.gold,fontWeight:600}}>
-                          ✦ Ask Gennie
-                        </button>
                       </div>
                       <div style={{fontSize:13,color:T.text,lineHeight:1.6,marginBottom:8}}>{oe.text}</div>
                       {shcoFullShowTip[oe.oe_code]&&(()=>{
@@ -14109,15 +14101,6 @@ export default function App() {
         {screen==="clinical-audit"&&<ClinicalAuditScreen hospitalId={context?.hospitalId} canAccessFull={isPaid} isPaid={isPaid} navigate={navigate}/>}
       </div>
 
-      {selectedProgramme==="shco-full"&&(
-        <AIAssistantWidget
-          T={T}
-          open={aiWidgetOpen}
-          onOpen={()=>setAiWidgetOpen(true)}
-          onClose={()=>setAiWidgetOpen(false)}
-          trigger={aiWidgetTrigger}
-        />
-      )}
       {hasTour&&tourStep!==null&&<WalktourOverlay step={tourStep} totalSteps={activeSteps.length} onNext={nextTourStep} onSkip={dismissTour} steps={activeSteps}/>}
       <DocumentConsentModal
         open={!!pendingShcoDownload}

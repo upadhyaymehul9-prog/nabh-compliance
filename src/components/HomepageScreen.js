@@ -984,7 +984,6 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
                 <li><i className="ti ti-check" aria-hidden="true"></i> PDF gap &amp; CAPA reports</li>
                 <li><i className="ti ti-check" aria-hidden="true"></i> Policy, SOPs &amp; Records document downloads</li>
                 <li><i className="ti ti-check" aria-hidden="true"></i> Full-year scheduling calendar</li>
-                <li><i className="ti ti-check" aria-hidden="true"></i> AI assistant grounded in the standards (SHCO today, HCO coming soon)</li>
               </ul>
             </div>
           </div>
