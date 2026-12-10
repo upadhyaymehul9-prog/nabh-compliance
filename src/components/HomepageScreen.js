@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import AuthForm from "./AuthForm";
 
-const YOUTUBE_PROMO_ID = "de3TKt7LfT8";
+const YOUTUBE_PROMO_ID = "dce5A6swkhY";
 const YOUTUBE_PROMO_URL = `https://www.youtube.com/watch?v=${YOUTUBE_PROMO_ID}`;
 const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/dr-mehul-upadhyay-039a07197";
 const COMPANY_LINKEDIN_URL = "https://www.linkedin.com/company/135244094/";
@@ -700,7 +700,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             <div className="hero-video" id="promo-video">
               <div className="hero-video-cap">
                 <i className="ti ti-player-play" aria-hidden="true"></i>
-                2-min product overview
+                3-min product overview
               </div>
               <div className="hero-video-inner">
                 <iframe
