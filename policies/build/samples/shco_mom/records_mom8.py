@@ -40,7 +40,7 @@ r("MOM.8_Record_05_monthly_register_reconciliation_summary", 8, 5, "Monthly Regi
 r("MOM.8_Record_06_stop_work_register_discrepancy_investigation_log", 8, 6, "Register Differences: Investigation Log",
   "MOM.8.e",
   ["Each difference between a register and the stock, what was found and what was decided."],
-  ["Date found", "Medicine", "Difference", "What was found", "Told to committee on", "Action decided",
+  ["Date found", "Medicine", "Difference", "What was found", "Told to medicine committee on", "Action decided",
    "Closed on"],
   ["30-09-2026", "Injection X 10 mg", "1 ampoule short", "Wasted dose not written", "01-10-2026",
    "Teaching on writing waste", "05-10-2026"], ["DGHSM8"])

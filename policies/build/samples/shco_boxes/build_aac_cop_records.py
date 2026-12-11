@@ -16,6 +16,8 @@ import levels  # noqa: E402
 import boxes_gen  # noqa: E402
 import purposes_aac  # noqa: E402
 import purposes_cop  # noqa: E402
+import all_boxes  # noqa: E402
+import box1_texts  # noqa: E402
 import permission  # noqa: E402
 import postclean  # noqa: E402
 
@@ -32,7 +34,7 @@ JOBS = [("AAC", SAMPLES / "shco_aac" / "records.py", levels.aac(), purposes_aac.
 for ch, rec_path, lv, purpose, out in JOBS:
     recs = load(rec_path, ch.lower() + "_records").R
     E.CH, E.OUT = ch, out
-    E.BOXES = boxes_gen.factory(lv)
+    E.BOXES = all_boxes.wrap(boxes_gen.factory(lv, box1_texts.T), purpose)
     E.PURPOSE = purpose
     shutil.rmtree(out, ignore_errors=True)
     (out / "records").mkdir(parents=True)

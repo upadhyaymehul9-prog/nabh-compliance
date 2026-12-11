@@ -32,14 +32,14 @@ r("MOM.4_Record_03_returned_order_log_illegible_unsigned", 4, 3, "Orders That Ca
 r("MOM.4_Record_04_returned_order_log_incomplete_elements_abbreviation_list", 4, 4,
   "Orders With Missing Details: Log", "MOM.4.d",
   ["Each order sent back because the medicine, route, strength or how often was missing, or an abbreviation "
-   "from the hospital's list was used."],
+   "was used that is on the hospital's list of abbreviations not to use."],
   ["Date and time", "Patient ID", "Prescriber", "What was missing or wrong", "Sent back to doctor at",
    "Put right at", "Found by"],
   ["07-09-2026, 10:20", "SH-000318", "Dr XY", "Route not written", "10:25", "10:40", "AB"],
   ["PCIREG4", "NCCWRITE"])
 r("MOM.4_Record_05_noncompliant_order_stop_work_log", 4, 5, "Orders Stopped Again and Again: Log", "MOM.4.a to MOM.4.d",
-  ["Orders from the same source that are stopped more than once, and what the committee decided."],
-  ["Date", "Prescriber or area", "Number of orders stopped", "Main problem", "Told to committee on",
+  ["Orders from the same source that are stopped more than once, and what the medicine committee decided."],
+  ["Date", "Prescriber or area", "Number of orders stopped", "Main problem", "Told to medicine committee on",
    "Action decided", "Status"],
   ["10-09-2026", "Ward 2", "4", "Orders written in nursing notes", "12-09-2026", "Teaching for ward staff",
    "Open"], ["DGHSM4"])

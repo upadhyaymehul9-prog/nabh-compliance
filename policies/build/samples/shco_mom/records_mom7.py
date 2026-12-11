@@ -35,8 +35,8 @@ r("MOM.7_Record_04_medication_event_reporting_analysis_timeline_record", 7, 4,
   ["E-001", "19-09-2026, 14:15", "19-09-2026, 14:30", "21-09-2026", "Yes", "Look-alike packs on one shelf", "CD"],
   ["INC", "DGHSM7"])
 r("MOM.7_Record_05_medication_event_capa_trend_log", 7, 5, "Action and Patterns: Log", "MOM.7.e",
-  ["Each action decided from an analysis, its status, and the patterns the committee found."],
+  ["Each action decided from an analysis, its status, and the patterns the medicine committee found."],
   ["Event number", "Action decided", "Responsible person", "Due date", "Status", "Date closed",
-   "Pattern seen by the committee"],
+   "Pattern seen by the medicine committee"],
   ["E-001", "Move one of the look-alike packs", "AB", "30-09-2026", "Closed", "28-09-2026",
    "Second look-alike event this quarter"], ["INC", "DGHSM7"])

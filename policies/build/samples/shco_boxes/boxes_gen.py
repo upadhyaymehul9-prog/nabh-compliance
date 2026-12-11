@@ -28,10 +28,13 @@ def _join(items):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def factory(LEVELS):
+def factory(LEVELS, BOX1=None):
     def make(r):
         name, code, num, title, codes, shows, cols, example, refs = r
         shows = [shows] if isinstance(shows, str) else shows
+        _k = re.match(r"^((?:AAC|COP|MOM)\.\d+_Record_\d+)", name)
+        if BOX1 and _k and _k.group(1) in BOX1:
+            shows = [BOX1[_k.group(1)]]
         t1 = " ".join(shows) + (" Whoever is responsible adds one new row each time it happens. The shaded row is a "
                                 "worked example, for training only. Delete it when you start to use the record.")
         pairs = [f"{c}: {v}" for c, v in zip(cols, example) if v][:5]

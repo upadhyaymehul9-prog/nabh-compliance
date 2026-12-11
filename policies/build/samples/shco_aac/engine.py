@@ -20,6 +20,7 @@ H = B.H
 BLANK = B.BLANK
 OUT = HERE / "out"
 PURPOSE = None  # optional hook: callable(record tuple) -> [lines] (purpose section after the disclaimer)
+DEFS = None  # optional hook: callable(policy or SOP dict) -> [(word, meaning)] (a "Words used" section)
 BOXES = None  # optional hook: callable(record tuple) -> [(title, text)] x3 (green boxes)
 CH = "AAC"  # chapter code; another chapter sets E.CH and E.OUT before building
 
@@ -82,6 +83,12 @@ def policy(d):
     A("h1", "1. Purpose and scope")
     for line in d["purpose"]:
         A("li", line)
+    if DEFS:
+        items = DEFS(d)
+        if items:
+            A("h1", "Words used in this policy")
+            A("p", "Our own plain-language meanings (good practice, not NABH text).")
+            table([["Word", "What it means"]] + [list(x) for x in items], [55, 110])
     A("h1", "2. Policy")
     for i, (head, lines) in enumerate(d["topics"], 1):
         A("h2", f"2.{i} {head}")
@@ -109,6 +116,12 @@ def sop(d):
            "at the end, before approval.")
     A("h1", "1. Purpose")
     A("p", d["purpose"])
+    if DEFS:
+        items = DEFS(d)
+        if items:
+            A("h2", "Words used in this procedure")
+            A("p", "Our own plain-language meanings (good practice, not NABH text).")
+            table([["Word", "What it means"]] + [list(x) for x in items], [55, 110])
     num = 1
     for head, blocks in d["sections"]:
         num += 1
@@ -200,6 +213,11 @@ def record(r):
     t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
     for row in t.rows:
         row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+    if BOXES:  # never leave the header or the "worked example" bar alone at the foot of a page
+        for row in t.rows[:3]:
+            for c in row.cells:
+                for para in c.paragraphs:
+                    para.paragraph_format.keep_with_next = True
     A("p", "Checked by: " + BLANK + "   Date: " + BLANK)
     references(list(refs) + ["NABH"], "References")
     disclaimer(A)

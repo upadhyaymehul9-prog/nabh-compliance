@@ -15,29 +15,29 @@ r("MOM.2_Record_01_storage_temperature_inspection_log", 2, 1, "Storage Condition
   ["20-08-2026, 09:00", "Pharmacy refrigerator", "As written on the label", "Example reading", "Yes", "None", "AB"],
   ["DGHSM", "DRSTORE"])
 r("MOM.2_Record_02_monthly_stock_count_reconciliation_record", 2, 2, "Stock Count and Register Check", "MOM.2.b",
-  ["Each count of stock compared with the register, and the reason for any difference."],
-  ["Date", "Place (pharmacy or ward)", "Medicine and strength", "Count in hand", "Count in register",
+  ["Each count of stock compared with the stock register (the book or sheet that shows how much of each medicine should be there), and the reason for any difference."],
+  ["Date", "Place (pharmacy or ward)", "Medicine and strength", "Count in hand", "Count in stock register",
    "Difference", "Reason found", "Checked by"],
   ["21-08-2026", "Pharmacy", "Example medicine, 500 mg tablet", "100", "100", "0", "None", "AB"],
   ["DGHSM"])
 r("MOM.2_Record_03_high_risk_lasa_list_safeguard_inspection", 2, 3, "High-Risk and Look-Alike Lists: Approval "
   "and Safeguard Check", "MOM.2.c",
-  ["Each approval or review of the two lists, and each check that the safeguards are in place in the store."],
+  ["Each approval or review of the hospital's two lists (high-risk medicines, and look-alike or sound-alike medicines), and each check that the safeguards for them are in place in the store."],
   ["Date", "List (high-risk / look-alike)", "Approved or reviewed by", "Safeguard checked",
    "In place (Yes / No)", "Action taken", "Checked by"],
-  ["22-08-2026", "Look-alike list", "Committee chair", "Bins kept apart, bold labels", "Yes", "None",
+  ["22-08-2026", "Look-alike list", "Medicine committee chair", "Bins kept apart, bold labels", "Yes", "None",
    "Pharmacist"], ["DGHSM", "WHOLASA", "WHOHR"])
 r("MOM.2_Record_04_high_risk_outside_pharmacy_approval_audit_log", 2, 4, "High-Risk Medicines Outside the "
   "Pharmacy: Approval and Check", "MOM.2.d",
   ["Each area approved to keep a high-risk medicine, the medicine, why it is needed there, and each check."],
-  ["Date", "Area", "High-risk medicine kept", "Why it is needed there", "Approved by committee on",
+  ["Date", "Area", "High-risk medicine kept", "Why it is needed there", "Approved by medicine committee on",
    "Safeguards seen (Yes / No)", "Checked by"],
   ["23-08-2026", "Example emergency area", "Example medicine", "Needed for an emergency in this area",
    "20-08-2026", "Yes", "Pharmacist"], ["DGHSM", "WHOHR"])
 r("MOM.2_Record_05_emergency_medication_layout_uniformity_verification", 2, 5, "Emergency Cart and Tray: Layout "
   "Check", "MOM.2.e",
-  ["Each check of an emergency cart or tray against the master layout and the approved list."],
-  ["Date", "Cart or tray (place)", "Matches master layout (Yes / No)", "Matches the approved list (Yes / No)",
+  ["Each check of an emergency cart or tray against its master layout (the fixed plan of what goes where) and the approved list of emergency medicines."],
+  ["Date", "Cart or tray (place)", "Matches master layout (Yes / No)", "Matches the approved emergency medicines list (Yes / No)",
    "Difference found", "Corrected on", "Checked by"],
   ["24-08-2026", "Example ward, tray 1", "Yes", "Yes", "None", "Not needed", "Pharmacist"], ["DGHSM"])
 r("MOM.2_Record_06_daily_emergency_medication_checklist_replenishment_log", 2, 6, "Emergency Medicines: Check "
