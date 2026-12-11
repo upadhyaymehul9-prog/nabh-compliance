@@ -19,6 +19,8 @@ from refs import REF, CEA_KEYS  # noqa: E402
 H = B.H
 BLANK = B.BLANK
 OUT = HERE / "out"
+PURPOSE = None  # optional hook: callable(record tuple) -> [lines] (purpose section after the disclaimer)
+BOXES = None  # optional hook: callable(record tuple) -> [(title, text)] x3 (green boxes)
 CH = "AAC"  # chapter code; another chapter sets E.CH and E.OUT before building
 
 DISCLAIMER = [
@@ -151,15 +153,43 @@ def record(r):
     A("title", f"{CH}.{code} Record {num:02d}: {title}")
     A("title", H)
     A("p", "NABH SHCO codes: " + codes)
-    A("h1", "What this record shows")
-    for s in shows:
-        A("li", s)
+    if BOXES:
+        for box_title, box_text in BOXES(r):
+            bt = B.grid(doc, [[box_title], [box_text]], [250], bold_first_row=True,
+                        fill_rows={0: "E2F0D9", 1: "E2F0D9"})
+            for row in bt.rows:
+                row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+            for row in bt.rows[:-1]:
+                for c in row.cells:
+                    c.paragraphs[0].paragraph_format.keep_with_next = True
+            sp = OxmlElement("w:p")
+            sp_ppr = OxmlElement("w:pPr")
+            sp_sp = OxmlElement("w:spacing")
+            sp_sp.set(qn("w:before"), "0")
+            sp_sp.set(qn("w:after"), "0")
+            sp_sp.set(qn("w:line"), "120")
+            sp_sp.set(qn("w:lineRule"), "exact")
+            sp_ppr.append(sp_sp)
+            sp.append(sp_ppr)
+            B.add(doc, sp)
+    else:
+        A("h1", "What this record shows")
+        for s in shows:
+            A("li", s)
     A("h1", "Log sheet")
     A("p", "Month and year: " + BLANK + "      Sheet No.: " + BLANK)
     k = len(cols)
     assert len(example) == k, name
     weight = [max(len(c), len(e), 10) ** 0.6 for c, e in zip(cols, example)]
     widths = [round(250 * w / sum(weight)) for w in weight]
+    if BOXES:  # keep every word whole: give each column room for its longest word, share the rest by weight
+        def _longest(*texts):
+            return max((len(x) for t in texts for x in str(t).split()), default=4)
+        mins = [_longest(c, e) * 1.9 + 4.5 for c, e in zip(cols, example)]
+        if sum(mins) > 235:
+            mins = [m * 235 / sum(mins) for m in mins]
+        slack = 250 - sum(mins)
+        widths = [round(m + slack * w / sum(weight)) for m, w in zip(mins, weight)]
     note = ["WORKED EXAMPLE, FOR TRAINING ONLY. This is not real data."] + [""] * (k - 1)
     rows = [cols, note, example] + [[""] * k for _ in range(10)]
     t = B.grid(doc, rows, widths, bold_first_row=True, fill_rows={0: "D9E2F3", 1: "FFF2CC", 2: "FFF2CC"})
@@ -173,4 +203,8 @@ def record(r):
     A("p", "Checked by: " + BLANK + "   Date: " + BLANK)
     references(list(refs) + ["NABH"], "References")
     disclaimer(A)
+    if PURPOSE:
+        A("h1", "What purpose does this record serve?")
+        for line in PURPOSE(r):
+            A("li", line)
     doc.save(OUT / "records" / f"{name}.docx")
