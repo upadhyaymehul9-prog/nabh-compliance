@@ -43,3 +43,6 @@ policies/source/*.pdf
 
 # Copyrighted NABH source PDFs — do not commit
 policies/source/NABH-HCO-6th-Edition-Standards-Guidebook.pdf
+
+# SHCO first-3-chapters upload: copies of the live files taken before overwriting
+policies/build/_backup_shco_first3/

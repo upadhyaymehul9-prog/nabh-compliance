@@ -18,6 +18,8 @@ TOOLS = [
     (r"[Oo]bstetric [Ee]arly [Ww]arning|obstetric warning|[Ee]arly [Ww]arning (chart for mothers|Record: Mother)",
      "mothers' early warning chart", "the owner of the chart you choose"),
     (r"[Pp]artograph", "partograph", "Ministry of Health and Family Welfare, or the owner of the chart you use"),
+    (r"\bISMP\b|Institute for Safe Medication Practices", "ISMP lists of high-alert and confused medicines",
+     "the Institute for Safe Medication Practices, ismp.org"),
     (r"Glasgow Coma Scale", "Glasgow Coma Scale", "glasgowcomascale.org"),
     (r"Triage Tool|triage tool", "WHO Interagency Integrated Triage Tool", "WHO, who.int/copyright"),
     (r"[Ss]urgical [Ss]afety [Cc]hecklist", "WHO Surgical Safety Checklist", "WHO, who.int/copyright"),

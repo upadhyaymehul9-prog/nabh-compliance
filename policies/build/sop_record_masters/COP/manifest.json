@@ -10,35 +10,35 @@
     "document_type": "record",
     "standard_code": "COP.1",
     "record_index": 1,
-    "title": "Two-identifier confirmation log"
+    "title": "Patient Identification Check"
   },
   {
     "file": "Records/COP.1_Record_02_applicable_law_list_review_log.docx",
     "document_type": "record",
     "standard_code": "COP.1",
     "record_index": 2,
-    "title": "Applicable-law list and review log"
+    "title": "List of Applicable Laws"
   },
   {
     "file": "Records/COP.1_Record_03_clinical_protocol_register.docx",
     "document_type": "record",
     "standard_code": "COP.1",
     "record_index": 3,
-    "title": "Clinical protocol register"
+    "title": "Clinical Guideline Register"
   },
   {
     "file": "Records/COP.1_Record_04_cross_setting_consistency_audit.docx",
     "document_type": "record",
     "standard_code": "COP.1",
     "record_index": 4,
-    "title": "Cross-setting protocol consistency audit log"
+    "title": "Same Care Check Across Areas"
   },
   {
     "file": "Records/COP.1_Record_05_telemedicine_consultation_log.docx",
     "document_type": "record",
     "standard_code": "COP.1",
     "record_index": 5,
-    "title": "Telemedicine consultation log (or written decision record)"
+    "title": "Telemedicine Consultation Log"
   },
   {
     "file": "SOP_COP.2.a_to_k_emergency_ambulance_disaster.docx",
@@ -51,70 +51,70 @@
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 1,
-    "title": "Emergency area identification and signage check log"
+    "title": "Emergency Signage Check"
   },
   {
     "file": "Records/COP.2_Record_02_mlc_register.docx",
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 2,
-    "title": "Medico-legal case (MLC) register"
+    "title": "Medico-Legal Case Register"
   },
   {
     "file": "Records/COP.2_Record_03_triage_log.docx",
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 3,
-    "title": "Triage log"
+    "title": "Emergency Triage Log"
   },
   {
     "file": "Records/COP.2_Record_04_waiting_reassessment_log.docx",
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 4,
-    "title": "Waiting-patient reassessment log"
+    "title": "Waiting Patient Check"
   },
   {
     "file": "Records/COP.2_Record_05_disposition_discharge_note_register.docx",
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 5,
-    "title": "Emergency disposition and discharge note register"
+    "title": "Emergency Outcome and Discharge Note"
   },
   {
     "file": "Records/COP.2_Record_06_emergency_qa_log.docx",
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 6,
-    "title": "Emergency-care quality indicator and review log"
+    "title": "Emergency Quality Review"
   },
   {
     "file": "Records/COP.2_Record_07_brought_dead_death_within_minutes_register.docx",
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 7,
-    "title": "Brought-dead and death-within-minutes register"
+    "title": "Dead on Arrival and Early Death Register"
   },
   {
     "file": "Records/COP.2_Record_08_ambulance_readiness_checklist.docx",
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 8,
-    "title": "Ambulance readiness checklist (access, fitness, equipment and medications)"
+    "title": "Ambulance Daily Check"
   },
   {
     "file": "Records/COP.2_Record_09_ambulance_transit_treatment_run_sheet.docx",
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 9,
-    "title": "Ambulance transit/run sheet"
+    "title": "Ambulance Run Sheet"
   },
   {
     "file": "Records/COP.2_Record_10_disaster_epidemic_plan_drill_log.docx",
     "document_type": "record",
     "standard_code": "COP.2",
     "record_index": 10,
-    "title": "Disaster/epidemic/community-emergency plan review and drill log"
+    "title": "Disaster Drill and Plan Review"
   },
   {
     "file": "SOP_COP.3.a_to_d_cardio_pulmonary_resuscitation.docx",
@@ -127,28 +127,28 @@
     "document_type": "record",
     "standard_code": "COP.3",
     "record_index": 1,
-    "title": "Resuscitation call and response log"
+    "title": "Resuscitation Call Log"
   },
   {
     "file": "Records/COP.3_Record_02_resuscitation_event_record.docx",
     "document_type": "record",
     "standard_code": "COP.3",
     "record_index": 2,
-    "title": "Resuscitation event record"
+    "title": "Resuscitation Event Record (one line per action)"
   },
   {
     "file": "Records/COP.3_Record_03_resuscitation_kit_checklist.docx",
     "document_type": "record",
     "standard_code": "COP.3",
     "record_index": 3,
-    "title": "Resuscitation kit completeness checklist"
+    "title": "Emergency Trolley Check"
   },
   {
     "file": "Records/COP.3_Record_04_post_event_analysis_capa_log.docx",
     "document_type": "record",
     "standard_code": "COP.3",
     "record_index": 4,
-    "title": "Post-event resuscitation analysis and CAPA log"
+    "title": "Resuscitation Review and Actions"
   },
   {
     "file": "SOP_COP.4.a_to_d_nursing_care.docx",
@@ -161,28 +161,28 @@
     "document_type": "record",
     "standard_code": "COP.4",
     "record_index": 1,
-    "title": "Nursing entry documentation audit log"
+    "title": "Nursing Record Check"
   },
   {
     "file": "Records/COP.4_Record_02_nursing_assignment_record.docx",
     "document_type": "record",
     "standard_code": "COP.4",
     "record_index": 2,
-    "title": "Nursing assignment record"
+    "title": "Nursing Assignment Sheet"
   },
   {
     "file": "Records/COP.4_Record_03_nursing_equipment_shortfall_log.docx",
     "document_type": "record",
     "standard_code": "COP.4",
     "record_index": 3,
-    "title": "Nursing equipment availability and shortfall log"
+    "title": "Nursing Equipment Shortage Log"
   },
   {
     "file": "Records/COP.4_Record_04_nursing_cpg_register.docx",
     "document_type": "record",
     "standard_code": "COP.4",
     "record_index": 4,
-    "title": "Nursing clinical practice guideline (CPG) register and implementation log"
+    "title": "Nursing Guideline Register"
   },
   {
     "file": "SOP_COP.5.a_to_f_transfusion_blood_blood_components.docx",
@@ -195,42 +195,42 @@
     "document_type": "record",
     "standard_code": "COP.5",
     "record_index": 1,
-    "title": "Transfusion scope of services and blood bank licence register"
+    "title": "Transfusion Scope and Licence Register"
   },
   {
     "file": "Records/COP.5_Record_02_bedside_identity_administration_record.docx",
     "document_type": "record",
     "standard_code": "COP.5",
     "record_index": 2,
-    "title": "Transfusion bedside identity-check and administration record"
+    "title": "Bedside Check and Transfusion Record"
   },
   {
     "file": "Records/COP.5_Record_03_rational_use_indication_log.docx",
     "document_type": "record",
     "standard_code": "COP.5",
     "record_index": 3,
-    "title": "Rational-use clinical indication log"
+    "title": "Reason for Transfusion Log"
   },
   {
     "file": "Records/COP.5_Record_04_transfusion_donation_consent_record.docx",
     "document_type": "record",
     "standard_code": "COP.5",
     "record_index": 4,
-    "title": "Transfusion and donation consent record"
+    "title": "Consent Register: Transfusion and Donation"
   },
   {
     "file": "Records/COP.5_Record_05_emergency_availability_time_log.docx",
     "document_type": "record",
     "standard_code": "COP.5",
     "record_index": 5,
-    "title": "Emergency blood availability time-measurement log"
+    "title": "Emergency Blood Time Log"
   },
   {
     "file": "Records/COP.5_Record_06_post_transfusion_reaction_analysis_log.docx",
     "document_type": "record",
     "standard_code": "COP.5",
     "record_index": 6,
-    "title": "Post-transfusion form collection and reaction analysis log"
+    "title": "Post-Transfusion and Reaction Review"
   },
   {
     "file": "SOP_COP.6.a_to_f_icu_hdu_care.docx",
@@ -243,42 +243,42 @@
     "document_type": "record",
     "standard_code": "COP.6",
     "record_index": 1,
-    "title": "ICU/HDU admission, discharge and bed-shortage log"
+    "title": "ICU Admission, Discharge and Bed Shortage Log"
   },
   {
     "file": "Records/COP.6_Record_02_staffing_equipment_adequacy_log.docx",
     "document_type": "record",
     "standard_code": "COP.6",
     "record_index": 2,
-    "title": "ICU/HDU staffing and equipment adequacy log"
+    "title": "ICU Staff and Equipment Check"
   },
   {
     "file": "Records/COP.6_Record_03_infection_control_practice_compliance_log.docx",
     "document_type": "record",
     "standard_code": "COP.6",
     "record_index": 3,
-    "title": "ICU/HDU infection-control practice compliance log"
+    "title": "ICU Infection Control Check"
   },
   {
     "file": "Records/COP.6_Record_04_qa_programme_indicator_review_log.docx",
     "document_type": "record",
     "standard_code": "COP.6",
     "record_index": 4,
-    "title": "ICU/HDU quality-assurance indicator and review log"
+    "title": "ICU Quality Indicator Review"
   },
   {
     "file": "Records/COP.6_Record_05_periodic_counselling_log.docx",
     "document_type": "record",
     "standard_code": "COP.6",
     "record_index": 5,
-    "title": "ICU/HDU periodic counselling log"
+    "title": "ICU Family Counselling Record"
   },
   {
     "file": "Records/COP.6_Record_06_end_of_life_decision_record.docx",
     "document_type": "record",
     "standard_code": "COP.6",
     "record_index": 6,
-    "title": "End-of-life decision and brain-stem death declaration record"
+    "title": "End-of-Life Decision Register"
   },
   {
     "file": "SOP_COP.7.a_to_e_safe_obstetric_care.docx",
@@ -291,35 +291,35 @@
     "document_type": "record",
     "standard_code": "COP.7",
     "record_index": 1,
-    "title": "Obstetric scope compliance and sex-determination-prohibition log"
+    "title": "Obstetric Scope and PC-PNDT Check"
   },
   {
     "file": "Records/COP.7_Record_02_high_risk_identification_referral_log.docx",
     "document_type": "record",
     "standard_code": "COP.7",
     "record_index": 2,
-    "title": "High-risk obstetric case identification and referral log"
+    "title": "High-Risk Pregnancy Register"
   },
   {
     "file": "Records/COP.7_Record_03_antenatal_maternal_nutrition_record.docx",
     "document_type": "record",
     "standard_code": "COP.7",
     "record_index": 3,
-    "title": "Antenatal maternal-nutrition assessment record"
+    "title": "Antenatal Nutrition Record"
   },
   {
     "file": "Records/COP.7_Record_04_perinatal_postnatal_monitoring_record.docx",
     "document_type": "record",
     "standard_code": "COP.7",
     "record_index": 4,
-    "title": "Peri-natal and post-natal monitoring record"
+    "title": "Early Warning Record: Mother"
   },
   {
     "file": "Records/COP.7_Record_05_neonatal_backup_birth_registration_log.docx",
     "document_type": "record",
     "standard_code": "COP.7",
     "record_index": 5,
-    "title": "Neonatal-backup attendance and birth/stillbirth registration log"
+    "title": "Birth, Newborn Support and Registration Log"
   },
   {
     "file": "SOP_COP.8.a_to_f_paediatric_neonatal_services.docx",
@@ -332,42 +332,42 @@
     "document_type": "record",
     "standard_code": "COP.8",
     "record_index": 1,
-    "title": "Paediatric/neonatal scope compliance and referral log"
+    "title": "Newborn and Child Referral Log"
   },
   {
     "file": "Records/COP.8_Record_02_neonatal_guideline_care_record.docx",
     "document_type": "record",
     "standard_code": "COP.8",
     "record_index": 2,
-    "title": "Neonatal guideline-consonant care record"
+    "title": "Newborn Care Record"
   },
   {
     "file": "Records/COP.8_Record_03_age_specific_competency_assignment_log.docx",
     "document_type": "record",
     "standard_code": "COP.8",
     "record_index": 3,
-    "title": "Age-specific competency assignment log"
+    "title": "Child Care Competency and Duty Log"
   },
   {
     "file": "Records/COP.8_Record_04_special_care_provisions_checklist.docx",
     "document_type": "record",
     "standard_code": "COP.8",
     "record_index": 4,
-    "title": "Special-care provisions checklist"
+    "title": "Child-Friendly and Safe Area Check"
   },
   {
     "file": "Records/COP.8_Record_05_paediatric_assessment_record.docx",
     "document_type": "record",
     "standard_code": "COP.8",
     "record_index": 5,
-    "title": "Paediatric nutrition/growth/development/immunisation assessment record"
+    "title": "Child Nutrition, Growth, Development and Immunisation"
   },
   {
     "file": "Records/COP.8_Record_06_abduction_prevention_abuse_response_log.docx",
     "document_type": "record",
     "standard_code": "COP.8",
     "record_index": 6,
-    "title": "Neonate-matching, abduction-prevention and abuse-response log"
+    "title": "Child Protection Incident and Drill Log"
   },
   {
     "file": "SOP_COP.9.a_to_e_procedural_sedation.docx",
@@ -380,42 +380,42 @@
     "document_type": "record",
     "standard_code": "COP.9",
     "record_index": 1,
-    "title": "Sedation guidance, location and depth register"
+    "title": "Sedation Places and Depth Register"
   },
   {
     "file": "Records/COP.9_Record_02_room_readiness_checklist.docx",
     "document_type": "record",
     "standard_code": "COP.9",
     "record_index": 2,
-    "title": "Pre-sedation room readiness checklist"
+    "title": "Sedation Room Readiness Check"
   },
   {
     "file": "Records/COP.9_Record_03_sedation_informed_consent_log.docx",
     "document_type": "record",
     "standard_code": "COP.9",
     "record_index": 3,
-    "title": "Procedural sedation informed consent log"
+    "title": "Sedation Consent Register"
   },
   {
     "file": "Records/COP.9_Record_04_sedation_competence_assignment_log.docx",
     "document_type": "record",
     "standard_code": "COP.9",
     "record_index": 4,
-    "title": "Sedation competence assignment log"
+    "title": "Sedation Staff Competence and Duty Log"
   },
   {
     "file": "Records/COP.9_Record_05_intra_procedure_monitoring_record.docx",
     "document_type": "record",
     "standard_code": "COP.9",
     "record_index": 5,
-    "title": "Intra-procedure sedation monitoring record"
+    "title": "Sedation Monitoring Chart"
   },
   {
     "file": "Records/COP.9_Record_06_recovery_discharge_record.docx",
     "document_type": "record",
     "standard_code": "COP.9",
     "record_index": 6,
-    "title": "Post-procedure recovery and objective discharge record"
+    "title": "Sedation Recovery and Discharge Record"
   },
   {
     "file": "SOP_COP.10.a_to_h_anaesthesia_services.docx",
@@ -428,56 +428,56 @@
     "document_type": "record",
     "standard_code": "COP.10",
     "record_index": 1,
-    "title": "Anaesthesia guidance, location, type and role register"
+    "title": "Anaesthesia Places and Persons Register"
   },
   {
     "file": "Records/COP.10_Record_02_pre_anaesthesia_assessment_plan_record.docx",
     "document_type": "record",
     "standard_code": "COP.10",
     "record_index": 2,
-    "title": "Pre-anaesthesia assessment and documented plan record"
+    "title": "Pre-Anaesthesia Assessment and Plan"
   },
   {
     "file": "Records/COP.10_Record_03_pre_induction_assessment_record.docx",
     "document_type": "record",
     "standard_code": "COP.10",
     "record_index": 3,
-    "title": "Pre-induction assessment record"
+    "title": "Pre-Induction Check"
   },
   {
     "file": "Records/COP.10_Record_04_anaesthesia_informed_consent_log.docx",
     "document_type": "record",
     "standard_code": "COP.10",
     "record_index": 4,
-    "title": "Anaesthesia informed consent log"
+    "title": "Anaesthesia Consent Register"
   },
   {
     "file": "Records/COP.10_Record_05_intra_anaesthesia_monitoring_record.docx",
     "document_type": "record",
     "standard_code": "COP.10",
     "record_index": 5,
-    "title": "Intra-anaesthesia monitoring record"
+    "title": "Anaesthesia Monitoring Chart"
   },
   {
     "file": "Records/COP.10_Record_06_post_anaesthesia_recovery_discharge_record.docx",
     "document_type": "record",
     "standard_code": "COP.10",
     "record_index": 6,
-    "title": "Post-anaesthesia recovery and objective discharge record"
+    "title": "Recovery and Discharge from Recovery"
   },
   {
     "file": "Records/COP.10_Record_07_anaesthesia_type_medicines_record.docx",
     "document_type": "record",
     "standard_code": "COP.10",
     "record_index": 7,
-    "title": "Anaesthesia type and medicines record"
+    "title": "Type of Anaesthesia and Medicines"
   },
   {
     "file": "Records/COP.10_Record_08_intraoperative_adverse_event_register.docx",
     "document_type": "record",
     "standard_code": "COP.10",
     "record_index": 8,
-    "title": "Intra-operative adverse anaesthesia event register"
+    "title": "Anaesthesia Adverse Event Register"
   },
   {
     "file": "SOP_COP.11.a_to_j_procedures_operation_theatre.docx",
@@ -490,70 +490,70 @@
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 1,
-    "title": "Procedural and operation-theatre guidance in-use register"
+    "title": "Theatre and Procedure Room Register"
   },
   {
     "file": "Records/COP.11_Record_02_preoperative_assessment_diagnosis_instructions_record.docx",
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 2,
-    "title": "Pre-operative assessment, diagnosis and instructions record"
+    "title": "Pre-Operative Assessment and Instructions"
   },
   {
     "file": "Records/COP.11_Record_03_procedural_informed_consent_log.docx",
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 3,
-    "title": "Procedural informed consent log"
+    "title": "Procedure Consent Register"
   },
   {
     "file": "Records/COP.11_Record_04_surgical_safety_checklist_wrong_site_prevention_log.docx",
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 4,
-    "title": "Surgical-safety checklist and wrong-site prevention log"
+    "title": "Surgical Safety Checklist Record"
   },
   {
     "file": "Records/COP.11_Record_05_theatre_standard_precautions_briefing_log.docx",
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 5,
-    "title": "Theatre standard-precautions briefing and compliance log"
+    "title": "Theatre Standard Precautions Check"
   },
   {
     "file": "Records/COP.11_Record_06_operation_note_postoperative_plan_record.docx",
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 6,
-    "title": "Operation note and post-operative care plan record"
+    "title": "Operation Note and After-Care Plan"
   },
   {
     "file": "Records/COP.11_Record_07_theatre_facilities_equipment_supplies_checklist.docx",
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 7,
-    "title": "Theatre facilities, equipment and supplies checklist"
+    "title": "Theatre Readiness Checklist"
   },
   {
     "file": "Records/COP.11_Record_08_theatre_quality_assurance_programme_log.docx",
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 8,
-    "title": "Theatre quality-assurance programme log"
+    "title": "Theatre Quality Indicator Review"
   },
   {
     "file": "Records/COP.11_Record_09_organ_transplant_programme_status_compliance_record.docx",
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 9,
-    "title": "Organ transplant programme status and compliance record"
+    "title": "Organ Transplant Status Review"
   },
   {
     "file": "Records/COP.11_Record_10_organ_donation_awareness_record.docx",
     "document_type": "record",
     "standard_code": "COP.11",
     "record_index": 10,
-    "title": "Organ-donation awareness record"
+    "title": "Organ and Eye Donation Awareness Record"
   },
   {
     "file": "SOP_COP.12.a_to_f_higher_risk_patients.docx",
@@ -566,42 +566,42 @@
     "document_type": "record",
     "standard_code": "COP.12",
     "record_index": 1,
-    "title": "Vulnerable-patient identification and management register"
+    "title": "Vulnerable Patient Register"
   },
   {
     "file": "Records/COP.12_Record_02_care_environment_measures_log.docx",
     "document_type": "record",
     "standard_code": "COP.12",
     "record_index": 2,
-    "title": "Care-environment measures log"
+    "title": "Safe Surroundings Check"
   },
   {
     "file": "Records/COP.12_Record_03_falls_risk_identification_management_record.docx",
     "document_type": "record",
     "standard_code": "COP.12",
     "record_index": 3,
-    "title": "Falls-risk identification and management record"
+    "title": "Falls Risk Assessment (Morse)"
   },
   {
     "file": "Records/COP.12_Record_04_pressure_ulcer_risk_identification_management_record.docx",
     "document_type": "record",
     "standard_code": "COP.12",
     "record_index": 4,
-    "title": "Pressure-ulcer risk identification and management record"
+    "title": "Pressure Ulcer Risk Record (Braden)"
   },
   {
     "file": "Records/COP.12_Record_05_dvt_vte_risk_identification_management_record.docx",
     "document_type": "record",
     "standard_code": "COP.12",
     "record_index": 5,
-    "title": "DVT/VTE risk identification and management record"
+    "title": "Clot (VTE) Risk Record"
   },
   {
     "file": "Records/COP.12_Record_06_restraint_order_episode_record.docx",
     "document_type": "record",
     "standard_code": "COP.12",
     "record_index": 6,
-    "title": "Restraint order and episode record"
+    "title": "Restraint Order and Monitoring"
   },
   {
     "file": "SOP_COP.13.a_to_f_pain_rehabilitation_nutrition.docx",
@@ -614,41 +614,41 @@
     "document_type": "record",
     "standard_code": "COP.13",
     "record_index": 1,
-    "title": "Pain assessment and management plan record"
+    "title": "Pain Assessment Record"
   },
   {
     "file": "Records/COP.13_Record_02_pain_titration_record.docx",
     "document_type": "record",
     "standard_code": "COP.13",
     "record_index": 2,
-    "title": "Pain titration record"
+    "title": "Pain Treatment and Response"
   },
   {
     "file": "Records/COP.13_Record_03_rehabilitation_scope_alignment_record.docx",
     "document_type": "record",
     "standard_code": "COP.13",
     "record_index": 3,
-    "title": "Rehabilitation scope and service-directory alignment record"
+    "title": "Rehabilitation Scope Review"
   },
   {
     "file": "Records/COP.13_Record_04_collaborative_rehabilitation_plan_record.docx",
     "document_type": "record",
     "standard_code": "COP.13",
     "record_index": 4,
-    "title": "Collaborative rehabilitation plan record"
+    "title": "Rehabilitation Plan"
   },
   {
     "file": "Records/COP.13_Record_05_nutritional_risk_screening_assessment_record.docx",
     "document_type": "record",
     "standard_code": "COP.13",
     "record_index": 5,
-    "title": "Nutritional-risk screening and at-risk assessment record"
+    "title": "Nutrition Screening Record (NRS-2002)"
   },
   {
     "file": "Records/COP.13_Record_06_therapeutic_diet_plan_provision_record.docx",
     "document_type": "record",
     "standard_code": "COP.13",
     "record_index": 6,
-    "title": "Therapeutic diet plan and provision record"
+    "title": "Therapeutic Diet Record"
   }
 ]
