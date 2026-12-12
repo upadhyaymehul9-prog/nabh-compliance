@@ -5,10 +5,12 @@ import re
 MEANING = {
     "CORE": "A CORE point is something a hospital must have in place to keep care and people safe. NABH "
             "checks CORE points in every assessment.",
-    "Commitment": "A Commitment point is checked at the final assessment and is the base for accreditation.",
-    "Achievement": "An Achievement point is checked at surveillance and counts towards keeping the "
-                   "accreditation.",
-    "Excellence": "An Excellence point is checked at re-accreditation.",
+    "Commitment": "A Commitment point is checked at the final assessment (the main on-site assessment for "
+                  "accreditation) and is the base for accreditation.",
+    "Achievement": "An Achievement point is checked at surveillance (a follow-up check by NABH after "
+                   "accreditation is given) and counts towards keeping the accreditation.",
+    "Excellence": "An Excellence point is checked at re-accreditation (the full assessment done again to renew "
+                  "accreditation).",
 }
 STAR = ("An asterisk means NABH asks for written system documentation for this point. This record is part of the "
         "proof that the written steps are followed in real work.")
@@ -49,7 +51,7 @@ def factory(LEVELS, BOX1=None):
             starred = lvl.endswith("*")
             star = star or starred
             verb = "is" if len(cs) == 1 else "are"
-            parts.append(f"{_join(cs)} {verb} " + ("a " if len(cs) == 1 else "") + base + " point" +
+            parts.append(f"{_join(cs)} {verb} " + (("an " if base in ("Achievement", "Excellence") else "a ") if len(cs) == 1 else "") + base + " point" +
                          ("" if len(cs) == 1 else "s") + (" with an asterisk" if starred else ""))
             if MEANING[base] not in meaning:
                 meaning.append(MEANING[base])

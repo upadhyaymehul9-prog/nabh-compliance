@@ -7,7 +7,7 @@ P5 = dict(n=5, title="Policy on Safe Dispensing of Medications",
     "To make sure that medicines in " + H + " are dispensed safely: the right medicine reaches the right patient, "
     "recalled and near-expiry stock is dealt with, every dispensed medicine is labelled, high-risk orders are "
     "checked before dispensing, and returned medicines are handled with care.",
-    "It applies to the pharmacist and pharmacy staff, the nurses who collect or return medicines, the committee "
+    "It applies to the pharmacist and pharmacy staff, the nurses who collect or return medicines, the medicine committee "
     "and the management.",
     "Where a line follows a rule of law, the rule is named in the text. Lines taken from the Ministry's Hospital "
     "Manual or from another named source say so. All other lines are good practice and are marked so."],
@@ -70,7 +70,7 @@ P5 = dict(n=5, title="Policy on Safe Dispensing of Medications",
       "Quality and Safety Committee (Hospital Manual, section 18.08).",
       "The check looks at dispensing against the prescription, labels, recalls, near-expiry stock, high-risk "
       "checks and returns (good practice).",
-      "The result goes to the committee. Each action has a name, a date and a status and is followed until it is "
+      "The result goes to the medicine committee. Each action has a name, a date and a status and is followed until it is "
       "closed (good practice).",
       "The pharmacist stops dispensing a medicine if the final check cannot be done, and tells the prescriber (good "
       "practice)."]),
@@ -160,7 +160,7 @@ S5 = dict(file="SOP_MOM.5.a_to_f_safe_dispensing.docx", no="«MOM/SOP/05»",
       "Check against the prescription, the label, recalls, near-expiry stock, high-risk checks and returns.",
       "Write the result in a report. The quality officer reports deviations to the Quality and Safety "
       "Committee (Hospital Manual, section 18.08).",
-      "The committee decides the action. Write each action with a name, a date and a status. Follow it until it is "
+      "The medicine committee decides the action. Write each action with a name, a date and a status. Follow it until it is "
       "closed."])]),
   ],
   refs=["PCIREG4", "DRSUB", "DGHSM5", "CDSCOREC", "WHOHR", "WHOLASA"],

@@ -8,7 +8,7 @@ P8 = dict(n=8, title="Policy on Narcotic Drugs, Psychotropic Substances, Chemoth
     "safely in " + H + ": prescribed by the right people, stored securely, prepared and given by qualified "
     "people, and fully recorded.",
     "It applies to the doctors who prescribe, the pharmacist, the nurses, the people who prepare and give "
-    "chemotherapy or radioactive agents, the committee and the management.",
+    "chemotherapy or radioactive agents, the medicine committee and the management.",
     "If the hospital does not use chemotherapy agents or radioactive agents, it writes \"not used here\" on the "
     "page \"Fill once before use\" and the parts of this policy on them do not apply. The hospital decides this.",
     "Where a line follows a rule of law, the rule is named in the text. Lines taken from the Ministry's Hospital "
@@ -74,7 +74,7 @@ P8 = dict(n=8, title="Policy on Narcotic Drugs, Psychotropic Substances, Chemoth
       "For each narcotic drug and psychotropic substance, the register shows: stock received, each issue, each "
       "dose given to a patient, any waste or disposal, and the stock left (good practice).",
       "A person other than the one who keeps the register checks it every month against the stock and signs "
-      "(good practice). A difference is looked into and reported to the committee (good practice).",
+      "(good practice). A difference is looked into and reported to the medicine committee (good practice).",
       "For chemotherapy agents, the record shows the patient, the agent, the dose, who prepared it and who gave it "
       "(good practice).",
       "For radioactive agents, the records the AERB safety code asks for are kept (see above)."]),
@@ -111,7 +111,7 @@ S8 = dict(file="SOP_MOM.8.a_to_e_narcotics_chemo_radioactive.docx", no="«MOM/SO
       "The pharmacist and the nurse check that the prescriber is on the list before the medicine is issued or "
       "given.",
       "If the prescriber is not on the list, do not issue or give the medicine. Tell the prescriber and the "
-      "committee."]),
+      "medicine committee."]),
       "Note: the hospital writes the licence or permission it holds under the Act and the State rules on the "
       "page \"Fill once before use\"."]),
     ("Storing and issuing", [("steps", [
@@ -159,7 +159,7 @@ S8 = dict(file="SOP_MOM.8.a_to_e_narcotics_chemo_radioactive.docx", no="«MOM/SO
       "Every month, a person other than the one who keeps the register checks it against the stock. Write the "
       "result in Record 05 and sign.",
       "If there is a difference, do not close the register. Look into it. Write it in Record 06.",
-      "Tell the committee of any difference and of what was found.",
+      "Tell the medicine committee of any difference and of what was found.",
       "Keep the register and the records for the time the hospital or the law requires."]),
       "Note: the hospital writes the period of keeping on the page \"Fill once before use\". Ask a lawyer or "
       "the State Drugs Controller for the period that applies."]),

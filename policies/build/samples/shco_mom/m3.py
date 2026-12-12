@@ -17,13 +17,13 @@ P3 = dict(n=3, title="Policy on Safe and Rational Prescribing",
       "Doctors prescribe in line with good practice and the guidance the hospital has adopted. The Indian Medical "
       "Council regulations of 2002 say that a doctor shall ensure a rational prescription and use of drugs "
       "(regulation 1.5).",
-      "The committee picks the guidance the hospital follows, for example the National List of Essential Medicines "
+      "The medicine committee picks the guidance the hospital follows, for example the National List of Essential Medicines "
       "2022 and the hospital's own medicine list (see policy MOM.1). Prescribing from the medicine list is "
       "also what the Hospital Manual expects in the out-patient clinic.",
       "The same regulation asks doctors, as far as possible, to prescribe by generic name.",
       "WHO guidance on polypharmacy asks that patients who take many medicines are reviewed, to see that each "
       "medicine is still needed (WHO, 2019).",
-      "The committee looks at how doctors prescribe and decides what to change. The hospital writes how often on "
+      "The medicine committee looks at how doctors prescribe and decides what to change. The hospital writes how often on "
       "the page \"Fill once before use\"."]),
     ("What every prescription must carry", [
       "The hospital fixes a list of details that every prescription must carry. The list is in the SOP.",
@@ -63,7 +63,7 @@ P3 = dict(n=3, title="Policy on Safe and Rational Prescribing",
       "The pharmacist's check (Pharmacy Practice Regulations, regulation 9.1(f)) looks at the dose for the "
       "patient's age and weight, medicines that do not go together, and agreement with the hospital's medicine "
       "list. This is a second pair of eyes for the doctor.",
-      "The committee checks each year that the help is enough (good practice). The hospital writes how often on "
+      "The medicine committee checks each year that the help is enough (good practice). The hospital writes how often on "
       "the page \"Fill once before use\"."]),
     ("Spoken orders", [
       "A spoken or telephone order is used only when the doctor cannot write the order. The Hospital Manual says "
@@ -83,9 +83,9 @@ P3 = dict(n=3, title="Policy on Safe and Rational Prescribing",
       "of medicine lists. This list of points is good practice.",
       "The hospital writes who checks, how often and how many prescriptions on the page \"Fill once before "
       "use\".",
-      "The result is written in a report and goes to the committee."]),
+      "The result is written in a report and goes to the medicine committee."]),
     ("Putting problems right", [
-      "The committee reads each report and decides what to do. This can be teaching, a change to the medicine "
+      "The medicine committee reads each report and decides what to do. This can be teaching, a change to the medicine "
       "list, a change in the way work is done, or feedback to one doctor.",
       "Each action has a name, a date and a status. It is followed until it is closed (good practice).",
       "The Hospital Manual asks the quality officer to review the quality of care and to report deviations to the "
@@ -155,7 +155,7 @@ S3 = dict(file="SOP_MOM.3.a_to_h_safe_rational_prescribing.docx", no="«MOM/SOP/
       "Prescribe by generic name where possible (Indian Medical Council regulations, 2002, regulation 1.5).",
       "Do not give a patient more medicines than needed. Review the medicines of a patient who takes many "
       "(WHO, 2019).",
-      "The committee records the guidance the hospital follows, and when it last looked at it, in Record 01."])]),
+      "The medicine committee records the guidance the hospital follows, and when it last looked at it, in Record 01."])]),
     ("Asking about allergies", [("steps", [
       "At the first contact (registration or admission) the doctor or nurse asks the patient or the family about "
       "drug allergies and earlier bad reactions to medicines (Hospital Manual, section 3.06).",
@@ -173,7 +173,7 @@ S3 = dict(file="SOP_MOM.3.a_to_h_safe_rational_prescribing.docx", no="«MOM/SOP/
       "allergies and dose limits.",
       "The pharmacist asks, as part of the check, about the dose for the patient's age and weight, medicines that "
       "do not go together, and agreement with the medicine list.",
-      "The committee checks that the help is enough and writes the result in Record 04."])]),
+      "The medicine committee checks that the help is enough and writes the result in Record 04."])]),
     ("Taking a spoken order", [("steps", [
       "Use a spoken or telephone order only when the doctor cannot write it. Avoid it when you can.",
       "The person who takes the order writes down the whole order, including the medicine, dose, route and how "
@@ -191,9 +191,9 @@ S3 = dict(file="SOP_MOM.3.a_to_h_safe_rational_prescribing.docx", no="«MOM/SOP/
       "on the medicine list; the number of medicines; spoken orders countersigned; and the medicine list matched "
       "when care changed.",
       "Count how many met each point. Write the result in Record 06.",
-      "Send the report to the committee."])]),
+      "Send the report to the medicine committee."])]),
     ("Putting problems right", [("steps", [
-      "The committee reads the report and decides the action. For example: teaching, a change to the medicine "
+      "The medicine committee reads the report and decides the action. For example: teaching, a change to the medicine "
       "list, a change in the way work is done, or feedback to one doctor.",
       "Write each action in Record 07 with a name, a date and a status.",
       "Follow each action until it is closed. Write the closing date.",
@@ -226,10 +226,10 @@ S3 = dict(file="SOP_MOM.3.a_to_h_safe_rational_prescribing.docx", no="«MOM/SOP/
        ["Matching the medicine list when care changes", "WHO (2014); Directorate General of Health Services (2025)"]],
   fill=["Hospital name",
         "The guidance the hospital follows for sensible prescribing (for example the National List of Essential "
-        "Medicines 2022), and how often the committee looks at how doctors prescribe",
+        "Medicines 2022), and how often the medicine committee looks at how doctors prescribe",
         "The hospital's list of details that every prescription must carry (start from the list in this SOP)",
         "Where the allergy answer is written in the record, and whether a wristband or sticker is used",
-        "The help the hospital gives its doctors, and how often the committee checks it is enough",
+        "The help the hospital gives its doctors, and how often the medicine committee checks it is enough",
         "The time within which a doctor countersigns a spoken order",
         "Who checks prescriptions, how often, and how many prescriptions in each check",
         "What counts as the same problem coming back, which starts a root cause review",

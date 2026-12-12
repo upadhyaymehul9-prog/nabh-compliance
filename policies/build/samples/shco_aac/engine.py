@@ -41,14 +41,14 @@ def writer(doc, kit):
     def A(kind, t="", **k):
         return B.add(doc, kit.make(kind, t, **k))
 
-    def table(rows, widths):
+    def table(rows, widths, keep=True):
         t = B.grid(doc, rows, widths, bold_first_row=True, fill_rows={0: "D9E2F3"})
         prev = t._tbl.getprevious()
         if prev is not None and prev.tag == qn("w:p"):
             Paragraph(prev, doc._body).paragraph_format.keep_with_next = True
         for r in t.rows:
             r._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
-        for r in t.rows[:-1]:
+        for r in (t.rows[:-1] if keep else t.rows[:1]):
             for c in r.cells:
                 c.paragraphs[0].paragraph_format.keep_with_next = True
         A("p", "")
@@ -88,7 +88,7 @@ def policy(d):
         if items:
             A("h1", "Words used in this policy")
             A("p", "Our own plain-language meanings (good practice, not NABH text).")
-            table([["Word", "What it means"]] + [list(x) for x in items], [55, 110])
+            table([["Word", "What it means"]] + [list(x) for x in items], [55, 110], keep=False)
     A("h1", "2. Policy")
     for i, (head, lines) in enumerate(d["topics"], 1):
         A("h2", f"2.{i} {head}")
@@ -121,7 +121,7 @@ def sop(d):
         if items:
             A("h2", "Words used in this procedure")
             A("p", "Our own plain-language meanings (good practice, not NABH text).")
-            table([["Word", "What it means"]] + [list(x) for x in items], [55, 110])
+            table([["Word", "What it means"]] + [list(x) for x in items], [55, 110], keep=False)
     num = 1
     for head, blocks in d["sections"]:
         num += 1

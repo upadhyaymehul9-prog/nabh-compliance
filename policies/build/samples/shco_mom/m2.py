@@ -56,9 +56,9 @@ P2 = dict(n=2, title="Policy on Safe Storage and Ready Availability of Medicines
       "The hospital keeps a written list of its high-risk medicines (those that cause serious harm when used "
       "wrongly) and a written list of look-alike, sound-alike medicines (names or packs that are easily mixed "
       "up). The Hospital Manual asks for both lists.",
-      "The committee prepares the lists from the hospital's own medicine list and approves them. WHO suggests that "
+      "The medicine committee prepares the lists from the hospital's own medicine list and approves them. WHO suggests that "
       "the hospital reviews the look-alike, sound-alike medicines it uses each year. A published list of another "
-      "owner, such as the lists of the Institute for Safe Medication Practices (ISMP), may help the committee. If "
+      "owner, such as the lists of the Institute for Safe Medication Practices (ISMP), may help the medicine committee. If "
       "the hospital uses such a list, it first takes the owner's permission.",
       "Safeguards in the store follow WHO's suggestions: keep confusing medicines in separate places, or not in "
       "alphabetical order (for example by bin number); use bold lettering and different colours on labels, bins "
@@ -70,13 +70,13 @@ P2 = dict(n=2, title="Policy on Safe Storage and Ready Availability of Medicines
     ("High-risk medicines kept outside the pharmacy", [
       "A high-risk medicine is kept in a ward or area only where it is clinically needed (good practice, as the "
       "NABH standard asks).",
-      "The committee names each such area and the high-risk medicines it may keep, and records its approval. The "
+      "The medicine committee names each such area and the high-risk medicines it may keep, and records its approval. The "
       "same safeguards as in section 2.4 apply there.",
       "The Hospital Manual asks that in the operation theatre and ICU high-risk medicines are kept apart and "
       "controlled.",
       "The pharmacist checks these areas and writes the result in the log."]),
     ("The emergency medicine list and the same layout everywhere", [
-      "The committee defines the list of emergency medicines for each emergency area, crash cart or emergency "
+      "The medicine committee defines the list of emergency medicines for each emergency area, crash cart or emergency "
       "tray. The list is displayed with it. The Hospital Manual asks for this. No Indian law found fixes the "
       "contents; the doctors decide.",
       "Every cart or tray of the same type is laid out the same way, so that a nurse can find any medicine in any "
@@ -113,7 +113,7 @@ S2 = dict(file="SOP_MOM.2.a_to_f_medication_storage_availability.docx", no="«MO
     ("Who does what", [("table", [
       ["Role", "What this person does under this SOP"],
       ["Pharmacist in charge", "Checks storage places, keeps the stock registers, manages the lists of high-risk and "
-                               "look-alike medicines with the committee, and issues the master layout for "
+                               "look-alike medicines with the medicine committee, and issues the master layout for "
                                "emergency trays."],
       ["Nurse in charge of a ward or area", "Keeps the area's medicines as this SOP says, writes the checklists and "
                                             "asks the pharmacy for refills."],
@@ -164,11 +164,11 @@ S2 = dict(file="SOP_MOM.2.a_to_f_medication_storage_availability.docx", no="«MO
     ("High-risk and look-alike medicines", [
       ("h2", "Making the lists"),
       ("steps", [
-        "The pharmacist and the committee take the hospital's medicine list and mark the medicines that cause "
+        "The pharmacist and the medicine committee take the hospital's medicine list and mark the medicines that cause "
         "serious harm if used wrongly. This is the high-risk list.",
         "They mark the medicines whose names or packs look or sound alike. This is the look-alike, sound-alike "
         "list. WHO suggests reviewing it each year.",
-        "The committee approves both lists and writes the date in Record 03.",
+        "The medicine committee approves both lists and writes the date in Record 03.",
         "If you use a published list of another owner, such as the ISMP lists, take the owner's permission first.",
         "Display the lists where medicines are picked and given."]),
       ("h2", "Keeping them safe in the store"),
@@ -181,12 +181,12 @@ S2 = dict(file="SOP_MOM.2.a_to_f_medication_storage_availability.docx", no="«MO
         "The pharmacist checks the safeguards and writes the result in Record 03."])]),
     ("High-risk medicines kept outside the pharmacy", [("steps", [
       "A high-risk medicine is kept in a ward or area only where it is clinically needed.",
-      "The committee names the area and the medicines it may keep, and writes the approval in Record 04.",
+      "The medicine committee names the area and the medicines it may keep, and writes the approval in Record 04.",
       "Apply the same safeguards as in the section above.",
       "The pharmacist checks these areas as often as the hospital decides and writes the result in Record 04.",
       "Refill only through the pharmacy."])]),
     ("The emergency medicine list and the layout", [("steps", [
-      "The committee, with the doctors, writes the list of emergency medicines for each emergency area, crash cart "
+      "The medicine committee, with the doctors, writes the list of emergency medicines for each emergency area, crash cart "
       "or tray.",
       "Display the list with the cart or tray.",
       "The pharmacist issues a master layout. Every cart or tray of the same type is set out the same way.",
@@ -201,7 +201,7 @@ S2 = dict(file="SOP_MOM.2.a_to_f_medication_storage_availability.docx", no="«MO
       "stock as set out in SOP MOM.1.",
       "If an emergency medicine is missing, tell the doctor in charge at once. Write the action in Record 06.",
       "If a refill takes longer than the hospital's time limit, report it as an incident and bring it to the "
-      "committee."])]),
+      "medicine committee."])]),
   ],
   refs=["DRSTORE", "PCIREG2", "DGHSM", "WHOHR", "WHOLASA"],
   map=[["Who does what", "NABH (2022)"],

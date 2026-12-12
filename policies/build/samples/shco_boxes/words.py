@@ -181,6 +181,26 @@ def _explained(rx, box1):
     return False
 
 
+# ---- extra entries (12 Dec 2026, after Mk's live check) ----
+add("Catheter days", r"[Cc]atheter days",
+    "The total number of days that urinary catheters (thin tubes that drain urine) were in place, added up for all "
+    "patients in the month.")
+add("Per 1000", r"per 1000",
+    "A rate. The number of events is divided by the days (or cases) and multiplied by 1000, so that different "
+    "months can be compared.")
+add("Ventilator", r"[Vv]entilator", "A machine that breathes for a patient who cannot breathe well alone.")
+add("Pressure ulcer", r"[Pp]ressure ulcer", "A wound on the skin from lying or sitting in one place for too long. It is also called a bedsore.", inline=True)
+add("Needle-stick injury", r"[Nn]eedle-?stick", "A skin prick from a used needle or other sharp item.", inline=True)
+add("Read-back", r"[Rr]ead-?back", "The person who takes a spoken order reads it back to the doctor, to confirm it was heard correctly.", inline=True)
+add("WHO", r"\bWHO\b", "World Health Organization.")
+add("CDSCO", r"\bCDSCO\b", "Central Drugs Standard Control Organisation: the Government of India body that regulates drugs.", only=D)
+add("Medicine list (formulary)", r"\bmedicine list\b|formulary|approved list",
+    "The hospital's approved medicine list, also called the formulary: the medicines the hospital has chosen to stock and use. The medicine committee decides what goes on it (see policy MOM.1).", only=D)
+add("Polypharmacy", r"[Pp]olypharmacy", "A patient taking many medicines at the same time.", only=D)
+add("Contra-indicated", r"[Cc]ontra-?indicat", "A medicine that should not be given to this patient because it could cause harm.", only=D)
+add("Levels (CORE, Commitment, Achievement, Excellence)", r"\bCommitment\b|\bCORE\b|\bAchievement\b|\bExcellence\b",
+    "NABH sorts each requirement into a level. CORE: must be in place to keep care and people safe, checked in every assessment. Commitment: checked at the final assessment, the base for accreditation. Achievement: checked at surveillance, a follow-up check after accreditation is given. Excellence: checked at re-accreditation, when accreditation is renewed. A star (*) means the standard asks for written guidance.", only=D)
+
 INITIALS = ("AB", "CD", "EF", "GH", "IJ", "KL", "XY", "PQ")
 
 
@@ -218,7 +238,7 @@ def doc_items(name, text):
     """Words section for a policy or SOP: name like 'MOM.3_DOC'."""
     seen, out = set(), []
     for a, b in select(name, "", "", [], [], text):
-        if a.endswith("in the shaded row") or a in seen:
+        if a.endswith("in the shaded row") or a in seen or a == "Approved medicine list (formulary)":
             continue
         seen.add(a)
         out.append((a, b))

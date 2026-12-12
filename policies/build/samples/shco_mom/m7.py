@@ -7,7 +7,7 @@ P7 = dict(n=7, title="Policy on Monitoring After Medications Are Given",
     "To make sure that patients in " + H + " are watched after a medicine is given, that medicines are changed "
     "when the watching shows a need, that near misses, medication errors and bad drug reactions are written down "
     "and reported, and that the hospital learns from them.",
-    "It applies to the doctors and nurses who care for patients, the pharmacist, the committee and the "
+    "It applies to the doctors and nurses who care for patients, the pharmacist, the medicine committee and the "
     "management.",
     "Where a line follows a rule of law, the rule is named in the text. Lines taken from the Ministry's Hospital "
     "Manual or from another named source say so. All other lines are good practice and are marked so."],
@@ -47,10 +47,10 @@ P7 = dict(n=7, title="Policy on Monitoring After Medications Are Given",
       "technical report describes the analysis and learning from incidents.",
       "If a patient was harmed, the treating doctor and the management are told at once (good practice)."]),
     ("Action from the analysis", [
-      "The committee reads the analysis and decides the action to correct the problem and to prevent it coming "
+      "The medicine committee reads the analysis and decides the action to correct the problem and to prevent it coming "
       "back (good practice).",
       "Each action has a name, a date and a status and is followed until it is closed (good practice).",
-      "The committee looks at all reports from time to time to see patterns, such as the same medicine or "
+      "The medicine committee looks at all reports from time to time to see patterns, such as the same medicine or "
       "the same ward coming up again (good practice).",
       "What the hospital learned is shared with the staff (good practice)."]),
   ],
@@ -106,10 +106,10 @@ S7 = dict(file="SOP_MOM.7.a_to_e_post_administration_monitoring.docx", no="«MOM
       "use\".",
       "The person analyses: what happened, why it happened and how it can be prevented.",
       "Write the date reported, the date analysed and the finding in Record 04.",
-      "Send the analysis to the committee. The quality officer reports deviations to the Quality and Safety "
+      "Send the analysis to the medicine committee. The quality officer reports deviations to the Quality and Safety "
       "Committee (Hospital Manual, section 18.08)."])]),
     ("Taking action", [("steps", [
-      "The committee reads the analysis and decides the action to correct the problem and prevent it coming back.",
+      "The medicine committee reads the analysis and decides the action to correct the problem and prevent it coming back.",
       "Write each action with a name, a date and a status in Record 05. Follow it until it is closed.",
       "At the interval the hospital fixes, look at all reports to see patterns, for example the same medicine or "
       "the same ward.",
@@ -128,4 +128,4 @@ S7 = dict(file="SOP_MOM.7.a_to_e_post_administration_monitoring.docx", no="«MOM
         "The time within which a report is made, and the time within which it is analysed",
         "Who analyses the reports",
         "Who sends reports on bad drug reactions to the Indian Pharmacopoeia Commission",
-        "How often the committee looks at all reports for patterns"])
+        "How often the medicine committee looks at all reports for patterns"])

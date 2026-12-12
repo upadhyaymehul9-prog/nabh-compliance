@@ -7,7 +7,7 @@ P6 = dict(n=6, title="Policy on Safe Administration of Medications",
     "To make sure that every medicine in " + H + " is given safely: to the right patient, from the order, with "
     "the strength, route and time checked, with care that no tube or line is wrongly connected, and with every "
     "dose written down.",
-    "It applies to every nurse and doctor who gives medicines, the pharmacist, the committee and the management.",
+    "It applies to every nurse and doctor who gives medicines, the pharmacist, the medicine committee and the management.",
     "Where a line follows a rule of law, the rule is named in the text. Lines taken from the Ministry's Hospital "
     "Manual, from WHO or from another named source say so. All other lines are good practice and are marked so."],
   topics=[

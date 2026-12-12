@@ -6,7 +6,7 @@ P4 = dict(n=4, title="Policy on Uniform Writing of Medication Orders",
   purpose=[
     "To make sure that every medication order in " + H + " is written by a person allowed to write it, in the same "
     "place every time, in a form that can be read, and with the details a nurse and a pharmacist need.",
-    "It applies to every doctor who writes orders, the nurses and pharmacists who read them, the committee and the "
+    "It applies to every doctor who writes orders, the nurses and pharmacists who read them, the medicine committee and the "
     "management.",
     "Where a line follows a rule of law, the rule is named in the text. Lines taken from the Ministry's Hospital "
     "Manual or from another named source say so. All other lines are good practice and are marked so."],
@@ -62,7 +62,7 @@ P4 = dict(n=4, title="Policy on Uniform Writing of Medication Orders",
       "The check looks at the points in this policy: who wrote the order, where it is written, the name and ID, "
       "legibility, date, time, signature and the details of the order (good practice).",
       "The hospital writes who checks, how often and how many orders on the page \"Fill once before use\".",
-      "The result goes to the committee. The Hospital Manual asks the quality officer to report deviations to "
+      "The result goes to the medicine committee. The Hospital Manual asks the quality officer to report deviations to "
       "the Quality and Safety Committee (section 18.08). Each action has a name, a date and a status and is "
       "followed until it is closed (good practice)."]),
   ],
@@ -126,7 +126,7 @@ S4 = dict(file="SOP_MOM.4.a_to_d_uniform_medication_orders.docx", no="«MOM/SOP/
       "The doctor puts it right. Write the time it was put right.",
       "If the medicine is needed at once and the patient is in danger, call the doctor and take a spoken order "
       "(SOP MOM.3).",
-      "If the same order is stopped again and again, write it in Record 05 and tell the committee."]),
+      "If the same order is stopped again and again, write it in Record 05 and tell the medicine committee."]),
       "Note: the hospital decides who may stop an order and what is said to the patient and family when a dose "
       "is late because an order was sent back."]),
     ("Checking orders and putting problems right", [("steps", [
@@ -134,8 +134,8 @@ S4 = dict(file="SOP_MOM.4.a_to_d_uniform_medication_orders.docx", no="«MOM/SOP/
       "in-patients, out-patients and the emergency area (Hospital Manual, section 12.06 asks for regular checks "
       "of case records).",
       "Check each order for the points in this SOP. Count how many met each point.",
-      "Write the result in a report and send it to the committee.",
-      "The committee reads the report and decides the action, for example teaching, a change to the case sheet, "
+      "Write the result in a report and send it to the medicine committee.",
+      "The medicine committee reads the report and decides the action, for example teaching, a change to the case sheet, "
       "or feedback to one doctor.",
       "Write each action with a name, a date and a status. Follow it until it is closed."])]),
   ],

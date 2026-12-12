@@ -42,7 +42,7 @@ import words  # noqa: E402
 def _defs(d):
     import re as _re
     n = d.get("n") or _re.search(r"/(\d+)", d["no"]).group(1)
-    txt = _json.dumps({k: v for k, v in d.items() if k not in ("refs", "map", "req")}, ensure_ascii=False)
+    txt = _json.dumps({k: v for k, v in d.items() if k not in ("refs", "map")}, ensure_ascii=False)
     return words.doc_items("MOM.%s_DOC" % n, txt)
 
 

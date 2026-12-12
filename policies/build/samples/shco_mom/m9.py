@@ -8,12 +8,12 @@ P9 = dict(n=9, title="Policy on Implantable Prostheses and Medical Devices",
     "guidance, that the patient and family are told about the implant and the precautions, and that the batch and "
     "serial number of every implant are recorded so that it can be traced.",
     "It applies to the surgeons and doctors who implant devices, the nurses, the store and purchase staff, the "
-    "committee and the management.",
+    "medicine committee and the management.",
     "Where a line follows a rule of law, the rule is named in the text. Lines taken from the Ministry's Hospital "
     "Manual or from another named source say so. All other lines are good practice and are marked so."],
   topics=[
     ("Written guidance on buying and using implants", [
-      "The committee approves each implantable prosthesis or device before it is bought (see policy MOM.1). The "
+      "The medicine committee approves each implantable prosthesis or device before it is bought (see policy MOM.1). The "
       "approval is written in a register (good practice).",
       "The Medical Devices Rules, 2017 (rule 88) allow a person who holds a valid licence to sell, or a "
       "registration certificate in Form MD-42, to supply invasive medical devices to be implanted through "
@@ -80,7 +80,7 @@ S9 = dict(file="SOP_MOM.9.a_to_c_implantable_prostheses_devices.docx", no="«MOM
       ["Committee", "Approves the implants and reads the monthly check."]],
       [45, 120])]),
     ("Buying and receiving an implant", [("steps", [
-      "Buy only an implant that the committee has approved (SOP MOM.1).",
+      "Buy only an implant that the medicine committee has approved (SOP MOM.1).",
       "Buy only from a seller who holds a valid licence to sell, or a registration certificate in Form MD-42. "
       "Check the licence or certificate before the first purchase (Medical Devices Rules, 2017, rule 88).",
       "If the implant comes against a delivery challan, check the challan against the order and check that the "
@@ -104,7 +104,7 @@ S9 = dict(file="SOP_MOM.9.a_to_c_implantable_prostheses_devices.docx", no="«MOM
       "Put the pack sticker in the record, if one is supplied.",
       "Every month, a person other than the keeper of the logbook checks it against the patients' records and "
       "Record 01. Write the result in Record 04 and sign.",
-      "If a difference is found, look into it and tell the committee.",
+      "If a difference is found, look into it and tell the medicine committee.",
       "If a recall notice for a device reaches the hospital, use the logbook to find the patients who have the "
       "batch, and tell the surgeon (Medical Devices Rules, 2017, rule 89)."])]),
     ("Checking and putting problems right", [("steps", [
