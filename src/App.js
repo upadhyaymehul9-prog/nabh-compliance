@@ -6,6 +6,7 @@ import HomepageScreen from "./components/HomepageScreen";
 import AuthForm from "./components/AuthForm";
 import QuickCheck, { countQuickCheckSignup } from "./components/QuickCheck";
 import StartHere, { markFirstDownload } from "./components/StartHere";
+import FirstTen from "./components/FirstTen";
 import { supabase } from "./supabaseClient";
 
 // ── PDF text safety ──────────────────────────────────────────────────────
@@ -2583,6 +2584,9 @@ function OnboardingScreen({ hospitalName, onDone }) {
 }
 
 // ── PROGRAMME SELECTOR ────────────────────────────────────────────────────
+// Programmes a hospital can be sent back to on its next login.
+const SAVED_PROGRAMME_KEYS = ["hco_full", "hco_elc", "shco_full", "shco_elc", "eco_full", "clinical_audit", "dental_elc"];
+
 function ProgrammeSelector({ user, ctx, onSelect, onSignOut }) {
   const [comingSoonModal, setComingSoonModal] = useState(null);
   const [notifyDone, setNotifyDone] = useState({});
@@ -2739,9 +2743,8 @@ function ProgrammeSelector({ user, ctx, onSelect, onSignOut }) {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
-          {programmes.map(p => (
+          {programmes.filter(p => !p.href).map(p => (
             <div key={p.key}
-              id={p.key === "revenue_leakage" ? "free-tools-start" : undefined}
               onClick={() => p.href ? window.open(p.href, "_blank", "noopener,noreferrer") : p.available ? onSelect(p.key, ctx) : setComingSoonModal(p)}
               style={{ background: HP.white, border: HP.boxBorder, borderRadius: 14, padding: "24px", cursor: "pointer", position: "relative", transition: "box-shadow 0.18s", boxShadow: "0 1px 3px rgba(0,0,0,.04)" }}
               onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(0,0,0,.12)"; }}
@@ -2764,6 +2767,21 @@ function ProgrammeSelector({ user, ctx, onSelect, onSignOut }) {
               )}
             </div>
           ))}
+        </div>
+
+        {/* ── Free tools: open in a new tab, no login needed ── */}
+        <div id="free-tools-start" style={{ marginTop: 28 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 3, color: HP.subtle, textTransform: "uppercase", marginBottom: 10, textAlign: "center" }}>Free tools</div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
+            {programmes.filter(p => p.href).map(p => (
+              <a key={p.key} href={p.href} target="_blank" rel="noopener noreferrer"
+                style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 16px", borderRadius: 10, background: HP.white, border: HP.boxBorder, color: HP.text, fontSize: 13, fontWeight: 700, textDecoration: "none", fontFamily: "Figtree,sans-serif" }}>
+                <span style={{ fontSize: 18 }}>{p.icon}</span>
+                <span>{p.title}</span>
+                <span style={{ fontSize: 11, color: p.color, fontWeight: 600 }}>{p.tags[0]} · Free →</span>
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* ── Coming Soon divider ── */}
@@ -2872,7 +2890,7 @@ function SetupScreen({ user, onReady }) {
       const assData=ass||[];
       setAssessments(assData);
       if(assData.length===1){
-        onReady({hospitalId:hosp.id,assessmentId:assData[0].id,hospitalName:hosp.name,assessmentName:assData[0].name,userEmail:user.email,userId:user.id,plan:hosp.plan,access_until:hosp.access_until});
+        onReady({hospitalId:hosp.id,assessmentId:assData[0].id,hospitalName:hosp.name,assessmentName:assData[0].name,userEmail:user.email,userId:user.id,plan:hosp.plan,access_until:hosp.access_until,lastProgramme:hosp.last_programme||null});
         return;
       }
       if(assData.length>0)setSelAss(assData[0].id);
@@ -2932,7 +2950,7 @@ function SetupScreen({ user, onReady }) {
   const proceed=()=>{
     if(!hospital||!selAss)return;
     const ass=assessments.find(a=>a.id===selAss);
-    onReady({hospitalId:hospital.id,assessmentId:selAss,hospitalName:hospital.name,assessmentName:ass?.name,userEmail:user.email,userId:user.id,plan:hospital.plan,access_until:hospital.access_until});
+    onReady({hospitalId:hospital.id,assessmentId:selAss,hospitalName:hospital.name,assessmentName:ass?.name,userEmail:user.email,userId:user.id,plan:hospital.plan,access_until:hospital.access_until,lastProgramme:hospital.last_programme||null});
   };
 
   if(loading) return (
@@ -10227,11 +10245,23 @@ export default function App() {
   const handleReady=(ctx)=>{
     setContext(ctx);
     if(ctx?.isNew) countQuickCheckSignup();
+    // Returning users go straight to the programme they used last time.
+    // "Switch" in the header and "Switch module" in the menu still open the picker.
+    if(!ctx?.isNew&&ctx?.lastProgramme&&SAVED_PROGRAMME_KEYS.includes(ctx.lastProgramme)){
+      handleProgrammeSelect(ctx.lastProgramme,ctx);
+      return;
+    }
     setAuthState("programme");
   };
   const handleSignOut=async()=>{await supabase.auth.signOut();};
   const handleProgrammeSelect=(key,ctx)=>{
     const resolvedCtx=ctx||context;
+    // Remember this choice for the next login. Fails quietly if the column is missing.
+    if(resolvedCtx?.hospitalId&&SAVED_PROGRAMME_KEYS.includes(key)&&resolvedCtx.lastProgramme!==key){
+      supabase.from("hospitals").update({last_programme:key}).eq("id",resolvedCtx.hospitalId)
+        .then(({error})=>{if(error)console.warn("Could not save last programme:",error.message);});
+      setContext(c=>c?{...c,lastProgramme:key}:c);
+    }
     if(key==="hco_full"){setSelectedProgramme("hco");setScreen("dashboard");setAuthState("app");loadData(resolvedCtx);}
     else if(key==="shco_full"){setSelectedProgramme("shco-full");setScreen("shco-full");setAuthState("app");}
     else if(key==="shco_elc"){setSelectedProgramme("shco-elc");setScreen("shco");setAuthState("app");}
@@ -11472,6 +11502,7 @@ export default function App() {
     const renderDashboard=()=>(
       <div style={{padding:'12px 16px 40px'}}>
         {!isPaid&&<StartHere programme="shco" hospitalId={context?.hospitalId} hospitalName={context?.hospitalName} T={T} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION} onNavPricing={()=>setScreen('pricing')}/>}
+        <FirstTen programme="shco" hospitalId={context?.hospitalId} T={T} onScored={(c,v)=>setShcoFullScores(p=>({...p,[c]:v}))} onSeeAll={()=>setShcoFullTab('scoring')}/>
         {/* Assessment mode cards */}
         <div id="shco-tour-assess-mode" style={{marginBottom:12}}>
           <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:1,marginBottom:8}}>ASSESSMENT MODE</div>
@@ -14079,6 +14110,7 @@ export default function App() {
 
       <div style={{maxWidth:1200,margin:"0 auto",padding:"16px"}}>
         {screen==="dashboard"&&!isPaid&&<StartHere programme="hco" hospitalId={context?.hospitalId} hospitalName={context?.hospitalName} T={T} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION} onNavPricing={()=>setScreen('pricing')}/>}
+        {screen==="dashboard"&&<FirstTen programme="hco" hospitalId={context?.hospitalId} assessmentId={context?.assessmentId} T={T} onScored={()=>loadData(context)} onSeeAll={()=>navigate({screen:"scoring"})}/>}
         {screen==="dashboard"&&<Dashboard decision={decision} gaps={gaps} onNav={id=>navigate({screen:id})} onExportPDF={generatePDF} pdfLoading={pdfLoading}/>}
         {screen==="scoring"&&<ScoringScreen assessmentId={context?.assessmentId} oes={oes} standards={standards} onRefresh={()=>loadData(context)} hospitalName={context?.hospitalName} hospitalId={context?.hospitalId} onNavPricing={()=>setScreen('pricing')}/>}
         {screen==="gaps"&&<GapFixScreen assessmentId={context?.assessmentId} gaps={gaps} onRefresh={()=>loadData(context)} onDownloadReport={generatePDF} pdfLoading={pdfLoading}/>}
