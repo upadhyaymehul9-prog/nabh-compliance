@@ -7,6 +7,7 @@ import AuthForm from "./components/AuthForm";
 import QuickCheck, { countQuickCheckSignup } from "./components/QuickCheck";
 import StartHere, { markFirstDownload } from "./components/StartHere";
 import FirstTen from "./components/FirstTen";
+import WeeklyPlan from "./components/WeeklyPlan";
 import { supabase } from "./supabaseClient";
 
 // ── PDF text safety ──────────────────────────────────────────────────────
@@ -11318,6 +11319,7 @@ export default function App() {
           </div>
 
           {/* ELC content */}
+          {shcoElcTab==='overview'&&<div style={{padding:'12px 16px 0'}}><WeeklyPlan programme="shco_elc" hospitalId={context?.hospitalId} userId={context?.userId} T={T} elcOeList={HCO_ELC_OE_LIST} refreshKey={Object.keys(shcoElcScores).length} onOpenScoring={()=>setShcoElcTab('oes')}/></div>}
           {renderELCTab()}
         </>
       )}
@@ -11502,6 +11504,7 @@ export default function App() {
     const renderDashboard=()=>(
       <div style={{padding:'12px 16px 40px'}}>
         {!isPaid&&<StartHere programme="shco" hospitalId={context?.hospitalId} hospitalName={context?.hospitalName} T={T} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION} onNavPricing={()=>setScreen('pricing')}/>}
+        <WeeklyPlan programme="shco_full" hospitalId={context?.hospitalId} userId={context?.userId} T={T} refreshKey={Object.keys(shcoFullScores).length} onOpenScoring={()=>setShcoFullTab('scoring')}/>
         <FirstTen programme="shco" hospitalId={context?.hospitalId} T={T} onScored={(c,v)=>setShcoFullScores(p=>({...p,[c]:v}))} onSeeAll={()=>setShcoFullTab('scoring')}/>
         {/* Assessment mode cards */}
         <div id="shco-tour-assess-mode" style={{marginBottom:12}}>
@@ -12177,6 +12180,7 @@ export default function App() {
 
     const renderDashboard=()=>(
       <div style={{padding:'12px 16px 40px'}}>
+        <WeeklyPlan programme="eco_full" hospitalId={context?.hospitalId} userId={context?.userId} T={T} refreshKey={Object.keys(ecoFullScores).length} onOpenScoring={()=>setEcoFullTab('scoring')}/>
         <div style={{marginBottom:12}}>
           <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:1,marginBottom:8}}>ASSESSMENT MODE</div>
           <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
@@ -13569,6 +13573,7 @@ export default function App() {
               </button>
             ))}
           </div>
+          {hcoElcTab==='overview'&&<div style={{padding:'12px 16px 0'}}><WeeklyPlan programme="hco_elc" hospitalId={context?.hospitalId} userId={context?.userId} T={T} elcOeList={HCO_ELC_OE_LIST} refreshKey={Object.keys(elcScores).length} onOpenScoring={()=>setHcoElcTab('oes')}/></div>}
           {renderHCOELCTab()}
         </>
       )}
@@ -13899,6 +13904,7 @@ export default function App() {
             </button>
           ))}
         </div>
+        {dentalTab==='overview'&&<div style={{padding:'12px 16px 0'}}><WeeklyPlan programme="dental_elc" hospitalId={context?.hospitalId} userId={context?.userId} T={T}/></div>}
         {renderDentalActive()}
       </div>
     );
@@ -14110,6 +14116,7 @@ export default function App() {
 
       <div style={{maxWidth:1200,margin:"0 auto",padding:"16px"}}>
         {screen==="dashboard"&&!isPaid&&<StartHere programme="hco" hospitalId={context?.hospitalId} hospitalName={context?.hospitalName} T={T} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION} onNavPricing={()=>setScreen('pricing')}/>}
+        {screen==="dashboard"&&<WeeklyPlan programme="hco_full" hospitalId={context?.hospitalId} assessmentId={context?.assessmentId} userId={context?.userId} T={T} refreshKey={oes.filter(o=>o.score).length} onOpenScoring={()=>navigate({screen:"scoring"})}/>}
         {screen==="dashboard"&&<FirstTen programme="hco" hospitalId={context?.hospitalId} assessmentId={context?.assessmentId} T={T} onScored={()=>loadData(context)} onSeeAll={()=>navigate({screen:"scoring"})}/>}
         {screen==="dashboard"&&<Dashboard decision={decision} gaps={gaps} onNav={id=>navigate({screen:id})} onExportPDF={generatePDF} pdfLoading={pdfLoading}/>}
         {screen==="scoring"&&<ScoringScreen assessmentId={context?.assessmentId} oes={oes} standards={standards} onRefresh={()=>loadData(context)} hospitalName={context?.hospitalName} hospitalId={context?.hospitalId} onNavPricing={()=>setScreen('pricing')}/>}
