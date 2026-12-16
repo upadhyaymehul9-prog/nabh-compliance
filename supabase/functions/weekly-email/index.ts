@@ -264,6 +264,7 @@ Deno.serve(async (req) => {
           const lastWeek = Object.values(sc).filter(ms => ms >= ws - 7 * DAY && ms < ws).length;
           const total = items.length;
           const done = items.filter(i => sc[i.code]).length;
+          if (lines[lines.length - 1] !== "") lines.push("");
           const soFar = `You've scored ${done} item${done === 1 ? "" : "s"} so far.`;
           lines.push(
             lastWeek > 0
