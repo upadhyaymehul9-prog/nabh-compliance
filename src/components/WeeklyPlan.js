@@ -1,9 +1,9 @@
 // "Your NABH plan" card on each programme dashboard.
 // 1. Asks for the hospital's target NABH assessment date (optional, "Not sure yet" hides it for 7 days).
 // 2. Shows days left and the pace needed to score every item by that date.
-// 3. Shows "Your 10 for this week": items not scored yet, Core items first, spread across chapters.
-//    The list is worked out from data already saved, so it stays the same from Monday to Sunday
-//    (India time) and ticks off as items are scored. Nothing extra is stored for the list.
+// 3. Shows the next 10 items not scored yet, Core items first, spread across chapters.
+//    When one is scored, the next one takes its place. A progress line counts items scored
+//    this week (Monday to Sunday, India time) against the weekly pace. Nothing extra is stored.
 // The target date lives in nabh_targets (one row per hospital per programme).
 // Dental ELC has checklists instead of scored items, so it gets the countdown only.
 import React, { useEffect, useMemo, useState } from "react";
@@ -55,9 +55,9 @@ export function daysUntil(dateStr, now = Date.now()) {
 }
 
 // items: [{code, chapter, text, core}], scoredAt: {code: ms}
-// Pool = items not scored before this week. Core first, then one per chapter in turn.
-export function pickWeek(items, scoredAt, weekStart, size = 10) {
-  const pool = items.filter(i => !scoredAt[i.code] || scoredAt[i.code] >= weekStart);
+// Pool = items not scored yet. Core first, then one per chapter in turn.
+export function pickWeek(items, scoredAt, size = 10) {
+  const pool = items.filter(i => !scoredAt[i.code]);
   const pick = [];
   [true, false].forEach(core => {
     const byChapter = {};
@@ -158,7 +158,7 @@ export default function WeeklyPlan({ programme, hospitalId, assessmentId, userId
   }, [programme, hospitalId, assessmentId, elcOeList, countdownOnly, refreshKey]);
 
   const weekStart = weekStartMs();
-  const week = useMemo(() => (data ? pickWeek(data.items, data.scoredAt, weekStart) : []), [data, weekStart]);
+  const week = useMemo(() => (data ? pickWeek(data.items, data.scoredAt) : []), [data]);
 
   if (!hospitalId || target === undefined) return null;
 
@@ -217,7 +217,10 @@ export default function WeeklyPlan({ programme, hospitalId, assessmentId, userId
   const left = total - scoredTotal;
   const weeksLeft = days !== null && days > 0 ? Math.max(1, Math.ceil(days / 7)) : 0;
   const perWeek = weeksLeft ? Math.ceil(left / weeksLeft) : 0;
-  const doneThisWeek = week.filter(i => data.scoredAt[i.code] && data.scoredAt[i.code] >= weekStart).length;
+  const doneThisWeek = data ? data.items.filter(i => data.scoredAt[i.code] && data.scoredAt[i.code] >= weekStart).length : 0;
+  // Weekly goal: the pace to finish by the date, or 10 when no date is set.
+  const weekGoal = perWeek > 0 ? perWeek : 10;
+  const weekGoalMet = doneThisWeek >= weekGoal;
   const dateText = target ? new Date(`${target}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
 
   // New HCO/SHCO users see the "Your first 10" box; don't show a second list of 10 next to it.
@@ -262,22 +265,26 @@ export default function WeeklyPlan({ programme, hospitalId, assessmentId, userId
       {showWeek && (
         <div style={{ marginTop: countdownLine ? 14 : 0 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, marginBottom: 6 }}>
-            <div style={{ fontSize: 14, fontWeight: 800, color: T.text }}>Your {week.length} for this week</div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: T.muted }}>{doneThisWeek} of {week.length} done</div>
+            <div style={{ fontSize: 14, fontWeight: 800, color: T.text }}>Your next {week.length} to score</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: weekGoalMet ? T.green : T.muted }}>This week: {doneThisWeek} of {weekGoal} done</div>
           </div>
           <div style={{ height: 6, borderRadius: 6, background: T.panel2, marginBottom: 10, overflow: "hidden" }}>
-            <div style={{ height: "100%", width: `${(doneThisWeek / week.length) * 100}%`, background: T.green, transition: "width .2s" }} />
+            <div style={{ height: "100%", width: `${Math.min(100, (doneThisWeek / weekGoal) * 100)}%`, background: T.green, transition: "width .2s" }} />
           </div>
+          {weekGoalMet && (
+            <div style={{ fontSize: 12.5, color: T.green, fontWeight: 700, marginBottom: 6 }}>
+              You've done this week's {weekGoal}. Anything more puts you ahead.
+            </div>
+          )}
           {week.map((it, idx) => {
-            const done = data.scoredAt[it.code] && data.scoredAt[it.code] >= weekStart;
             return (
-              <div key={it.code} style={{ display: "flex", gap: 10, padding: "8px 0", borderTop: idx ? `1px solid ${T.border}` : "none", opacity: done ? 0.6 : 1 }}>
-                <div aria-hidden="true" style={{ width: 18, flexShrink: 0, color: done ? T.green : T.muted, fontWeight: 800 }}>{done ? "✓" : "○"}</div>
+              <div key={it.code} style={{ display: "flex", gap: 10, padding: "8px 0", borderTop: idx ? `1px solid ${T.border}` : "none" }}>
+                <div aria-hidden="true" style={{ width: 18, flexShrink: 0, color: T.muted, fontWeight: 800 }}>○</div>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 11, color: T.muted, fontWeight: 700, marginBottom: 2 }}>
                     {CHAPTER_NAMES[it.chapter] || it.chapter} · {it.code}{it.core ? " · Core" : ""}
                   </div>
-                  <div style={{ fontSize: 13, color: T.text, lineHeight: 1.45, textDecoration: done ? "line-through" : "none" }}>{it.text}</div>
+                  <div style={{ fontSize: 13, color: T.text, lineHeight: 1.45 }}>{it.text}</div>
                 </div>
               </div>
             );

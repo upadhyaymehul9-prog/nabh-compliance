@@ -62,8 +62,8 @@ function daysUntil(dateStr: string | null, now = Date.now()): number | null {
   const today = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());
   return Math.round((Date.UTC(y, m - 1, d) - today) / DAY);
 }
-function pickWeek(items: Item[], scoredAt: Record<string, number>, weekStart: number, size = 10): Item[] {
-  const pool = items.filter(i => !scoredAt[i.code] || scoredAt[i.code] >= weekStart);
+function pickWeek(items: Item[], scoredAt: Record<string, number>, size = 10): Item[] {
+  const pool = items.filter(i => !scoredAt[i.code]);
   const pick: Item[] = [];
   for (const core of [true, false]) {
     const byChapter: Record<string, Item[]> = {};
@@ -272,9 +272,9 @@ Deno.serve(async (req) => {
             const perWeek = Math.ceil((total - done) / Math.max(1, Math.ceil(days / 7)));
             lines.push(`To finish in time, aim for about ${perWeek} a week.`);
           }
-          const week = pickWeek(items, sc, ws).filter(i => !sc[i.code]);
+          const week = pickWeek(items, sc);
           if (week.length) {
-            lines.push("", "Your items for this week:");
+            lines.push("", "Your next items to score:");
             week.slice(0, 3).forEach((i, n) => lines.push(`${n + 1}. ${i.code}: ${shorten(i.text)}`));
             if (week.length > 3) lines.push(`and ${week.length - 3} more on your dashboard.`);
           }
