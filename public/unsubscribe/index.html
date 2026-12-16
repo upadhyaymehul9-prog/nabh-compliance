@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unsubscribe from Monday emails | AccredReady</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #050e1a; color: #c8dcea; line-height: 1.7; font-size: 15px; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: #c9a84c; text-decoration: none; }
+    header { background: linear-gradient(90deg, #040d1a, #08192e); border-bottom: 1px solid #0f2640; padding: 14px 24px; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #c9a84c, #f0d070); display: flex; align-items: center; justify-content: center; font-size: 18px; color: #050e1a; font-weight: 900; }
+    .brand-sub { font-size: 8px; letter-spacing: 3px; color: #c9a84c; text-transform: uppercase; }
+    .brand-name { font-size: 15px; font-weight: 700; color: #fff; }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+    .card { max-width: 460px; width: 100%; background: #08192e; border: 1px solid #0f2640; border-radius: 12px; padding: 32px 28px; text-align: center; }
+    h1 { font-size: 20px; color: #fff; margin-bottom: 10px; }
+    p { margin-bottom: 18px; }
+    button { background: #c9a84c; color: #050e1a; border: 0; border-radius: 8px; padding: 11px 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    .msg { white-space: pre-line; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">⚕</div>
+  <div><div class="brand-sub">NABH 6th Edition</div><div class="brand-name">AccredReady</div></div>
+</header>
+<main>
+  <div class="card">
+    <h1 id="title">Stop the Monday emails?</h1>
+    <p class="msg" id="msg">You will stop getting the AccredReady Monday progress email. Your account and data stay as they are.</p>
+    <button id="btn" type="button">Unsubscribe</button>
+    <p style="margin-top:22px;margin-bottom:0"><a href="/">Go to AccredReady</a></p>
+  </div>
+</main>
+<script>
+  (function () {
+    var q = new URLSearchParams(window.location.search);
+    var u = q.get("u"), s = q.get("s");
+    var btn = document.getElementById("btn"), msg = document.getElementById("msg"), title = document.getElementById("title");
+    if (!u || !s) {
+      title.textContent = "This link is not complete";
+      msg.textContent = "Please reply to the Monday email and we will take you off the list.";
+      btn.style.display = "none";
+      return;
+    }
+    btn.addEventListener("click", function () {
+      btn.disabled = true; btn.textContent = "Please wait…";
+      fetch("https://tbptllgcjtiiqspxqcde.supabase.co/functions/v1/weekly-email?u=" + encodeURIComponent(u) + "&s=" + encodeURIComponent(s))
+        .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, t: t }; }); })
+        .then(function (res) {
+          title.textContent = res.ok ? "You are unsubscribed" : "That did not work";
+          msg.textContent = res.t;
+          btn.style.display = "none";
+        })
+        .catch(function () {
+          title.textContent = "That did not work";
+          msg.textContent = "Please reply to the Monday email and we will take you off the list.";
+          btn.style.display = "none";
+        });
+    });
+  })();
+</script>
+</body>
+</html>

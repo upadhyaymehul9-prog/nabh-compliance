@@ -88,7 +88,6 @@ async function hmac(text: string, secret: string): Promise<string> {
   return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
-const shorten = (t: string, n = 90) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
 const json = (obj: unknown, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
 // Fetch every row of a query, 1000 at a time.
@@ -114,7 +113,10 @@ Deno.serve(async (req) => {
   if (req.method === "GET") {
     const u = url.searchParams.get("u") || "";
     const s = url.searchParams.get("s") || "";
-    const plain = (t: string, status = 200) => new Response(t, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    const origin = req.headers.get("origin") || "";
+    const cors: Record<string, string> = ["https://accredready.in", "https://www.accredready.in", "http://localhost:3000"].includes(origin)
+      ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" } : {};
+    const plain = (t: string, status = 200) => new Response(t, { status, headers: { "Content-Type": "text/plain; charset=utf-8", ...cors } });
     if (!secret || !u || s !== await hmac(u, secret)) return plain("This unsubscribe link is not valid. Please reply to the email and we will take you off the list.", 400);
     const { error } = await db.from("email_optouts").upsert({ user_id: u }, { onConflict: "user_id" });
     if (error) return plain("Something went wrong. Please reply to the email and we will take you off the list.", 500);
@@ -220,7 +222,6 @@ Deno.serve(async (req) => {
       shco_full: shcoPolicies.map(p => ({ code: p.standard_code, title: p.policy_title })).sort((a, b) => natural(a.code, b.code)),
     };
 
-    const fnBase = `${Deno.env.get("SUPABASE_URL")}/functions/v1/weekly-email`;
     const out = [];
 
     for (const p of profiles) {
@@ -263,10 +264,11 @@ Deno.serve(async (req) => {
           const lastWeek = Object.values(sc).filter(ms => ms >= ws - 7 * DAY && ms < ws).length;
           const total = items.length;
           const done = items.filter(i => sc[i.code]).length;
+          const soFar = `You've scored ${done} item${done === 1 ? "" : "s"} so far.`;
           lines.push(
             lastWeek > 0
-              ? `Last week you scored ${lastWeek} item${lastWeek === 1 ? "" : "s"}. So far: ${done} of ${total}.`
-              : `No items were scored last week. So far: ${done} of ${total}.`,
+              ? `Last week you scored ${lastWeek} item${lastWeek === 1 ? "" : "s"}. ${soFar}`
+              : done > 0 ? `This week is a good one to start. ${soFar}` : "This week is a good one to start.",
           );
           if (days !== null && days > 0 && total - done > 0) {
             const perWeek = Math.ceil((total - done) / Math.max(1, Math.ceil(days / 7)));
@@ -275,7 +277,7 @@ Deno.serve(async (req) => {
           const week = pickWeek(items, sc);
           if (week.length) {
             lines.push("", "Your next items to score:");
-            week.slice(0, 3).forEach((i, n) => lines.push(`${n + 1}. ${i.code}: ${shorten(i.text)}`));
+            week.slice(0, 3).forEach((i, n) => lines.push(`${n + 1}. ${i.code}: ${i.text}`));
             if (week.length > 3) lines.push(`and ${week.length - 3} more on your dashboard.`);
           }
         }
@@ -302,7 +304,7 @@ Deno.serve(async (req) => {
         "AccredReady",
         "",
         "---",
-        `Don't want these Monday emails? Unsubscribe: ${fnBase}?u=${p.id}&s=${sig}`,
+        `Don't want these Monday emails? Unsubscribe: https://accredready.in/unsubscribe/?u=${p.id}&s=${sig}`,
       );
 
       out.push({
