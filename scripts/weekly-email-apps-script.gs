@@ -45,6 +45,9 @@ function sendTestToMe() {
 // The real Monday run.
 function sendMondayEmails() {
   var data = callWeekly_({ action: 'list' });
+  // SKIP_EMAILS (script property): comma list of addresses that never get it.
+  var skip = (PropertiesService.getScriptProperties().getProperty('SKIP_EMAILS') || '').toLowerCase().split(',').map(function (s) { return s.trim(); });
+  data.emails = data.emails.filter(function (e) { return skip.indexOf(String(e.to).toLowerCase()) === -1; });
   var sent = send_(data.emails);
   if (sent.length) callWeekly_({ action: 'sent', week_start: data.week_start, items: sent });
   Logger.log('Monday emails sent: ' + sent.length + ' of ' + data.emails.length);
