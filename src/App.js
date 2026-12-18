@@ -1936,7 +1936,7 @@ const HCO_ELC_PROCESS = [
 ];
 
 const HCO_FEE = {
-  label: "HCO Entry Level Certification (>50 sanctioned beds)",
+  label: "HCO Entry Level Certification",
 };
 
 // ── Dental Clinic ELC Static Data ─────────────────────────────────────────
@@ -2135,10 +2135,6 @@ const DENTAL_ELC_INFO = {
   visitDuration:"1 day (clinics up to 8 dental chairs)",
   scope:"Dental clinics with 1–8 chairs",
   exclusions:"Dental clinics with more than 8 chairs, dental colleges and hospitals",
-  fees:[
-    {chairs:"1–4 dental chairs",fee:"₹11,000 + 18% GST (for two years)"},
-    {chairs:"5–8 dental chairs",fee:"₹15,000 + 18% GST (for two years)"},
-  ],
 };
 
 // ── NABH 6th Edition official chapter order ─────────────────────────────
@@ -13855,15 +13851,21 @@ export default function App() {
       <div style={{padding:16}}>
         <div style={{background:T.panel,borderRadius:12,padding:16,border:`1px solid ${T.gold}44`,marginBottom:16}}>
           <div style={{color:T.gold,fontWeight:700,fontSize:15,marginBottom:10}}>💳 Fee Structure — one-time fee for two years</div>
-          <div style={{display:'flex',flexDirection:'column',gap:8}}>
-            {DENTAL_ELC_INFO.fees.map(f => (
-              <div key={f.chairs} style={{display:'flex',justifyContent:'space-between',alignItems:'center',background:T.panel2,borderRadius:8,padding:'10px 14px',border:`1px solid ${T.border}`,flexWrap:'wrap',gap:6}}>
-                <span style={{color:T.text,fontSize:14}}>{f.chairs}</span>
-                <span style={{color:T.gold,fontSize:14,fontWeight:700}}>{f.fee}</span>
-              </div>
-            ))}
+          <div style={{background:T.panel2,borderRadius:10,padding:14,border:`1px solid ${T.border}`}}>
+            <div style={{color:T.muted,fontSize:14,marginBottom:10}}>Fees vary by the number of dental chairs and are updated periodically by NABH.</div>
+            <a
+              href="https://nabh.co/accreditations-certifications-and-empanelments/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{color:T.blue,fontWeight:600,fontSize:14,textDecoration:'underline'}}
+            >
+              View current fee structure on the official NABH website →
+            </a>
+            <div style={{fontSize:12,color:T.muted,marginTop:10}}>
+              18% GST applicable. Fee is non-refundable and non-transferable. Focus assessment and re-issue charges apply separately.
+            </div>
           </div>
-          <div style={{color:T.muted,fontSize:12,marginTop:8}}>Assessor mandays: 1 assessor × 1 day for both fee bands. For current official fees, refer to nabh.co.</div>
+          <div style={{color:T.muted,fontSize:12,marginTop:8}}>Assessor mandays: 1 assessor × 1 day for clinics up to 8 dental chairs.</div>
         </div>
 
         <div style={{color:T.white,fontWeight:700,fontSize:16,marginBottom:12}}>🗺️ Assessment Process</div>
