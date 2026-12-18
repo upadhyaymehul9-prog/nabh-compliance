@@ -280,9 +280,9 @@ const SHCO_ELC_LICENSES = [
 ];
 
 const SHCO_ELC_OE_SUMMARY = [
-  {ch:"AAC",name:"Access, Assessment & Continuity",standards:7,oes:29,core:20,commitment:2,excellence:7},
-  {ch:"COP",name:"Care of Patients",standards:10,oes:44,core:24,commitment:9,excellence:11},
-  {ch:"MOM",name:"Management of Medication",standards:7,oes:28,core:20,commitment:5,excellence:3},
+  {ch:"AAC",name:"Access, Assessment & Continuity",standards:7,oes:29,core:20,commitment:3,excellence:6},
+  {ch:"COP",name:"Care of Patients",standards:10,oes:44,core:25,commitment:10,excellence:9},
+  {ch:"MOM",name:"Management of Medication",standards:7,oes:28,core:21,commitment:4,excellence:3},
   {ch:"PRE",name:"Patient Rights & Education",standards:2,oes:17,core:14,commitment:1,excellence:2},
   {ch:"IPC",name:"Infection Prevention & Control",standards:2,oes:12,core:7,commitment:3,excellence:2},
   {ch:"PSQ",name:"Patient Safety & Quality Improvement",standards:2,oes:8,core:4,commitment:2,excellence:2},
@@ -1769,21 +1769,21 @@ const HCO_ELC_OE_LIST = [
   {code:"COP1e",chapter:"COP",text:"Transfusion services are provided as per the scope of services of the organisation."},
   {code:"COP1f",chapter:"COP",text:"Transfusion of blood and blood components is managed by written guidance."},
   {code:"COP1g",chapter:"COP",text:"Informed consent should be taken for transfusion of blood and blood products."},
-  {code:"COP2a",chapter:"COP",text:"The organisation provides emergency services commensurate with its scope of services."},
+  {code:"COP2a",chapter:"COP",text:"There is an identified, easily accessible area to receive and manage emergency patients, with adequate and appropriate resources."},
   {code:"COP2b",chapter:"COP",text:"The organisation manages medico-legal cases and provides emergency care in a consistent manner."},
   {code:"COP2c",chapter:"COP",text:"Cardio-pulmonary resuscitation services are provided uniformly across the organisation."},
   {code:"COP2d",chapter:"COP",text:"Initiation of appropriate care is guided by a system of triage."},
   {code:"COP2e",chapter:"COP",text:"All patients in emergency are reassessed as appropriate for the change of status."},
   {code:"COP2f",chapter:"COP",text:"Admission or discharge to home/transfer to another organisation is documented for all emergency patients."},
   {code:"COP2g",chapter:"COP",text:"The organisation has a system in place for the management of patients found dead on arrival."},
-  {code:"COP2h",chapter:"COP",text:"Appropriately manned and equipped ambulance is available and checked regularly."},
+  {code:"COP2h",chapter:"COP",text:"An appropriately staffed and equipped ambulance is available and checked daily."},
   {code:"COP2i",chapter:"COP",text:"The organisation plans and implements mechanisms for the care of patients during community emergencies, epidemics and other disasters."},
-  {code:"COP3a",chapter:"COP",text:"The care of patient in intensive care units and high dependency units is in consonance with the defined scope."},
+  {code:"COP3a",chapter:"COP",text:"Care in intensive care and high dependency units follows written guidance, with adequate staff and equipment."},
   {code:"COP3b",chapter:"COP",text:"The organisation shall implement a quality-assurance programme for its intensive care/high dependency units."},
   {code:"COP3c",chapter:"COP",text:"The organisation has a mechanism to counsel the patient and/or family members on the treatment plan."},
   {code:"COP3d",chapter:"COP",text:"End of life care is provided in a compassionate and considerate manner."},
   {code:"COP4a",chapter:"COP",text:"Organisation provides safe obstetric care as per defined scope of services."},
-  {code:"COP4b",chapter:"COP",text:"Obstetric care includes ante-natal check ups, maternal nutrition assessment, immunisation and emergency obstetric care."},
+  {code:"COP4b",chapter:"COP",text:"Obstetric care includes ante-natal check-ups, maternal nutrition assessment, and peri-natal and post-natal monitoring as per written guidance."},
   {code:"COP4c",chapter:"COP",text:"The organisation caring for obstetric cases has the facility to take care of neonatal emergencies."},
   {code:"COP5a",chapter:"COP",text:"Paediatric and neonatal services are organized and provided safely by doctors and nurses having age-specific competencies."},
   {code:"COP5b",chapter:"COP",text:"Paediatric assessment includes growth, developmental, nutritional and immunisation status."},
@@ -1801,7 +1801,7 @@ const HCO_ELC_OE_LIST = [
   {code:"COP8d",chapter:"COP",text:"Care is taken to prevent adverse events like wrong site, wrong patient and wrong surgery."},
   {code:"COP8e",chapter:"COP",text:"Procedures/operation notes, post procedure monitoring and post-operative care are documented."},
   {code:"COP9a",chapter:"COP",text:"The organisation identifies and manages vulnerable patients."},
-  {code:"COP9b",chapter:"COP",text:"The organisation identifies and manages patients who are at risk of fall, pressure ulcer and malnutrition."},
+  {code:"COP9b",chapter:"COP",text:"The organisation identifies and manages patients at risk of falls, new or worsening pressure ulcers and deep vein thrombosis, and patients on restraints."},
   {code:"COP10a",chapter:"COP",text:"Patients in pain are effectively managed."},
   {code:"COP10b",chapter:"COP",text:"Scope of rehabilitation services at a minimum is commensurate to the services provided."},
   {code:"COP10c",chapter:"COP",text:"Patients admitted to the organisation are screened for nutritional risk."},
@@ -1815,7 +1815,7 @@ const HCO_ELC_OE_LIST = [
   {code:"MOM3a",chapter:"MOM",text:"The organisation ensures that only authorized personnel can write prescriptions/medication orders."},
   {code:"MOM3b",chapter:"MOM",text:"The organisation adheres to the determined minimum requirements of a valid prescription/medication order."},
   {code:"MOM3c",chapter:"MOM",text:"Drug allergies and previous adverse drug reactions are ascertained before prescribing medication."},
-  {code:"MOM3d",chapter:"MOM",text:"Medication orders are clear, legible, dated and signed and include name of the patient."},
+  {code:"MOM3d",chapter:"MOM",text:"Medication orders are clear, legible, dated and signed, and include the medicine name, strength, route and frequency or time of administration."},
   {code:"MOM3e",chapter:"MOM",text:"Reconciliation of medications occurs at transition points of patient care."},
   {code:"MOM3f",chapter:"MOM",text:"Audit of medication orders/prescription is carried out to check for safe and rational prescribing."},
   {code:"MOM4a",chapter:"MOM",text:"The organisation defines a list of high-risk medications and process to prescribe, dispense and administer them safely."},
@@ -1827,8 +1827,8 @@ const HCO_ELC_OE_LIST = [
   {code:"MOM5e",chapter:"MOM",text:"Medication administration is documented."},
   {code:"MOM5f",chapter:"MOM",text:"Patients are monitored after medication administration."},
   {code:"MOM5g",chapter:"MOM",text:"Near miss, medication errors and adverse drug events are defined, documented and analyzed."},
-  {code:"MOM6a",chapter:"MOM",text:"Narcotic drugs and psychotropic substances are stored safely as per statutory requirements."},
-  {code:"MOM6b",chapter:"MOM",text:"Narcotic drugs and psychotropic substances are prescribed, dispensed and administered as per statutory requirements."},
+  {code:"MOM6a",chapter:"MOM",text:"Narcotic and psychotropic drugs, chemotherapy agents and radioactive agents are used safely."},
+  {code:"MOM6b",chapter:"MOM",text:"Narcotic and psychotropic drugs, chemotherapy agents and radio-pharmaceuticals are stored safely."},
   {code:"MOM6c",chapter:"MOM",text:"Chemotherapy and radio-pharmaceuticals are prepared properly and safely and administered with caution."},
   {code:"MOM6d",chapter:"MOM",text:"A proper record shall be kept of the usage, administration and disposal of narcotic and psychotropic substances."},
   {code:"MOM7a",chapter:"MOM",text:"Written guidance addresses procurement and usage of implantable prostheses and medical devices."},
@@ -1879,11 +1879,11 @@ const HCO_ELC_OE_LIST = [
   {code:"ROM3a",chapter:"ROM",text:"Designated committees oversee infection prevention and control, quality improvement and other key functions."},
   {code:"ROM3b",chapter:"ROM",text:"Management ensures that it has a documented agreement for all outsourced services."},
   {code:"ROM3c",chapter:"ROM",text:"The organisation has a mechanism to report a violation of patient and family rights."},
-  {code:"ROM4a",chapter:"ROM",text:"Those responsible for governance address the organisation sustainability through long term planning."},
+  {code:"ROM4a",chapter:"ROM",text:"Those responsible for governance address the organisation's sustainability in terms of environmental, social and governance (ESG) responsibility."},
   {code:"ROM4b",chapter:"ROM",text:"The organisation takes initiatives towards an energy efficient and environment-friendly facility."},
   {code:"ROM4c",chapter:"ROM",text:"Those responsible for governance address the organisation social responsibility."},
   {code:"ROM4d",chapter:"ROM",text:"Staff well-being is promoted through defined programmes."},
-  {code:"FMS1a",chapter:"FMS",text:"The organisation has appropriate infrastructure for patient safety and is maintained in a clean and hygienic condition."},
+  {code:"FMS1a",chapter:"FMS",text:"The organisation has appropriate infrastructure for patient safety, and it is inspected periodically."},
   {code:"FMS1b",chapter:"FMS",text:"Facility inspection rounds to ensure safety are conducted at least once a month."},
   {code:"FMS1c",chapter:"FMS",text:"Organisation identifies areas which need additional security and access control measures."},
   {code:"FMS1d",chapter:"FMS",text:"Internal and external signage shall be displayed in a language understood by the patients and staff."},
@@ -1909,9 +1909,9 @@ const HCO_ELC_OE_LIST = [
   {code:"HRM4a",chapter:"HRM",text:"Health problems of the staff, including occupational health hazards, are taken care of by the organisation."},
   {code:"HRM4b",chapter:"HRM",text:"The organisation has measures in place for prevention and handling of workplace violence."},
   {code:"HRM5a",chapter:"HRM",text:"Personal files are maintained in respect of all staff."},
-  {code:"HRM5b",chapter:"HRM",text:"Staff records include credentials, training, competency assessment and performance appraisal."},
+  {code:"HRM5b",chapter:"HRM",text:"Credentialing records are kept in each staff member's personal file."},
   {code:"HRM5c",chapter:"HRM",text:"Medical and nursing professionals are granted privileges to admit and care for patients in consonance with their qualification, training, experience and registration."},
-  {code:"IMS1a",chapter:"IMS",text:"The organisation identifies, captures and disseminates the information needs of all staff."},
+  {code:"IMS1a",chapter:"IMS",text:"The organisation identifies, captures and shares the information needs of patients, visitors, staff, management, outside agencies and the community."},
   {code:"IMS1b",chapter:"IMS",text:"Use of telemedicine is as per applicable guidelines."},
   {code:"IMS1c",chapter:"IMS",text:"The organisation shall make efforts to use digital health technology to improve care."},
   {code:"IMS2a",chapter:"IMS",text:"Every medical record has a unique identifier."},
@@ -10472,9 +10472,13 @@ export default function App() {
         <div style={{background:T.panel,borderRadius:12,padding:16,border:`1px solid ${T.border}`}}>
           <div style={{color:T.white,fontWeight:700,fontSize:16,marginBottom:14}}>📋 OE Compliance Summary</div>
           {(()=>{
-            const shcoCoreTotal = SHCO_ELC_OE_SUMMARY.reduce((a,c)=>a+c.core,0);
-            const shcoCommTotal = SHCO_ELC_OE_SUMMARY.reduce((a,c)=>a+c.commitment,0);
-            const shcoExclTotal = SHCO_ELC_OE_SUMMARY.reduce((a,c)=>a+c.excellence,0);
+            // Level totals come from the same level badges (hcoOeLevels) as the met counts below,
+            // so "met" can never be higher than "total". Falls back to the summary table until badges load.
+            const shcoBadgesLoaded = Object.keys(hcoOeLevels).length > 0;
+            const shcoCountLevel = lvl => HCO_ELC_OE_LIST.filter(oe => hcoOeLevels[oe.code]===lvl).length;
+            const shcoCoreTotal = shcoBadgesLoaded ? shcoCountLevel('CORE') : SHCO_ELC_OE_SUMMARY.reduce((a,c)=>a+c.core,0);
+            const shcoCommTotal = shcoBadgesLoaded ? shcoCountLevel('Commitment') : SHCO_ELC_OE_SUMMARY.reduce((a,c)=>a+c.commitment,0);
+            const shcoExclTotal = shcoBadgesLoaded ? shcoCountLevel('Excellence') : SHCO_ELC_OE_SUMMARY.reduce((a,c)=>a+c.excellence,0);
             const shcoOeTotal   = shcoCoreTotal + shcoCommTotal + shcoExclTotal;
             const shcoScoreVals = Object.values(shcoElcScores);
             const shcoMet       = shcoScoreVals.filter(s=>s==='met').length;
@@ -10486,7 +10490,7 @@ export default function App() {
             const shcoCoreMet = HCO_ELC_OE_LIST.filter(oe => hcoOeLevels[oe.code]==='CORE' && shcoElcScores[oe.code]==='met').length;
             const shcoCommMet = HCO_ELC_OE_LIST.filter(oe => hcoOeLevels[oe.code]==='Commitment' && shcoElcScores[oe.code]==='met').length;
             const shcoExclMet = HCO_ELC_OE_LIST.filter(oe => hcoOeLevels[oe.code]==='Excellence' && shcoElcScores[oe.code]==='met').length;
-            const shcoCoreNotMet= shcoCoreTotal - shcoCoreMet;
+            const shcoCoreNotMet= Math.max(0, shcoCoreTotal - shcoCoreMet);
             let shcoVerdict, shcoVerdictColor;
             if(shcoMet===shcoOeTotal&&shcoMet>0){shcoVerdict='✓ Ready for Excellence';shcoVerdictColor=T.gold;}
             else if(shcoCoreMet===shcoCoreTotal&&shcoCommMet===shcoCommTotal&&shcoCoreTotal>0){shcoVerdict='✓ Ready for 2nd Cycle';shcoVerdictColor=T.green;}
