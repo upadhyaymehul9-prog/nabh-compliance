@@ -1936,7 +1936,7 @@ const HCO_ELC_PROCESS = [
 ];
 
 const HCO_FEE = {
-  label: "HCO Entry Level Certification (>50 sanctioned beds)",
+  label: "HCO Entry Level Certification",
 };
 
 // ── Dental Clinic ELC Static Data ─────────────────────────────────────────
