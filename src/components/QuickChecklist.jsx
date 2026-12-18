@@ -41,8 +41,8 @@ const PROGRAMMES = {
   "hco":       { label: "HCO Full Accreditation",             committeeProgramme: "HCO_FULL",  reviewTable: "hco_checklist_reviews"       },
   "shco-full": { label: "SHCO Full Accreditation",            committeeProgramme: "SHCO_FULL", reviewTable: "shco_full_checklist_reviews" },
   "eco-full":  { label: "ECO Full Accreditation",             committeeProgramme: null,        reviewTable: "eco_full_checklist_reviews"  },
-  "hco-elc":   { label: "HCO Entry Level Certification",      committeeProgramme: "HCO_ELC",   reviewTable: "hco_elc_checklist_reviews"   },
-  "shco-elc":  { label: "SHCO Entry Level Certification",     committeeProgramme: "SHCO_ELC",  reviewTable: "shco_elc_checklist_reviews"  },
+  "hco-elc":   { label: "HCO Entry Level Certification (51+ beds)", committeeProgramme: "HCO_ELC",   reviewTable: "hco_elc_checklist_reviews"   },
+  "shco-elc":  { label: "SHCO Entry Level Certification (1 to 50 beds)", committeeProgramme: "SHCO_ELC",  reviewTable: "shco_elc_checklist_reviews"  },
 };
 
 // One key per checklist row. Codes are only unique within a section (an OE and a
@@ -537,6 +537,21 @@ export default function QuickChecklistTab({ T, programme, hospitalId, assessment
           />
           Show completed
         </label>
+
+        {(programme === "hco-elc" || programme === "shco-elc") && (
+          <a
+            href="/downloads/nabh-entry-level-audit-checklist-2nd-edition.pdf"
+            download
+            title="Free blank NABH Entry Level audit checklist (2nd edition) for a paper mock audit"
+            style={{
+              padding: "6px 14px", borderRadius: 7, border: `1px solid ${T.border}`,
+              background: "transparent", color: T.text, fontSize: 12, fontWeight: 700,
+              textDecoration: "none", whiteSpace: "nowrap",
+            }}
+          >
+            ⬇ Blank audit checklist (PDF)
+          </a>
+        )}
 
         <button
           onClick={exportPDF}
