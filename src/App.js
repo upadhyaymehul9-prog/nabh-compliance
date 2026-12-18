@@ -391,7 +391,7 @@ const HCO_ELC_DOCS = [
   {id:"083",part:"IV",section:"OPD & IPD Data",text:"Number of IPD admissions in the past 12 months",upload:"Both",type:"field"},
   {id:"084",part:"IV",section:"OPD & IPD Data",text:"Number of inpatient days in a month (average)",upload:"Both",type:"field"},
   {id:"085",part:"IV",section:"OPD & IPD Data",text:"Number of available bed days",upload:"Both",type:"field"},
-  {id:"086",part:"IV",section:"OPD & IPD Data",text:"Average Occupancy Rate (must be ≥30% for last 6 months)",upload:"Both",type:"field"},
+  {id:"086",part:"IV",section:"OPD & IPD Data",text:"Average Occupancy Rate (must be at least 20% for the last 3 months)",upload:"Both",type:"field"},
   {id:"087",part:"IV",section:"OPD & IPD Data",text:"Number of ICU inpatient days",upload:"Both",type:"field"},
   {id:"088",part:"IV",section:"OPD & IPD Data",text:"Number of available ICU bed days",upload:"Both",type:"field"},
   {id:"089",part:"IV",section:"OPD & IPD Data",text:"Data of past 3 months for monthly average",upload:"Both",type:"field"},
@@ -12674,12 +12674,12 @@ export default function App() {
   const renderOverview = () => (
     <div style={{padding:16,display:'flex',flexDirection:'column',gap:16}}>
       <div style={{background:T.blueD,border:`1px solid ${T.blue}`,borderRadius:10,padding:14}}>
-        <div style={{color:T.blue,fontWeight:700,fontSize:15,marginBottom:6}}>✅ HCO ELC Eligibility Criteria</div>
+        <div style={{color:T.blue,fontWeight:700,fontSize:15,marginBottom:6}}>✅ Entry Level Eligibility Criteria</div>
         <div style={{display:'flex',flexDirection:'column',gap:6}}>
           {[
-            {icon:'🏥',text:'More than 50 sanctioned beds (hospitals with ≤50 beds must apply as SHCO)'},
-            {icon:'📅',text:'Organisation must be operational for at least 6 months before applying'},
-            {icon:'📊',text:'Average bed occupancy ≥ 30% (calculated over last 6 months)'},
+            {icon:'🏥',text:'One Entry Level standard (2nd edition) for all hospitals. Your bed count only decides which levels you must meet in each cycle.'},
+            {icon:'📅',text:'The hospital must be running for at least 6 months, with NABH standards in use for at least 3 months.'},
+            {icon:'📊',text:'Average bed occupancy at least 20% over the last 3 months at the final assessment, 25% at the 1st renewal and 30% at the 2nd renewal (over the year before).'},
             {icon:'🔄',text:'Must apply for ALL services from the specific location — no partial accreditation'},
             {icon:'📋',text:'Must comply with all applicable NABH standards and laws of the land'},
           ].map((e,i) => (
@@ -12690,7 +12690,7 @@ export default function App() {
           ))}
           <div style={{marginTop:8,padding:'8px 12px',background:T.gold+'18',borderRadius:8,border:`1px solid ${T.gold}44`}}>
             <span style={{color:T.gold,fontWeight:600,fontSize:13}}>Note: </span>
-            <span style={{color:T.text,fontSize:13}}>In the first certification cycle, HCOs ({'>'} 50 beds) must meet both <strong style={{color:T.text}}>Core AND Commitment</strong> criteria. SHCOs (≤ 50 beds) need only Core criteria in their first cycle.</span>
+            <span style={{color:T.text,fontSize:13}}>In the first cycle, hospitals with 51+ beds must meet <strong style={{color:T.text}}>Core and Commitment</strong>. Hospitals with 1 to 50 beds need only Core.</span>
           </div>
         </div>
       </div>
@@ -12806,19 +12806,19 @@ export default function App() {
       </div>
 
       <div style={{background:T.panel,borderRadius:12,padding:16,border:`1px solid ${T.border}`}}>
-        <div style={{color:T.white,fontWeight:700,fontSize:16,marginBottom:12}}>🏥 HCO vs SHCO — Which applies to you?</div>
+        <div style={{color:T.white,fontWeight:700,fontSize:16,marginBottom:12}}>🏥 1–50 beds vs 51+ beds: what differs</div>
         <div style={{overflowX:'auto'}}>
           <table style={{width:'100%',borderCollapse:'collapse',fontSize:14}}>
             <thead>
               <tr>
-                {['Parameter','HCO ELC','SHCO ELC'].map(h => (
+                {['Parameter','51+ beds','1–50 beds'].map(h => (
                   <th key={h} style={{padding:'8px 12px',background:T.panel2,color:T.gold,fontWeight:600,textAlign:'left',border:`1px solid ${T.border}`}}>{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {[
-                ['Sanctioned Beds','>50 beds','≤50 beds'],
+                ['First cycle','Core + Commitment','Core only'],
                 ['ELC Fee','See nabh.co','See nabh.co'],
                 ['Certification Validity','2 Years','2 Years'],
                 ['Portal','hope.qcin.org','hope.qcin.org'],
