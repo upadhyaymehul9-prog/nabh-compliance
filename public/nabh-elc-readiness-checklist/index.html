@@ -128,6 +128,12 @@
 
   <div id="app"></div>
 
+  <div class="card no-print" id="pdf-card">
+    <h2 style="font-size:18px;margin:0 0 8px;">Want the full checklist on paper?</h2>
+    <p style="margin:0 0 12px;">Download the free NABH Entry Level audit checklist (2nd edition) as a PDF. It covers licences, documents, every chapter, department checks and the assessment steps. No sign-up.</p>
+    <p style="margin:0;"><a href="/downloads/nabh-entry-level-audit-checklist-2nd-edition.pdf" download style="font-weight:600;">Download the checklist (PDF)</a> &middot; <a href="/learn/nabh-entry-level-audit-checklist">What is inside</a></p>
+  </div>
+
   <div class="card" id="faq-card">
     <h2 style="font-size:18px;margin:0 0 14px;">Frequently asked questions</h2>
     <div id="faq-list"></div>
@@ -152,7 +158,7 @@
   var SUPABASE_URL = "https://tbptllgcjtiiqspxqcde.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_tEu-kA8f9VLW-5uvU4E7ZA_PtaX59bw";
 
-  var PROGRAMME_LABELS = { "elc-hospital":"ELC Hospital", "elc-shco":"ELC SHCO" };
+  var PROGRAMME_LABELS = { "elc-hospital":"Entry Level, hospital (51+ beds)", "elc-shco":"Entry Level, SHCO (1 to 50 beds)" };
   var CYCLE_LABELS = { "first-time":"First-time certification", "renewal":"Renewal" };
 
   var CHAPTERS = [
@@ -344,7 +350,7 @@
     var card = el("div",{class:"card"});
     card.appendChild(el("label",{class:"field",html:"Programme applying for"}));
     var sel1 = el("select",{onchange:function(e){screening.programme=e.target.value;}});
-    [["","Select..."],["elc-hospital","ELC Hospital"],["elc-shco","ELC SHCO"]].forEach(function(o){
+    [["","Select..."],["elc-hospital","Entry Level, hospital (51+ beds)"],["elc-shco","Entry Level, SHCO (1 to 50 beds)"]].forEach(function(o){
       var opt = el("option",{value:o[0],html:o[1]});
       if(screening.programme===o[0]) opt.selected=true;
       sel1.appendChild(opt);
