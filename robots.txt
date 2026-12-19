@@ -2,7 +2,6 @@
 User-agent: *
 Allow: /
 Allow: /blog/
-Disallow: /static/
 Disallow: /build/
 
 Sitemap: https://accredready.in/sitemap.xml
