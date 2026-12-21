@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://accredready.in/</loc><lastmod>2026-07-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://accredready.in/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
   <url><loc>https://accredready.in/healthcare-ecosystem</loc><lastmod>2026-07-09</lastmod><priority>0.85</priority></url>
   <url><loc>https://accredready.in/nabh-accreditation-software</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://accredready.in/nabh-software-vs-excel</loc><lastmod>2026-07-12</lastmod><priority>0.9</priority></url>
@@ -11,7 +11,7 @@
   <url><loc>https://accredready.in/nabh-6th-edition-checklist</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
   <url><loc>https://accredready.in/nabh-6th-edition-standards</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
   <url><loc>https://accredready.in/nabh-entry-level-certification</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
-  <url><loc>https://accredready.in/learn</loc><lastmod>2026-07-21</lastmod><priority>0.9</priority></url>
+  <url><loc>https://accredready.in/learn/</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
   <url><loc>https://accredready.in/learn/nabh-programmes-comparison</loc><lastmod>2026-07-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://accredready.in/learn/nabh-6th-edition-changes</loc><lastmod>2026-07-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://accredready.in/learn/nabh-accreditation-timeline</loc><lastmod>2026-07-21</lastmod><priority>0.9</priority></url>
@@ -50,7 +50,7 @@
   <url><loc>https://accredready.in/learn/nabh-surveillance-assessment</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/nabh-accreditation-checklist</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
   <url><loc>https://accredready.in/nabh-shco-checklist</loc><lastmod>2026-07-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://accredready.in/nabh-affordable-software</loc><lastmod>2026-06-15</lastmod><priority>0.9</priority></url>
+  <url><loc>https://accredready.in/nabh-affordable-software</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
   <url><loc>https://accredready.in/hospital-quality-management</loc><lastmod>2026-06-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/nabh-full-form</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/nabh-accreditation-cost</loc><lastmod>2026-06-13</lastmod><priority>0.8</priority></url>
@@ -62,8 +62,8 @@
   <url><loc>https://accredready.in/nabh-kpi-indicators</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/nabh-audit-types</loc><lastmod>2026-06-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/nabh-facility-round</loc><lastmod>2026-06-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://accredready.in/nabh-clinic-branding</loc><lastmod>2026-06-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://accredready.in/clinic-revenue-retention</loc><lastmod>2026-06-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://accredready.in/nabh-clinic-branding</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://accredready.in/clinic-revenue-retention</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/nabh-signages</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/nabh-clinical-audit</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/nabh-lama-documentation</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
@@ -78,10 +78,10 @@
   <url><loc>https://accredready.in/nabh-policy-sop-documents-download</loc><lastmod>2026-10-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://accredready.in/hospital-sop-templates-nabh</loc><lastmod>2026-12-08</lastmod><priority>0.85</priority></url>
   <url><loc>https://accredready.in/nabh-required-records-checklist</loc><lastmod>2026-10-15</lastmod><priority>0.85</priority></url>
-  <url><loc>https://accredready.in/revenue-leakage-review</loc><lastmod>2026-11-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://accredready.in/marketing-leakage-check-for-healthcare</loc><lastmod>2026-11-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://accredready.in/nabh-elc-readiness-checklist</loc><lastmod>2026-11-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://accredready.in/blog</loc><lastmod>2026-06-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://accredready.in/revenue-leakage-review/</loc><lastmod>2026-11-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://accredready.in/marketing-leakage-check-for-healthcare/</loc><lastmod>2026-11-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://accredready.in/nabh-elc-readiness-checklist/</loc><lastmod>2026-11-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://accredready.in/blog/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/blog/nabh-accreditation-preparation-guide</loc><lastmod>2026-07-05</lastmod><priority>0.7</priority></url>
   <url><loc>https://accredready.in/blog/importance-of-nabh-accreditation</loc><lastmod>2026-07-05</lastmod><priority>0.7</priority></url>
   <url><loc>https://accredready.in/blog/nabh-internal-audit-checklist</loc><lastmod>2026-07-05</lastmod><priority>0.7</priority></url>
@@ -93,4 +93,5 @@
   <url><loc>https://accredready.in/ai-course-hospital-quality</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/ai-for-nabh-preparation</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://accredready.in/ai-prompts-hospital-quality</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://accredready.in/learn/hospital-ai-prompts/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
 </urlset>

@@ -641,7 +641,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
               Get accreditation-ready,{" "}
               <em className="hero-hi si">without the consultant price tag.</em>
             </h1>
-            <p className="hero-sub">India's most affordable NABH compliance platform — built by a healthcare operations leader. Score your standards, find your gaps, fix them, and reach survey-readiness. For hospitals and small healthcare organisations.</p>
+            <p className="hero-sub">Track NABH compliance for your hospital or small healthcare organisation. Score each standard, find gaps and assign corrective actions before your assessment.</p>
             <div className="hero-actions">
               <button className="btn btn-check btn-lg" onClick={onQuickCheck}>
                 <i className="ti ti-clipboard-check" aria-hidden="true"></i> How ready is your hospital for NABH? 3-minute check
