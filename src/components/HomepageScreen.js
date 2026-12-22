@@ -5,14 +5,11 @@ const YOUTUBE_PROMO_ID = "dce5A6swkhY";
 const YOUTUBE_PROMO_URL = `https://www.youtube.com/watch?v=${YOUTUBE_PROMO_ID}`;
 const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/dr-mehul-upadhyay-039a07197";
 const COMPANY_LINKEDIN_URL = "https://www.linkedin.com/company/135244094/";
-// Set to the founder photo path (e.g. "/founder.jpg") once Mk supplies it. Empty = initials placeholder.
-const FOUNDER_PHOTO_URL = "";
 
 export default function HomepageScreen({ onLogin, onQuickCheck }) {
   const [openPersons, setOpenPersons] = useState([false, false, false]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [authCardMode, setAuthCardMode] = useState("signup");
-  const [showAnnounce, setShowAnnounce] = useState(false);
   const [showHeroFilm, setShowHeroFilm] = useState(false);
 
   // Brand film plays only on wide screens, with motion allowed, and not on Save-Data connections.
@@ -35,14 +32,6 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
   const togPerson = (idx) =>
     setOpenPersons(prev => prev.map((v, i) => i === idx ? !v : v));
 
-  const wl = (name) => {
-    const subj = encodeURIComponent("Waitlist: " + name);
-    const body = encodeURIComponent(
-      "Hi, I would like to join the waitlist for " + name + ". My hospital / organisation is: "
-    );
-    window.location.href = "mailto:doctor@accredready.in?subject=" + subj + "&body=" + body;
-  };
-
   useEffect(() => {
     if (!document.querySelector('link[data-figtree]')) {
       const link = document.createElement('link');
@@ -52,20 +41,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
       document.head.appendChild(link);
     }
     document.documentElement.style.scrollBehavior = 'smooth';
-    try {
-      // Not shown to someone arriving to sign up or sign in, so it does not cover the form
-      const toAuth = window.location.hash === '#signup' || window.location.hash === '#login';
-      if (!toAuth && !localStorage.getItem('hp_clinical_audit_announce_seen')) {
-        const t = setTimeout(() => setShowAnnounce(true), 900);
-        return () => clearTimeout(t);
-      }
-    } catch (e) { /* localStorage unavailable — skip the announcement, don't block the page */ }
   }, []);
-
-  const dismissAnnounce = () => {
-    setShowAnnounce(false);
-    try { localStorage.setItem('hp_clinical_audit_announce_seen', '1'); } catch (e) { /* ignore */ }
-  };
 
   // Marketing pages (nabh-accreditation-software.html etc.) link their
   // "Start free trial" / "Get started" CTAs to https://accredready.in/#signup
@@ -533,53 +509,38 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         /* ── ICON RESET ── */
         #hp-root .ti { font-style: normal; }
 
-        /* ── TICKER ── */
-        @keyframes hp-ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .hp-ticker-bar { overflow: hidden; white-space: nowrap; cursor: pointer; background: #D97706; transition: background .15s; }
-        .hp-ticker-bar:hover { background: #B45309; }
-        .hp-ticker-inner { display: inline-block; animation: hp-ticker 30s linear infinite; padding: 9px 0; font-size: 13px; font-weight: 600; color: #fff; font-family: 'Figtree', sans-serif; letter-spacing: .01em; }
+        /* ── REDESIGN v2 ── */
+        #hp-root .btn-accent { background: #F59E0B; color: #1C1204; font-weight: 800; box-shadow: 0 6px 18px rgba(245,158,11,.35); white-space: normal; line-height: 1.3; justify-content: center; }
+        #hp-root .btn-accent:hover { background: #FBBF24; }
+        #hp-root .hero h1 { max-width: 14ch; }
+        #hp-root .hero-fine { margin-top: 18px; font-size: 14px; color: #B7D6CA; }
+        #hp-root .dash { background: #fff; color: var(--text); border: 1px solid #D6E6DD; border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.28); overflow: hidden; }
+        #hp-root .dash-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 20px; border-bottom: 1px solid #E3EEE8; background: #F8FBF9; font-family: 'Figtree', sans-serif; font-weight: 800; font-size: 15px; }
+        #hp-root .dash-tag { font-size: 12px; font-weight: 700; color: #4B6259; background: #E9F3EE; padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
+        #hp-root .dash-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+        #hp-root .dash-cap { font-family: 'Figtree', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4B6259; }
+        #hp-root .dash-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E3EEE8; border-radius: 12px; }
+        #hp-root .dash-row.bad { border-color: #FBD9D9; background: #FFF8F8; }
+        #hp-root .dash-row b { display: block; font-size: 15px; }
+        #hp-root .dash-row small { display: block; font-size: 13px; color: #4B6259; margin-top: 2px; }
+        #hp-root .dash-st { font-family: 'Figtree', sans-serif; font-weight: 800; font-size: 14px; white-space: nowrap; }
+        #hp-root .dash-st.ok { color: #047857; } #hp-root .dash-st.mid { color: #B45309; } #hp-root .dash-st.no { color: #B91C1C; }
+        #hp-root .dash-note { font-size: 13px; color: #4B6259; line-height: 1.5; margin-top: 4px; }
+        #hp-root .check { background: var(--brand-bg); padding: 88px 0; }
+        #hp-root .check-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: center; }
+        @media(max-width:860px) { #hp-root .check-grid { grid-template-columns: 1fr; gap: 36px; } }
+        #hp-root .check h2 { font-family: 'Figtree', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--brand-dark); margin: 12px 0 16px; }
+        #hp-root .check p { font-size: 17px; line-height: 1.65; color: #3F574D; margin-bottom: 26px; max-width: 48ch; }
+        #hp-root .check-card { background: #fff; border: 1px solid #D6E6DD; border-radius: 20px; padding: 26px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 10px; }
+        #hp-root .check-card-top { display: flex; justify-content: space-between; align-items: center; font-family: 'Figtree', sans-serif; font-size: 17px; }
+        #hp-root .check-score { font-family: 'Figtree', sans-serif; font-size: 54px; font-weight: 800; color: var(--brand-dark); letter-spacing: -.03em; line-height: 1.1; }
+        #hp-root .check-score small { font-size: 19px; font-weight: 700; color: #4B6259; letter-spacing: 0; }
+        #hp-root .check-gap { padding: 11px 14px; border: 1px solid #E3EEE8; border-radius: 10px; }
+        #hp-root .check-gap b { display: block; font-size: 15px; }
+        #hp-root .check-gap small { display: block; font-size: 13.5px; color: #4B6259; margin-top: 2px; line-height: 1.5; }
+        #hp-root .pricing-per { margin-top: 6px; font-size: 14.5px; color: #B7D6CA; }
+        #hp-root .pricing-auth { max-width: 440px; margin: 40px auto 0; }
       `}</style>
-
-      {/* ANNOUNCEMENT POPUP — Clinical Audit module launch, shown once per visitor */}
-      {showAnnounce && (
-        <div role="dialog" aria-modal="true" aria-label="New: Clinical Audit module"
-          style={{ position: "fixed", inset: 0, background: "rgba(6,30,20,.55)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2000, padding: 20 }}
-          onClick={dismissAnnounce}>
-          <div onClick={(e) => e.stopPropagation()}
-            style={{ background: "#fff", border: "1px solid #d8e4dc", borderRadius: 16, padding: "32px", width: 420, maxWidth: "100%", boxShadow: "0 20px 50px rgba(0,0,0,.25)", position: "relative", textAlign: "center", fontFamily: "Inter,system-ui,sans-serif" }}>
-            <button onClick={dismissAnnounce} aria-label="Close"
-              style={{ position: "absolute", top: 14, right: 14, width: 28, height: 28, borderRadius: 8, border: "1px solid #e2e8f0", background: "#fff", color: "#64748b", cursor: "pointer", fontSize: 14, lineHeight: "26px" }}>
-              ✕
-            </button>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.5, color: "#16a34a", background: "#dcfce7", display: "inline-block", padding: "4px 12px", borderRadius: 100, marginBottom: 14 }}>
-              🆕 NEW MODULE
-            </div>
-            <div style={{ fontSize: 22, fontWeight: 800, color: "#0d1f16", fontFamily: "Figtree,sans-serif", marginBottom: 10, lineHeight: 1.3 }}>
-              Clinical Audit is now live
-            </div>
-            <div style={{ fontSize: 13.5, color: "#4b5563", lineHeight: 1.7, marginBottom: 22 }}>
-              Learn the clinical audit method from scratch, see fully worked examples, and track your own hospital's audits — right alongside your other NABH modules once you sign in.
-            </div>
-            <button onClick={() => { dismissAnnounce(); goToAuth('signup'); }}
-              style={{ width: "100%", padding: "13px", borderRadius: 10, background: "#0f5132", border: "none", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "Figtree,sans-serif", marginBottom: 10 }}>
-              Get Started Free →
-            </button>
-            <button onClick={dismissAnnounce}
-              style={{ width: "100%", padding: "10px", borderRadius: 10, background: "transparent", border: "none", color: "#94a3b8", fontSize: 12.5, cursor: "pointer" }}>
-              Maybe later
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* TICKER */}
-      <div className="hp-ticker-bar"
-        onClick={() => goToAuth('signup')}
-        role="button" tabIndex={0} aria-label="Sign up to try Clinical Audit">
-        <div className="hp-ticker-inner">
-          &nbsp;&nbsp;&nbsp;🆕 New: Clinical Audit module is now live — available alongside your other NABH modules once you sign in. →&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 New: Try our document download — Policy, SOPs &amp; Records. Open any standard and click Policy, SOPs, or Records document to download →&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🆕 New: Clinical Audit module is now live — available alongside your other NABH modules once you sign in. →&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 New: Try our document download — Policy, SOPs &amp; Records. Open any standard and click Policy, SOPs, or Records document to download →&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        </div>
-      </div>
 
       {/* NAV */}
       <header id="hp-header">
@@ -635,29 +596,38 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           <div>
             <div className="hero-badge">
               <span className="live-dot" aria-hidden="true"></span>
-              NABH Compliance Platform — India
+              For Indian hospital quality teams
             </div>
             <h1>
-              Get accreditation-ready,{" "}
-              <em className="hero-hi si">without the consultant price tag.</em>
+              Know your NABH gaps{" "}
+              <em className="hero-hi si">before the assessor does.</em>
             </h1>
-            <p className="hero-sub">Track NABH compliance for your hospital or small healthcare organisation. Score each standard, find gaps and assign corrective actions before your assessment.</p>
+            <p className="hero-sub">Score every objective element, find the gaps, assign corrective actions and keep your evidence in one place.</p>
             <div className="hero-actions">
-              <button className="btn btn-check btn-lg" onClick={onQuickCheck}>
-                <i className="ti ti-clipboard-check" aria-hidden="true"></i> How ready is your hospital for NABH? 3-minute check
+              <button className="btn btn-accent btn-lg" onClick={onQuickCheck}>
+                <i className="ti ti-clipboard-check" aria-hidden="true"></i> Check my hospital's readiness
               </button>
-              <button className="btn btn-amber btn-lg" onClick={()=>goToAuth("signup")}>
-                <i className="ti ti-rocket" aria-hidden="true"></i> Start Free
+              <button className="btn btn-ghost-white btn-lg" onClick={()=>goToAuth("signup")}>
+                Start 14-day free trial
               </button>
-              <a className="hero-link" href="#story">
-                Why I built this <i className="ti ti-arrow-down" aria-hidden="true"></i>
-              </a>
             </div>
+            <p className="hero-fine">3-minute check · No sign-up needed · ₹499/month after the trial</p>
           </div>
 
           <div className="hero-side">
-            <div id="hero-auth-card">
-              <AuthForm key={authCardMode} variant="embedded" initialMode={authCardMode} onLogin={onLogin} />
+            <div className="dash">
+              <div className="dash-top">
+                <span>Assessment readiness</span>
+                <span className="dash-tag">Sample data</span>
+              </div>
+              <div className="dash-body">
+                <div className="dash-cap">The 4 pillars assessors check</div>
+                <div className="dash-row"><div><b>Objective element scoring</b><small>Scored 1 to 5, with evidence</small></div><span className="dash-st ok">Ready</span></div>
+                <div className="dash-row"><div><b>KPI data</b><small>At least 3 months of records</small></div><span className="dash-st mid">In progress</span></div>
+                <div className="dash-row"><div><b>Committee minutes</b><small>Meetings held and recorded</small></div><span className="dash-st mid">In progress</span></div>
+                <div className="dash-row bad"><div><b>Clinical audit records</b><small>Audit, finding, action, re-audit</small></div><span className="dash-st no">Not ready</span></div>
+                <p className="dash-note">The app shows PASS only when all four pillars are ready.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -668,53 +638,11 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         <div className="wrap">
           <div className="trust-item"><i className="ti ti-rosette-discount-check" aria-hidden="true"></i> Built by a healthcare operations leader</div>
           <div className="trust-sep" aria-hidden="true"></div>
-          <div className="trust-item"><i className="ti ti-building-hospital" aria-hidden="true"></i> All NABH programmes covered</div>
-          <div className="trust-sep" aria-hidden="true"></div>
           <div className="trust-item"><i className="ti ti-shield-check" aria-hidden="true"></i> 50+ accreditations by our expert partner network</div>
           <div className="trust-sep" aria-hidden="true"></div>
           <div className="trust-item"><i className="ti ti-currency-rupee" aria-hidden="true"></i> From ₹499/month</div>
         </div>
       </div>
-
-      {/* FOUNDER STORY */}
-      <section className="story" id="story">
-        <div className="wrap">
-          <div className="story-grid">
-            <div className="story-text">
-              <span className="eyebrow"><i className="ti ti-heart-handshake" aria-hidden="true"></i> Why AccredReady exists</span>
-              <h2>Dedicated to quality. <em className="si">Driven by excellence in hospital care.</em></h2>
-              <p>AccredReady was built out of direct, on-ground hospital experience: the documentation burden, the audit cycles, and the gap between a standard's written requirement and a hospital's day-to-day reality.</p>
-              <p>It reflects what accreditation actually looks like from inside a hospital, not from outside it.</p>
-              <div className="story-sign">
-                {FOUNDER_PHOTO_URL ? (
-                  <img className="story-photo" src={FOUNDER_PHOTO_URL} alt="Dr. Mehul Upadhyay, founder of AccredReady" loading="lazy" />
-                ) : (
-                  <div className="story-photo story-photo-ph" aria-hidden="true">MU</div>
-                )}
-                <div>
-                  <div className="story-name">Dr. Mehul Upadhyay</div>
-                  <div className="story-role">Founder</div>
-                </div>
-              </div>
-            </div>
-            <div className="hero-video" id="promo-video">
-              <div className="hero-video-cap">
-                <i className="ti ti-player-play" aria-hidden="true"></i>
-                3-min product overview
-              </div>
-              <div className="hero-video-inner">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_PROMO_ID}?rel=0&modestbranding=1`}
-                  title="AccredReady — NABH Compliance Software for Hospitals"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* FEATURES */}
       <section className="features" id="features">
@@ -753,7 +681,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             <div className="fcard">
               <div className="ic" aria-hidden="true"><i className="ti ti-robot"></i></div>
               <h3>AI assistant <span className="badge-live">SHCO module</span></h3>
-              <p>Ask questions and get answers grounded strictly in the actual standards — no guesswork. Live for SHCO today; HCO Full coming soon.</p>
+              <p>Ask questions and get answers grounded in the actual standards. Live for SHCO today; HCO Full coming soon.</p>
             </div>
           </div>
         </div>
@@ -787,6 +715,27 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         </div>
       </section>
 
+      {/* FREE CHECK */}
+      <section className="check" id="free-check">
+        <div className="wrap check-grid">
+          <div>
+            <span className="eyebrow"><i className="ti ti-clipboard-check" aria-hidden="true"></i> Free readiness check</span>
+            <h2>Ten questions. <em className="si">Your top three gaps.</em></h2>
+            <p>Answer in three minutes. You do not need to sign up to see your result, and your answers stay in your browser.</p>
+            <button className="btn btn-accent btn-lg" onClick={onQuickCheck}>
+              <i className="ti ti-clipboard-check" aria-hidden="true"></i> Start the 3-minute check
+            </button>
+          </div>
+          <div className="check-card">
+            <div className="check-card-top"><b>Your result</b><span className="dash-tag">Example</span></div>
+            <div className="check-score">10<small> out of 20</small></div>
+            <div className="dash-cap">Top 3 gaps to fix first</div>
+            <div className="check-gap"><b>Patient identification</b><small>Choose two identifiers and put them on every wristband and form.</small></div>
+            <div className="check-gap"><b>Incident reporting</b><small>Start a one-page incident form and a register.</small></div>
+            <div className="check-gap"><b>Medical record review</b><small>Pick a small sample of files each month and note what is missing.</small></div>
+          </div>
+        </div>
+      </section>
       {/* DELIVERABLES BAND */}
       <section className="band">
         <div className="wrap">
@@ -954,22 +903,19 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         <div className="wrap">
           <div className="sec-head center">
             <span className="eyebrow"><i className="ti ti-tag" aria-hidden="true"></i> Pricing</span>
-            <h2>A consultant costs lakhs. <span className="amber">AccredReady costs ₹499.</span></h2>
-            <p>Same readiness work — gap analysis, documentation, corrective actions — at a fraction of the price.</p>
+            <h2>One plan <span className="amber">per hospital.</span></h2>
+            <p>Gap analysis, documentation and corrective actions, for one simple monthly price.</p>
             <p style={{marginTop:10,fontWeight:700,color:"#b45309"}}>14-day free trial for every new hospital — no payment required to start.</p>
           </div>
           <div className="pricing-card">
             <div className="pricing-left">
               <div>
                 <div className="pricing-amt">₹499<small> / month</small></div>
-                <div className="pricing-vs">
-                  vs. consultant engagements that typically run <b>₹50,000–₹2,00,000+</b>
-                  <span className="caveat">Approximate market estimates — please do your own research.</span>
-                </div>
+                <div className="pricing-per">per hospital · after your 14-day free trial</div>
               </div>
               <div className="pricing-cta">
-                <button className="btn btn-amber btn-lg" onClick={()=>goToAuth("signup")}>
-                  <i className="ti ti-rocket" aria-hidden="true"></i> Start Free
+                <button className="btn btn-accent btn-lg" onClick={()=>goToAuth("signup")}>
+                  <i className="ti ti-rocket" aria-hidden="true"></i> Start free trial
                 </button>
                 <p className="pricing-disclaimer">14-day free trial · Email-only signup · Cancel anytime.</p>
               </div>
@@ -987,78 +933,8 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
               </ul>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* MK TECH */}
-      <section className="mktech">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow"><i className="ti ti-brand-stackshare" aria-hidden="true"></i> More from MK Tech</span>
-            <h2>From compliant to <span className="hi">digital.</span></h2>
-            <p>AccredReady is one part of a wider toolkit for running a modern hospital — built by the same team, with the same patient-first, accuracy-first approach.</p>
-          </div>
-          <div className="tier-label">Available now</div>
-          <div className="mgrid">
-            <div className="mcard">
-              <div className="ic" aria-hidden="true"><i className="ti ti-users"></i></div>
-              <h4>OPD Queue Manager</h4>
-              <p>Digital patient flow from entry to exit — no more blank-form re-entry at reception.</p>
-            </div>
-            <div className="mcard">
-              <div className="ic" aria-hidden="true"><i className="ti ti-calendar-event"></i></div>
-              <h4>Appointment Scheduler</h4>
-              <p>QR-based clinic booking with WhatsApp confirmations. Privacy-first, no patient data stored.</p>
-            </div>
-            <div className="mcard">
-              <div className="ic" aria-hidden="true"><i className="ti ti-chart-bar"></i></div>
-              <h4>Hospital Dashboard</h4>
-              <p>Real-time KPI monitoring across departments — see performance and revenue at a glance.</p>
-            </div>
-            <div className="mcard">
-              <div className="ic" aria-hidden="true"><i className="ti ti-device-laptop"></i></div>
-              <h4>Website &amp; App Development</h4>
-              <p>Custom hospital websites and mobile apps, built and shipped end-to-end.</p>
-            </div>
-            <div className="mcard" style={{position:"relative", cursor:"pointer"}} onClick={() => window.open("/revenue-leakage-review/", "_blank", "noopener,noreferrer")}>
-              <span style={{position:"absolute",top:14,right:14,fontSize:"9px",fontWeight:700,letterSpacing:".05em",textTransform:"uppercase",background:"#dcfce7",color:"#16a34a",padding:"3px 9px",borderRadius:100}}>Free Tool</span>
-              <div className="ic" style={{background:"#dcfce7",color:"#16a34a"}} aria-hidden="true">💰</div>
-              <h4>Revenue Leakage Self-Audit</h4>
-              <p>Estimate how much revenue your hospital may be losing across billing, OT, pharmacy, TPA, and more — 118-point audit.</p>
-              <a href="/revenue-leakage-review/" target="_blank" rel="noopener noreferrer" className="waitlist-btn" style={{color:"#16a34a"}}>
-                Take the audit →
-              </a>
-            </div>
-            <div className="mcard" style={{position:"relative", cursor:"pointer"}} onClick={() => window.open("/marketing-leakage-check-for-healthcare/", "_blank", "noopener,noreferrer")}>
-              <span style={{position:"absolute",top:14,right:14,fontSize:"9px",fontWeight:700,letterSpacing:".05em",textTransform:"uppercase",background:"#f3e8ff",color:"#9333ea",padding:"3px 9px",borderRadius:100}}>Free Tool</span>
-              <div className="ic" style={{background:"#f3e8ff",color:"#9333ea"}} aria-hidden="true">📢</div>
-              <h4>Marketing &amp; Brand Health Check</h4>
-              <p>See how your hospital's marketing and branding compares to best practice — 97-point audit.</p>
-              <a href="/marketing-leakage-check-for-healthcare/" target="_blank" rel="noopener noreferrer" className="waitlist-btn" style={{color:"#9333ea"}}>
-                Take the audit →
-              </a>
-            </div>
-            <div className="mcard" style={{position:"relative", cursor:"pointer"}} onClick={() => window.open("/nabh-elc-readiness-checklist/", "_blank", "noopener,noreferrer")}>
-              <span style={{position:"absolute",top:14,right:14,fontSize:"9px",fontWeight:700,letterSpacing:".05em",textTransform:"uppercase",background:"#dbeafe",color:"#2563eb",padding:"3px 9px",borderRadius:100}}>Free Tool</span>
-              <div className="ic" style={{background:"#dbeafe",color:"#2563eb"}} aria-hidden="true">📋</div>
-              <h4>NABH ELC Readiness Checklist</h4>
-              <p>See how ready your hospital is for NABH Entry Level Certification — 100-question self-assessment across all 10 chapters.</p>
-              <a href="/nabh-elc-readiness-checklist/" target="_blank" rel="noopener noreferrer" className="waitlist-btn" style={{color:"#2563eb"}}>
-                Take the checklist →
-              </a>
-            </div>
-          </div>
-          <div className="tier-label">Coming soon</div>
-          <div className="mgrid">
-            <div className="mcard soon">
-              <span className="soon-badge badge-soon-warm">Coming soon</span>
-              <div className="ic" aria-hidden="true"><i className="ti ti-bed"></i></div>
-              <h4>IPD Manager</h4>
-              <p>Inpatient admission-to-discharge workflow, built to order for hospitals that need it.</p>
-              <button className="waitlist-btn" onClick={() => wl("IPD Manager")} aria-label="Join waitlist for IPD Manager">
-                <i className="ti ti-bell" aria-hidden="true"></i> Join Waitlist
-              </button>
-            </div>
+          <div className="pricing-auth" id="hero-auth-card">
+            <AuthForm key={authCardMode} variant="embedded" initialMode={authCardMode} onLogin={onLogin} />
           </div>
         </div>
       </section>
@@ -1071,8 +947,8 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           </span>
           <h2>Accreditation readiness, <em className="si">built and backed</em> end to end.</h2>
           <p>Software from a practising NABH Quality Manager. Consulting from an independent expert network. Financing from a dedicated healthcare partner.</p>
-          <button className="btn btn-amber btn-lg" onClick={()=>goToAuth("signup")}>
-            <i className="ti ti-rocket" aria-hidden="true"></i> Start Free
+          <button className="btn btn-accent btn-lg" onClick={()=>goToAuth("signup")}>
+            <i className="ti ti-rocket" aria-hidden="true"></i> Start free trial
           </button>
           <div className="hero-app" style={{justifyContent: "center", marginTop: 28}}>
             <span className="hero-app-label">Also available on Android</span>
@@ -1096,7 +972,6 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             <a href="mailto:doctor@accredready.in">Contact</a>
             <a href="/terms.html">Terms</a>
             <a href="/privacy.html">Privacy</a>
-            <a href="https://course.accredready.in" target="_blank" rel="noopener noreferrer">Diabetes Course</a>
           </div>
         </div>
       </footer>
