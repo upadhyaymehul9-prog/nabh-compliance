@@ -584,6 +584,18 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .dashsec p { font-size: 17px; line-height: 1.65; color: #3F574D; max-width: 48ch; }
         #hp-root .dashsec .dash { box-shadow: 0 18px 44px rgba(6,78,59,.14); }
         #hp-root .dashsec .dash-note { font-size: 13px; line-height: 1.5; color: #4B6259; max-width: none; margin-top: 4px; }
+              /* Dashboard: left column fills the height of the card */
+        #hp-root .dashsec .check-grid { align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); }
+        #hp-root .dashsec .check-grid > div:first-child { display: flex; flex-direction: column; padding-top: 0; }
+        #hp-root .dashsec h2 { font-size: clamp(30px, 4.2vw, 44px); }
+        #hp-root .pillpts { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+        #hp-root .pillpt { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+        #hp-root .pillpt i { font-size: 24px; color: var(--brand); }
+        #hp-root .pillpt b { font-family: 'Figtree', sans-serif; font-size: 16px; color: var(--text); }
+        #hp-root .pillpt small { font-size: 14px; line-height: 1.55; color: var(--muted); }
+        #hp-root .dashsec .vidcard { margin-top: 16px; display: flex; }
+        @media(max-width:860px) { #hp-root .dashsec .check-grid { grid-template-columns: 1fr; } }
+        @media(max-width:480px) { #hp-root .pillpts { grid-template-columns: 1fr; } }
       `}</style>
 
       {/* NAV */}
@@ -684,6 +696,28 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             <span className="eyebrow"><i className="ti ti-layout-dashboard" aria-hidden="true"></i> Your dashboard</span>
             <h2>See which pillar is <em className="si">holding you back.</em></h2>
             <p>Assessors look at four things, not one. Your dashboard shows each pillar on its own, so you know what to fix first.</p>
+            <div className="pillpts">
+              <div className="pillpt">
+                <i className="ti ti-checklist" aria-hidden="true"></i>
+                <b>OE scoring</b>
+                <small>Rate each objective element from 1 to 5 and see your weak chapters.</small>
+              </div>
+              <div className="pillpt">
+                <i className="ti ti-chart-line" aria-hidden="true"></i>
+                <b>KPI tracking</b>
+                <small>Record your indicators month by month. Readiness needs at least three months.</small>
+              </div>
+              <div className="pillpt">
+                <i className="ti ti-users-group" aria-hidden="true"></i>
+                <b>Committees</b>
+                <small>Set up your committees, plan meetings and keep them active.</small>
+              </div>
+              <div className="pillpt">
+                <i className="ti ti-clipboard-check" aria-hidden="true"></i>
+                <b>Clinical audits</b>
+                <small>Plan your audits, record findings and track what is completed.</small>
+              </div>
+            </div>
             <a className="vidcard" href={YOUTUBE_PROMO_URL} target="_blank" rel="noopener noreferrer">
               <span className="vidcard-play" aria-hidden="true"><i className="ti ti-player-play-filled"></i></span>
               <span className="vidcard-txt"><b>Watch the product video</b><small>Opens on YouTube</small></span>
