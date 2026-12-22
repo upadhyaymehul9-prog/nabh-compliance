@@ -22,7 +22,7 @@ export default function AuthForm({ onLogin, initialError, variant = "page", onBa
     if (!document.querySelector('link[data-login-figtree]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet'; link.setAttribute('data-login-figtree', '1');
-      link.href = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap';
+      link.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap';
       document.head.appendChild(link);
     }
   }, []);
@@ -56,22 +56,22 @@ export default function AuthForm({ onLogin, initialError, variant = "page", onBa
     if (err) { setError(err.message); setLoading(false); }
   };
   if (mode === 'terms') return <TermsScreen onBack={() => setMode('login')} />;
-  const inp = { width: "100%", padding: "12px 14px", borderRadius: 10, border: HP.boxBorder, background: "#f8fafc", color: HP.text, fontSize: 15, boxSizing: "border-box", fontFamily: "Inter,system-ui,sans-serif" };
-  const lbl = { fontSize: 12, color: HP.muted, marginBottom: 6, fontWeight: 600, fontFamily: "Figtree,Inter,sans-serif" };
+  const inp = { width: "100%", padding: "12px 14px", borderRadius: 10, border: HP.boxBorder, background: "#f8fafc", color: HP.text, fontSize: 15, boxSizing: "border-box", fontFamily: "DM Sans,system-ui,sans-serif" };
+  const lbl = { fontSize: 12, color: HP.muted, marginBottom: 6, fontWeight: 600, fontFamily: "DM Sans,sans-serif" };
   const card = (
     <div style={embedded
       ? { position: "relative", background: HP.white, border: HP.boxBorder, borderRadius: 16, padding: "26px 24px", width: "100%", maxWidth: 420, boxShadow: "0 20px 50px rgba(6,78,59,.22)" }
       : { position: "relative", zIndex: 1, background: HP.white, border: HP.boxBorder, borderRadius: 16, padding: "36px 32px", width: "100%", maxWidth: 400, boxShadow: "0 20px 50px rgba(6,78,59,.22)" }
     }>
       {onBackToHomepage && (
-        <button type="button" onClick={onBackToHomepage} style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 20, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "Figtree,Inter,sans-serif", fontSize: 13, fontWeight: 600, color: HP.muted }}>
+        <button type="button" onClick={onBackToHomepage} style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 20, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "DM Sans,sans-serif", fontSize: 13, fontWeight: 600, color: HP.muted }}>
           ← Back to homepage
         </button>
       )}
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
-        <div style={{ width: 42, height: 42, borderRadius: 10, background: HP.brand, border: HP.boxBorder, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Figtree,sans-serif", fontWeight: 800, fontSize: 20, color: HP.white, flexShrink: 0 }}>A</div>
+        <div style={{ width: 42, height: 42, borderRadius: 10, background: HP.brand, border: HP.boxBorder, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "DM Sans,sans-serif", fontWeight: 800, fontSize: 20, color: HP.white, flexShrink: 0 }}>A</div>
         <div>
-          <div style={{ fontFamily: "Figtree,sans-serif", fontSize: 20, fontWeight: 700, color: HP.text }}>Accred<span style={{ color: HP.brand }}>Ready</span></div>
+          <div style={{ fontFamily: "DM Sans,sans-serif", fontSize: 20, fontWeight: 700, color: HP.text }}>Accred<span style={{ color: HP.brand }}>Ready</span></div>
           <div style={{ fontSize: 13, color: HP.muted, marginTop: 2 }}>{mode === "signup" ? "Create your account" : mode === "reset" ? "Reset password" : "Sign in to continue"}</div>
         </div>
       </div>
@@ -100,7 +100,7 @@ export default function AuthForm({ onLogin, initialError, variant = "page", onBa
         <input type="checkbox" id="rememberMe" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} style={{ width: 16, height: 16, accentColor: HP.brand, cursor: "pointer" }} />
         <label htmlFor="rememberMe" style={{ color: HP.muted, fontSize: 13, cursor: "pointer" }}>Remember me</label>
       </div>}
-      <button onClick={handle} disabled={loading} style={{ width: "100%", padding: "13px", borderRadius: 10, background: HP.brand, border: HP.boxBorder, color: HP.white, fontSize: 15, fontWeight: 700, cursor: "pointer", opacity: loading ? 0.7 : 1, fontFamily: "Figtree,Inter,sans-serif", boxShadow: "0 2px 8px rgba(6,95,70,.28)" }}>
+      <button onClick={handle} disabled={loading} style={{ width: "100%", padding: "13px", borderRadius: 10, background: HP.brand, border: HP.boxBorder, color: HP.white, fontSize: 15, fontWeight: 700, cursor: "pointer", opacity: loading ? 0.7 : 1, fontFamily: "DM Sans,sans-serif", boxShadow: "0 2px 8px rgba(6,95,70,.28)" }}>
         {loading ? "Please wait…" : mode === "login" ? "Sign In →" : mode === "signup" ? "Create Account →" : "Send Reset Email →"}
       </button>
       <div style={{ fontSize: 11, color: HP.subtle, textAlign: "center", marginTop: 8 }}>🔒 Secured by Supabase · No spam, ever</div>
@@ -112,7 +112,7 @@ export default function AuthForm({ onLogin, initialError, variant = "page", onBa
             <div style={{ flex: 1, height: 1, background: HP.border }} />
           </div>
           <button onClick={signInWithGoogle} disabled={loading}
-            style={{ width: "100%", padding: "12px", borderRadius: 10, background: HP.white, border: HP.boxBorder, color: HP.text, fontSize: 14, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, opacity: loading ? 0.7 : 1, fontFamily: "Figtree,Inter,sans-serif" }}>
+            style={{ width: "100%", padding: "12px", borderRadius: 10, background: HP.white, border: HP.boxBorder, color: HP.text, fontSize: 14, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, opacity: loading ? 0.7 : 1, fontFamily: "DM Sans,sans-serif" }}>
             <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z" /><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" /><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" /><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-3.58-13.46-8.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" /></svg>
             Continue with Google
           </button>
@@ -156,7 +156,7 @@ export default function AuthForm({ onLogin, initialError, variant = "page", onBa
             <button onClick={() => setShowPricing(false)} style={{ position: "absolute", top: 12, right: 14, background: "none", border: "none", color: HP.subtle, fontSize: 18, cursor: "pointer", lineHeight: 1 }}>✕</button>
             <div style={{ fontSize: 11, letterSpacing: 3, color: HP.brand, marginBottom: 8, fontWeight: 700 }}>ACCREDREADY</div>
             <div style={{ display: "flex", alignItems: "baseline", justifyContent: "center", gap: 4, marginBottom: 4 }}>
-              <span style={{ fontSize: 38, fontWeight: 800, color: HP.text, fontFamily: "Figtree,sans-serif" }}>₹499</span>
+              <span style={{ fontSize: 38, fontWeight: 800, color: HP.text, fontFamily: "DM Sans,sans-serif" }}>₹499</span>
               <span style={{ fontSize: 14, color: HP.muted }}>/month</span>
             </div>
             <div style={{ fontSize: 12, color: HP.muted, marginBottom: 20 }}>Per hospital · All features included</div>
@@ -169,7 +169,7 @@ export default function AuthForm({ onLogin, initialError, variant = "page", onBa
               ))}
             </div>
             <a href="https://wa.me/918511180957?text=Hi%20Dr.%20Mehul%2C%20I%20want%20to%20subscribe%20to%20AccredReady%20for%20Rs.%20499%2Fmonth" target="_blank" rel="noopener noreferrer"
-              style={{ display: "block", padding: "13px", borderRadius: 10, background: HP.amber, color: HP.white, fontSize: 15, fontWeight: 800, textDecoration: "none", boxShadow: "0 4px 14px rgba(217,119,6,.35)", fontFamily: "Figtree,sans-serif" }}>
+              style={{ display: "block", padding: "13px", borderRadius: 10, background: HP.amber, color: HP.white, fontSize: 15, fontWeight: 800, textDecoration: "none", boxShadow: "0 4px 14px rgba(217,119,6,.35)", fontFamily: "DM Sans,sans-serif" }}>
               Get Started — WhatsApp Us
             </a>
             <div style={{ fontSize: 11, color: HP.subtle, marginTop: 12 }}>14-day free trial · Sign up to begin</div>
@@ -181,7 +181,7 @@ export default function AuthForm({ onLogin, initialError, variant = "page", onBa
   );
   if (embedded) return card;
   return (
-    <div style={{ minHeight: "100vh", background: `linear-gradient(145deg,${HP.brandDark} 0%,${HP.brandMid} 42%,${HP.brandBg} 100%)`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Inter,system-ui,sans-serif", padding: "24px 16px", position: "relative" }}>
+    <div style={{ minHeight: "100vh", background: `linear-gradient(145deg,${HP.brandDark} 0%,${HP.brandMid} 42%,${HP.brandBg} 100%)`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "DM Sans,system-ui,sans-serif", padding: "24px 16px", position: "relative" }}>
       <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px)", backgroundSize: "28px 28px", pointerEvents: "none" }} />
       {card}
     </div>
@@ -208,7 +208,7 @@ function ContactModal({ onClose }) {
       <div onClick={e => e.stopPropagation()} style={{ background: HP.white, border: `1px solid ${HP.border}`, borderRadius: 16, padding: "28px 24px", maxWidth: 420, width: "100%", position: "relative", maxHeight: "90vh", overflowY: "auto", boxShadow: "0 20px 50px rgba(0,0,0,.2)" }}>
         <button onClick={onClose} style={{ position: "absolute", top: 12, right: 14, background: "none", border: "none", color: HP.subtle, fontSize: 20, cursor: "pointer", lineHeight: 1 }}>✕</button>
         <div style={{ fontSize: 11, letterSpacing: 3, color: HP.brand, marginBottom: 8, textTransform: "uppercase", fontWeight: 700 }}>AccredReady</div>
-        <div style={{ fontSize: 20, fontWeight: 700, color: HP.text, marginBottom: 18, fontFamily: "Figtree,sans-serif" }}>Contact Us</div>
+        <div style={{ fontSize: 20, fontWeight: 700, color: HP.text, marginBottom: 18, fontFamily: "DM Sans,sans-serif" }}>Contact Us</div>
         {success && <div style={{ color: HP.green, fontSize: 15, padding: 14, background: HP.greenBg, borderRadius: 10, marginBottom: 16 }}>Thank you! We'll get back to you soon.</div>}
         {err && <div style={{ color: HP.red, fontSize: 14, padding: 12, background: HP.redBg, borderRadius: 10, marginBottom: 16 }}>Something went wrong, please try again.</div>}
         <form onSubmit={submit}>

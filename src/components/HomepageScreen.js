@@ -7,7 +7,6 @@ const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/dr-mehul-upadhyay-039a
 const COMPANY_LINKEDIN_URL = "https://www.linkedin.com/company/135244094/";
 
 export default function HomepageScreen({ onLogin, onQuickCheck }) {
-  const [openPersons, setOpenPersons] = useState([false, false, false]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [authCardMode, setAuthCardMode] = useState("signup");
   const [showHeroFilm, setShowHeroFilm] = useState(false);
@@ -29,15 +28,12 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
     document.getElementById('hero-auth-card')?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
-  const togPerson = (idx) =>
-    setOpenPersons(prev => prev.map((v, i) => i === idx ? !v : v));
-
   useEffect(() => {
     if (!document.querySelector('link[data-figtree]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.setAttribute('data-figtree', '1');
-      link.href = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap';
+      link.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap';
       document.head.appendChild(link);
     }
     document.documentElement.style.scrollBehavior = 'smooth';
@@ -93,7 +89,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           --shadow-sm:   0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
           --shadow-md:   0 4px 14px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
           --shadow-lg:   0 10px 30px rgba(0,0,0,.10), 0 4px 8px rgba(0,0,0,.05);
-          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
           color: var(--text);
           background: var(--white);
           line-height: 1.6;
@@ -102,13 +98,13 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         }
         #hp-root *, #hp-root *::before, #hp-root *::after { margin: 0; padding: 0; box-sizing: border-box; }
         #hp-root a { color: inherit; text-decoration: none; }
-        #hp-root .ff { font-family: 'Figtree', system-ui, sans-serif; }
+        #hp-root .ff { font-family: 'DM Sans', system-ui, sans-serif; }
         #hp-root .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
         /* ── TYPOGRAPHY ATOMS ── */
         #hp-root .eyebrow {
           display: inline-flex; align-items: center; gap: 7px;
-          font-family: 'Figtree', sans-serif; font-size: 11.5px; font-weight: 700;
+          font-family: 'DM Sans', sans-serif; font-size: 11.5px; font-weight: 700;
           letter-spacing: .15em; text-transform: uppercase; color: var(--teal);
         }
         #hp-root .eyebrow.on-dark { color: #5EEAD4; }
@@ -116,7 +112,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .sec-head { max-width: 58ch; margin-bottom: 52px; }
         #hp-root .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
         #hp-root .sec-head h2 {
-          font-family: 'Figtree', sans-serif;
+          font-family: 'DM Sans', sans-serif;
           font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; color: var(--text);
           line-height: 1.13; margin-top: 14px; letter-spacing: -.025em;
         }
@@ -130,7 +126,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         /* ── BUTTONS ── */
         #hp-root .btn {
           display: inline-flex; align-items: center; gap: 7px;
-          font-family: 'Figtree', sans-serif; font-weight: 700; font-size: 14.5px;
+          font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14.5px;
           border-radius: 9px; padding: 10px 22px; cursor: pointer; border: none;
           min-height: 44px;
           transition: background .15s ease, box-shadow .2s cubic-bezier(0.175, 0.885, 0.32, 1.1), border-color .15s ease;
@@ -149,25 +145,25 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
 
         /* ── BADGES / TAGS ── */
         #hp-root .tag {
-          display: inline-block; font-family: 'Figtree', sans-serif;
+          display: inline-block; font-family: 'DM Sans', sans-serif;
           font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
           padding: 4px 12px; border-radius: 100px; white-space: nowrap;
         }
         #hp-root .tag-founder { background: var(--amber-bg); color: var(--amber-dark); }
         #hp-root .tag-expert  { background: var(--brand-bg); color: var(--brand-mid); }
         #hp-root .badge-live {
-          font-size: 9.5px; font-family: 'Figtree', sans-serif; font-weight: 700;
+          font-size: 9.5px; font-family: 'DM Sans', sans-serif; font-weight: 700;
           letter-spacing: .08em; text-transform: uppercase;
           background: #059669; color: #fff; padding: 2px 8px; border-radius: 4px; vertical-align: middle;
         }
         #hp-root .badge-soon {
-          font-size: 9.5px; font-family: 'Figtree', sans-serif; font-weight: 700;
+          font-size: 9.5px; font-family: 'DM Sans', sans-serif; font-weight: 700;
           letter-spacing: .08em; text-transform: uppercase;
           background: transparent; color: #6EE7B7; border: 1px solid rgba(110,231,183,.4);
           padding: 2px 8px; border-radius: 4px; vertical-align: middle;
         }
         #hp-root .badge-soon-warm {
-          font-size: 9.5px; font-family: 'Figtree', sans-serif; font-weight: 700;
+          font-size: 9.5px; font-family: 'DM Sans', sans-serif; font-weight: 700;
           letter-spacing: .08em; text-transform: uppercase;
           background: var(--amber-bg); color: var(--amber); padding: 2px 9px; border-radius: 5px;
         }
@@ -181,11 +177,11 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         }
         #hp-root header.scrolled { box-shadow: 0 2px 14px rgba(0,0,0,.06); }
         #hp-root nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 12px; }
-        #hp-root .logo { display: flex; align-items: center; gap: 10px; font-family: 'Figtree', sans-serif; font-weight: 700; font-size: 18px; color: var(--text); }
+        #hp-root .logo { display: flex; align-items: center; gap: 10px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 18px; color: var(--text); }
         #hp-root .logo-mark {
           width: 35px; height: 35px; border-radius: 9px; background: var(--brand);
           display: flex; align-items: center; justify-content: center;
-          font-family: 'Figtree', sans-serif; font-weight: 800; font-size: 17px;
+          font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 17px;
           color: #fff; letter-spacing: -.02em; flex-shrink: 0;
         }
         #hp-root .logo-name b { color: var(--brand); }
@@ -209,7 +205,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .mobile-menu a, #hp-root .mobile-menu button {
           display: flex; width: 100%; padding: 12px 0; border: none; background: none;
           font-size: 15px; font-weight: 600; color: var(--text); text-align: left; cursor: pointer;
-          border-bottom: 1px solid var(--border); font-family: 'Figtree', sans-serif;
+          border-bottom: 1px solid var(--border); font-family: 'DM Sans', sans-serif;
         }
         #hp-root .mobile-menu a:last-child, #hp-root .mobile-menu button:last-child { border-bottom: none; }
         @media(max-width:740px) {
@@ -244,12 +240,12 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .hero-badge {
           display: inline-flex; align-items: center; gap: 8px;
           background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
-          color: #6EE7B7; font-family: 'Figtree', sans-serif; font-size: 11.5px;
+          color: #6EE7B7; font-family: 'DM Sans', sans-serif; font-size: 11.5px;
           font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
           padding: 6px 15px; border-radius: 100px; margin-bottom: 28px; backdrop-filter: blur(4px);
         }
         #hp-root .hero-badge .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 7px #34D399; flex-shrink: 0; }
-        #hp-root .hero h1 { font-family: 'Figtree', sans-serif; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; color: #fff; max-width: 16ch; }
+        #hp-root .hero h1 { font-family: 'DM Sans', sans-serif; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; color: #fff; max-width: 16ch; }
         #hp-root .hero h1 .hero-hi { display: block; }
         #hp-root .hero-sub { margin: 26px 0 36px; font-size: 17px; color: #A7C4BA; max-width: 52ch; line-height: 1.75; }
         #hp-root .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -263,7 +259,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .hstat { flex: 1; min-width: 140px; padding-top: 26px; padding-right: 28px; }
         #hp-root .hstat + .hstat { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.08); }
         @media(max-width:640px) { #hp-root .hstat + .hstat { border-left: none; padding-left: 0; } }
-        #hp-root .hstat .val { font-family: 'Figtree', sans-serif; font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -.03em; line-height: 1; }
+        #hp-root .hstat .val { font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -.03em; line-height: 1; }
         #hp-root .hstat .val .accent { color: #6EE7B7; }
         #hp-root .hstat .label { font-size: 13px; color: #6B9B8E; margin-top: 7px; line-height: 1.45; max-width: 20ch; }
 
@@ -277,24 +273,24 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         }
         #hp-root .mock-titlebar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.15); }
         #hp-root .mock-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.18); }
-        #hp-root .mock-url-bar { flex: 1; background: rgba(255,255,255,.08); border-radius: 6px; padding: 5px 12px; font-size: 11.5px; color: rgba(255,255,255,.4); font-family: 'Inter', sans-serif; margin-left: 4px; }
+        #hp-root .mock-url-bar { flex: 1; background: rgba(255,255,255,.08); border-radius: 6px; padding: 5px 12px; font-size: 11.5px; color: rgba(255,255,255,.4); font-family: 'DM Sans', sans-serif; margin-left: 4px; }
         #hp-root .mock-body { padding: 22px 20px 24px; }
-        #hp-root .mock-prog-label { font-size: 10.5px; font-family: 'Figtree', sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5EEAD4; margin-bottom: 14px; }
+        #hp-root .mock-prog-label { font-size: 10.5px; font-family: 'DM Sans', sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5EEAD4; margin-bottom: 14px; }
         #hp-root .mock-score-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
         #hp-root .mock-stat-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 12px 10px; text-align: center; }
-        #hp-root .mock-stat-val { font-family: 'Figtree', sans-serif; font-size: 22px; font-weight: 800; line-height: 1; color: #fff; }
+        #hp-root .mock-stat-val { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 800; line-height: 1; color: #fff; }
         #hp-root .mock-stat-val.green  { color: #6EE7B7; }
         #hp-root .mock-stat-val.yellow { color: #FCD34D; }
         #hp-root .mock-stat-val.teal   { color: #7DD3FC; }
-        #hp-root .mock-stat-lbl { font-size: 10.5px; color: rgba(255,255,255,.45); margin-top: 5px; font-family: 'Figtree', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+        #hp-root .mock-stat-lbl { font-size: 10.5px; color: rgba(255,255,255,.45); margin-top: 5px; font-family: 'DM Sans', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
         #hp-root .mock-progress-wrap { margin-bottom: 20px; }
-        #hp-root .mock-progress-head { display: flex; justify-content: space-between; font-size: 11.5px; color: rgba(255,255,255,.5); margin-bottom: 7px; font-family: 'Figtree', sans-serif; }
+        #hp-root .mock-progress-head { display: flex; justify-content: space-between; font-size: 11.5px; color: rgba(255,255,255,.5); margin-bottom: 7px; font-family: 'DM Sans', sans-serif; }
         #hp-root .mock-bar-track { height: 6px; background: rgba(255,255,255,.1); border-radius: 10px; overflow: hidden; }
         #hp-root .mock-bar-fill { height: 100%; background: linear-gradient(90deg, #059669, #6EE7B7); border-radius: 10px; width: 72%; }
-        #hp-root .mock-gaps-title { font-size: 10.5px; font-family: 'Figtree', sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 10px; }
+        #hp-root .mock-gaps-title { font-size: 10.5px; font-family: 'DM Sans', sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 10px; }
         #hp-root .mock-gap-item { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 12.5px; color: rgba(255,255,255,.75); }
         #hp-root .mock-gap-item:last-child { border-bottom: none; }
-        #hp-root .mock-sev { font-size: 9.5px; font-family: 'Figtree', sans-serif; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; flex-shrink: 0; }
+        #hp-root .mock-sev { font-size: 9.5px; font-family: 'DM Sans', sans-serif; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; flex-shrink: 0; }
         #hp-root .mock-sev.high { background: rgba(239,68,68,.25); color: #FCA5A5; }
         #hp-root .mock-sev.med  { background: rgba(245,158,11,.2);  color: #FCD34D; }
         #hp-root .mock-sev.low  { background: rgba(6,95,70,.4);     color: #6EE7B7; }
@@ -310,7 +306,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .hero-video-cap {
           padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.1);
           background: rgba(0,0,0,.15);
-          font-family: 'Figtree', sans-serif; font-size: 11.5px; font-weight: 700;
+          font-family: 'DM Sans', sans-serif; font-size: 11.5px; font-weight: 700;
           letter-spacing: .08em; text-transform: uppercase; color: #5EEAD4;
           display: flex; align-items: center; gap: 8px;
         }
@@ -340,12 +336,12 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .story { background: var(--white); }
         #hp-root .story-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 56px; align-items: center; }
         @media(max-width:900px) { #hp-root .story-grid { grid-template-columns: 1fr; gap: 36px; } }
-        #hp-root .story-text h2 { font-family: 'Figtree', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; color: var(--text); margin: 12px 0 18px; }
+        #hp-root .story-text h2 { font-family: 'DM Sans', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; color: var(--text); margin: 12px 0 18px; }
         #hp-root .story-text p { font-size: 17px; line-height: 1.75; color: var(--muted); margin-bottom: 14px; max-width: 52ch; }
         #hp-root .story-sign { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
         #hp-root .story-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--brand-light); flex-shrink: 0; }
-        #hp-root .story-photo-ph { background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Figtree', sans-serif; font-weight: 800; font-size: 20px; }
-        #hp-root .story-name { font-family: 'Figtree', sans-serif; font-weight: 800; font-size: 16px; color: var(--text); }
+        #hp-root .story-photo-ph { background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 20px; }
+        #hp-root .story-name { font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 16px; color: var(--text); }
         #hp-root .story-role { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
         #hp-root .story .hero-video { justify-self: stretch; max-width: none; }
 
@@ -370,7 +366,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .fcard { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: border-color .2s, box-shadow .2s cubic-bezier(0.175, 0.885, 0.32, 1.1); cursor: default; }
         #hp-root .fcard:hover { border-color: var(--brand-light); box-shadow: var(--shadow-md); }
         #hp-root .fcard .ic { width: 46px; height: 46px; border-radius: 12px; background: var(--brand-bg); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 18px; }
-        #hp-root .fcard h3 { font-family: 'Figtree', sans-serif; font-size: 16.5px; font-weight: 700; color: var(--text); margin-bottom: 9px; }
+        #hp-root .fcard h3 { font-family: 'DM Sans', sans-serif; font-size: 16.5px; font-weight: 700; color: var(--text); margin-bottom: 9px; }
         #hp-root .fcard p { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
 
         /* ── HOW IT WORKS ── */
@@ -379,10 +375,10 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         @media(max-width:700px) { #hp-root .steps { grid-template-columns: 1fr; gap: 0; } }
         #hp-root .step { display: flex; flex-direction: column; align-items: flex-start; }
         @media(max-width:700px) { #hp-root .step { padding: 24px 0; border-top: 1px solid var(--border); } }
-        #hp-root .step-num { width: 48px; height: 48px; border-radius: 14px; background: var(--brand); color: #fff; font-family: 'Figtree', sans-serif; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; flex-shrink: 0; }
+        #hp-root .step-num { width: 48px; height: 48px; border-radius: 14px; background: var(--brand); color: #fff; font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; flex-shrink: 0; }
         #hp-root .step-num.s2 { background: var(--teal); }
         #hp-root .step-num.s3 { background: var(--amber); }
-        #hp-root .step h3 { font-family: 'Figtree', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+        #hp-root .step h3 { font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
         #hp-root .step p { font-size: 14.5px; color: var(--muted); line-height: 1.75; }
 
         /* ── DELIVERABLES BAND ── */
@@ -392,7 +388,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .bcard { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.11); border-radius: 14px; padding: 28px; transition: background .2s, border-color .2s; cursor: default; }
         #hp-root .bcard:hover { background: rgba(255,255,255,.11); border-color: rgba(255,255,255,.2); }
         #hp-root .bcard .ic { width: 46px; height: 46px; border-radius: 12px; background: rgba(110,231,183,.12); color: #6EE7B7; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 18px; }
-        #hp-root .bcard h3 { font-family: 'Figtree', sans-serif; font-size: 16.5px; font-weight: 700; color: #fff; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        #hp-root .bcard h3 { font-family: 'DM Sans', sans-serif; font-size: 16.5px; font-weight: 700; color: #fff; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         #hp-root .bcard p { font-size: 14px; color: #A7C4BA; line-height: 1.7; }
 
         /* ── TEAM / FOUNDER ── */
@@ -403,9 +399,9 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .person-head { display: flex; align-items: center; gap: 16px; padding: 20px 24px; cursor: pointer; user-select: none; transition: background .15s; background: none; border: none; width: 100%; text-align: left; font-family: inherit; font-size: inherit; color: inherit; }
         #hp-root .person-head:hover { background: var(--surface); }
         #hp-root .person-head:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-        #hp-root .person-av { width: 52px; height: 52px; border-radius: 12px; background: var(--brand-bg); color: var(--brand); font-family: 'Figtree', sans-serif; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        #hp-root .person-av { width: 52px; height: 52px; border-radius: 12px; background: var(--brand-bg); color: var(--brand); font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         #hp-root .person-info { flex: 1; min-width: 0; }
-        #hp-root .person-info h3 { font-family: 'Figtree', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.3; }
+        #hp-root .person-info h3 { font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.3; }
         #hp-root .person-info .role { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
         @media(max-width:560px) { #hp-root .person-info .role { display: none; } }
         #hp-root .p-caret { color: var(--subtle); font-size: 18px; transition: transform .25s ease; flex-shrink: 0; }
@@ -432,10 +428,10 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         @media(max-width:540px) { #hp-root .pgrid { grid-template-columns: 1fr; } }
         #hp-root .pcard { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.11); border-radius: 12px; padding: 22px; transition: background .2s, border-color .2s; cursor: default; }
         #hp-root .pcard:hover { background: rgba(255,255,255,.11); border-color: rgba(110,231,183,.25); }
-        #hp-root .pcard .prog-type { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-family: 'Figtree', sans-serif; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5EEAD4; margin-bottom: 10px; }
-        #hp-root .pcard h4 { font-family: 'Figtree', sans-serif; font-size: 15.5px; font-weight: 700; color: #E2F5EE; margin-bottom: 8px; }
+        #hp-root .pcard .prog-type { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-family: 'DM Sans', sans-serif; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5EEAD4; margin-bottom: 10px; }
+        #hp-root .pcard h4 { font-family: 'DM Sans', sans-serif; font-size: 15.5px; font-weight: 700; color: #E2F5EE; margin-bottom: 8px; }
         #hp-root .pcard p { font-size: 13.5px; color: #7FA898; line-height: 1.65; }
-        #hp-root .pcard .validity { margin-top: 13px; display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-family: 'Figtree', sans-serif; font-weight: 600; color: #6EE7B7; }
+        #hp-root .pcard .validity { margin-top: 13px; display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-family: 'DM Sans', sans-serif; font-weight: 600; color: #6EE7B7; }
         #hp-root .prog-note { margin-top: 26px; font-size: 13.5px; color: #6B9B8E; border-left: 3px solid rgba(110,231,183,.35); padding-left: 16px; line-height: 1.65; }
 
         /* ── PRICING ── */
@@ -443,7 +439,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .pricing-card { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--brand); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); }
         @media(max-width:620px) { #hp-root .pricing-card { grid-template-columns: 1fr; } }
         #hp-root .pricing-left { background: var(--brand); color: #fff; padding: 46px 42px; display: flex; flex-direction: column; }
-        #hp-root .pricing-amt { font-family: 'Figtree', sans-serif; font-size: 60px; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -.04em; }
+        #hp-root .pricing-amt { font-family: 'DM Sans', sans-serif; font-size: 60px; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -.04em; }
         #hp-root .pricing-amt small { font-size: 20px; font-weight: 500; color: #A7F3D0; letter-spacing: 0; }
         #hp-root .pricing-vs { margin-top: 16px; font-size: 13.5px; color: #A7F3D0; line-height: 1.65; }
         #hp-root .pricing-vs b { color: #FCD34D; }
@@ -452,7 +448,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .pricing-cta .btn { width: 100%; justify-content: center; }
         #hp-root .pricing-disclaimer { font-size: 12px; color: rgba(255,255,255,.4); margin-top: 12px; line-height: 1.5; }
         #hp-root .pricing-right { background: var(--white); padding: 46px 42px; }
-        #hp-root .pricing-right h3 { font-family: 'Figtree', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+        #hp-root .pricing-right h3 { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
         #hp-root .pricing-right ul { list-style: none; }
         #hp-root .pricing-right li { display: flex; align-items: flex-start; gap: 11px; font-size: 14.5px; color: var(--text); padding: 11px 0; border-bottom: 1px solid var(--border); }
         #hp-root .pricing-right li:last-child { border-bottom: none; }
@@ -460,7 +456,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
 
         /* ── MK TECH ── */
         #hp-root .mktech { background: var(--surface); }
-        #hp-root .tier-label { font-family: 'Figtree', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--subtle); margin-bottom: 16px; margin-top: 34px; }
+        #hp-root .tier-label { font-family: 'DM Sans', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--subtle); margin-bottom: 16px; margin-top: 34px; }
         #hp-root .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
         @media(max-width:860px) { #hp-root .mgrid { grid-template-columns: repeat(2, 1fr); } }
         @media(max-width:480px) { #hp-root .mgrid { grid-template-columns: 1fr; } }
@@ -468,20 +464,20 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .mcard:hover { border-color: var(--brand-light); box-shadow: var(--shadow-sm); }
         #hp-root .mcard.soon { background: var(--surface); border-style: dashed; }
         #hp-root .mcard .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--brand-bg); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
-        #hp-root .mcard h4 { font-family: 'Figtree', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 7px; }
+        #hp-root .mcard h4 { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 7px; }
         #hp-root .mcard p { font-size: 13px; color: var(--muted); line-height: 1.65; }
         #hp-root .mcard .soon-badge { position: absolute; top: 14px; right: 14px; }
-        #hp-root .waitlist-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-family: 'Figtree', sans-serif; font-weight: 700; color: var(--brand); margin-top: 12px; cursor: pointer; padding: 0; background: none; border: none; transition: color .15s; }
+        #hp-root .waitlist-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-family: 'DM Sans', sans-serif; font-weight: 700; color: var(--brand); margin-top: 12px; cursor: pointer; padding: 0; background: none; border: none; transition: color .15s; }
         #hp-root .waitlist-btn:hover { color: var(--brand-dark); }
         #hp-root .waitlist-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
 
         /* ── FINAL CTA ── */
         #hp-root .final { background: var(--brand-dark); color: #fff; padding: 104px 0; text-align: center; }
-        #hp-root .final h2 { font-family: 'Figtree', sans-serif; font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; color: #fff; margin-top: 18px; }
+        #hp-root .final h2 { font-family: 'DM Sans', sans-serif; font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; color: #fff; margin-top: 18px; }
         #hp-root .final h2 .hi { color: #6EE7B7; }
         #hp-root .final p { color: #A7C4BA; max-width: 54ch; margin: 20px auto 36px; font-size: 17px; line-height: 1.75; }
         #hp-root .contact-row { display: flex; gap: 52px; justify-content: center; flex-wrap: wrap; margin-top: 56px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 38px; }
-        #hp-root .contact-row .item .k { font-family: 'Figtree', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: #5EEAD4; }
+        #hp-root .contact-row .item .k { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: #5EEAD4; }
         #hp-root .contact-row .item .v { font-size: 15px; color: #fff; margin-top: 7px; }
 
         /* ── FOOTER ── */
@@ -515,15 +511,15 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .hero h1 { max-width: 14ch; }
         #hp-root .hero-fine { margin-top: 18px; font-size: 14px; color: #B7D6CA; }
         #hp-root .dash { background: #fff; color: var(--text); border: 1px solid #D6E6DD; border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.28); overflow: hidden; }
-        #hp-root .dash-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 20px; border-bottom: 1px solid #E3EEE8; background: #F8FBF9; font-family: 'Figtree', sans-serif; font-weight: 800; font-size: 15px; }
+        #hp-root .dash-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 20px; border-bottom: 1px solid #E3EEE8; background: #F8FBF9; font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 15px; }
         #hp-root .dash-tag { font-size: 12px; font-weight: 700; color: #4B6259; background: #E9F3EE; padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
         #hp-root .dash-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-        #hp-root .dash-cap { font-family: 'Figtree', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4B6259; }
+        #hp-root .dash-cap { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4B6259; }
         #hp-root .dash-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E3EEE8; border-radius: 12px; }
         #hp-root .dash-row.bad { border-color: #FBD9D9; background: #FFF8F8; }
         #hp-root .dash-row b { display: block; font-size: 15px; }
         #hp-root .dash-row small { display: block; font-size: 13px; color: #4B6259; margin-top: 2px; }
-        #hp-root .dash-st { font-family: 'Figtree', sans-serif; font-weight: 800; font-size: 14px; white-space: nowrap; }
+        #hp-root .dash-st { font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 14px; white-space: nowrap; }
         #hp-root .dash-st.ok { color: #047857; } #hp-root .dash-st.mid { color: #B45309; } #hp-root .dash-st.no { color: #B91C1C; }
         #hp-root .dash-note { font-size: 13px; color: #4B6259; line-height: 1.5; margin-top: 4px; }
         #hp-root .check { background: var(--brand-bg); padding: 88px 0; }
@@ -532,11 +528,11 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .dashsec .check-grid { align-items: start; }
         #hp-root .dashsec .check-grid > div:first-child { padding-top: 28px; }
         @media(max-width:860px) { #hp-root .dashsec .check-grid > div:first-child { padding-top: 0; } }
-        #hp-root .check h2 { font-family: 'Figtree', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--brand-dark); margin: 12px 0 16px; }
+        #hp-root .check h2 { font-family: 'DM Sans', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--brand-dark); margin: 12px 0 16px; }
         #hp-root .check p { font-size: 17px; line-height: 1.65; color: #3F574D; margin-bottom: 26px; max-width: 48ch; }
         #hp-root .check-card { background: #fff; border: 1px solid #D6E6DD; border-radius: 20px; padding: 26px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 10px; }
-        #hp-root .check-card-top { display: flex; justify-content: space-between; align-items: center; font-family: 'Figtree', sans-serif; font-size: 17px; }
-        #hp-root .check-score { font-family: 'Figtree', sans-serif; font-size: 54px; font-weight: 800; color: var(--brand-dark); letter-spacing: -.03em; line-height: 1.1; }
+        #hp-root .check-card-top { display: flex; justify-content: space-between; align-items: center; font-family: 'DM Sans', sans-serif; font-size: 17px; }
+        #hp-root .check-score { font-family: 'DM Sans', sans-serif; font-size: 54px; font-weight: 800; color: var(--brand-dark); letter-spacing: -.03em; line-height: 1.1; }
         #hp-root .check-score small { font-size: 19px; font-weight: 700; color: #4B6259; letter-spacing: 0; }
         #hp-root .check-gap { padding: 11px 14px; border: 1px solid #E3EEE8; border-radius: 10px; }
         #hp-root .check-gap b { display: block; font-size: 15px; }
@@ -546,12 +542,12 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .dash-title i { color: #0F9D74; font-size: 21px; }
         #hp-root .dash-hero { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid #E3EEE8; }
         #hp-root .dash-ring { position: relative; width: 150px; height: 150px; flex-shrink: 0; }
-        #hp-root .dash-ring-n { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Figtree', sans-serif; }
+        #hp-root .dash-ring-n { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; }
         #hp-root .dash-ring-n b { font-size: 38px; font-weight: 800; letter-spacing: -.03em; color: #10241D; line-height: 1; }
         #hp-root .dash-ring-n small { font-size: 13px; color: #4B6259; margin-top: 4px; }
         #hp-root .dash-rules { flex: 1 1 170px; display: flex; flex-direction: column; gap: 9px; font-size: 15px; }
         #hp-root .dash-verdict { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #3F574D; }
-        #hp-root .dash-verdict b { font-family: 'Figtree', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .06em; color: #92400E; background: #FEF3C7; padding: 4px 11px; border-radius: 99px; }
+        #hp-root .dash-verdict b { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .06em; color: #92400E; background: #FEF3C7; padding: 4px 11px; border-radius: 99px; }
         #hp-root .dash-rule { display: flex; align-items: center; gap: 10px; color: #1E293B; }
         #hp-root .dash-rule i { font-style: normal; font-weight: 800; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
         #hp-root .dash-rule.ok i { color: #047857; background: #D1FAE5; }
@@ -560,7 +556,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .dash-pillars span { font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 99px; }
         #hp-root .dash-pillars .mid { color: #92400E; background: #FEF3C7; }
         #hp-root .dash-pillars .no { color: #B91C1C; background: #FEE2E2; }
-        #hp-root .dash-chhead { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-family: 'Figtree', sans-serif; font-size: 15px; }
+        #hp-root .dash-chhead { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-family: 'DM Sans', sans-serif; font-size: 15px; }
         #hp-root .dash-chhead button { background: none; border: none; color: #047857; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
         #hp-root .dash-chhead button:hover { text-decoration: underline; }
         #hp-root .dash-bar { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 58px; align-items: center; gap: 12px; font-size: 14px; color: #3F574D; }
@@ -575,12 +571,12 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .vidcard:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(6,78,59,.3); }
         #hp-root .vidcard-play { width: 52px; height: 52px; border-radius: 50%; background: #F59E0B; color: #1C1204; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
         #hp-root .vidcard-txt { display: flex; flex-direction: column; gap: 2px; text-align: left; }
-        #hp-root .vidcard-txt b { font-family: 'Figtree', sans-serif; font-size: 16px; font-weight: 800; }
+        #hp-root .vidcard-txt b { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 800; }
         #hp-root .vidcard-txt small { font-size: 13px; color: #A7F3D0; }
-        #hp-root .dash-cta { margin-top: 8px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 14px; border: none; border-radius: 12px; background: #E6F5EE; color: #065F46; font-weight: 800; font-size: 15px; font-family: 'Figtree', sans-serif; cursor: pointer; }
+        #hp-root .dash-cta { margin-top: 8px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 14px; border: none; border-radius: 12px; background: #E6F5EE; color: #065F46; font-weight: 800; font-size: 15px; font-family: 'DM Sans', sans-serif; cursor: pointer; }
         #hp-root .dash-cta:hover { background: #D5EEE2; }
         #hp-root .dashsec { background: #fff; padding: 88px 0; }
-        #hp-root .dashsec h2 { font-family: 'Figtree', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--brand-dark); margin: 12px 0 16px; }
+        #hp-root .dashsec h2 { font-family: 'DM Sans', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--brand-dark); margin: 12px 0 16px; }
         #hp-root .dashsec p { font-size: 17px; line-height: 1.65; color: #3F574D; max-width: 48ch; }
         #hp-root .dashsec .dash { box-shadow: 0 18px 44px rgba(6,78,59,.14); }
         #hp-root .dashsec .dash-note { font-size: 13px; line-height: 1.5; color: #4B6259; max-width: none; margin-top: 4px; }
@@ -591,11 +587,79 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .pillpts { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
         #hp-root .pillpt { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
         #hp-root .pillpt i { font-size: 24px; color: var(--brand); }
-        #hp-root .pillpt b { font-family: 'Figtree', sans-serif; font-size: 16px; color: var(--text); }
+        #hp-root .pillpt b { font-family: 'DM Sans', sans-serif; font-size: 16px; color: var(--text); }
         #hp-root .pillpt small { font-size: 14px; line-height: 1.55; color: var(--muted); }
         #hp-root .dashsec .vidcard { margin-top: 16px; display: flex; }
         @media(max-width:860px) { #hp-root .dashsec .check-grid { grid-template-columns: 1fr; } }
         @media(max-width:480px) { #hp-root .pillpts { grid-template-columns: 1fr; } }
+              /* Preview style */
+        #hp-root .sec-head { max-width: 780px; }
+        #hp-root .sec-head p { max-width: 58ch; }
+        #hp-root .sec-head.center p { margin-left: auto; margin-right: auto; }
+        #hp-root h2 { text-wrap: balance; }
+        #hp-root .eyebrow:not(.on-dark) { color: #047857; }
+        #hp-root h1, #hp-root h2, #hp-root h3, #hp-root h4 { font-family: 'DM Sans', sans-serif; letter-spacing: -.025em; }
+        #hp-root .sec-head h2, #hp-root .check h2, #hp-root .dashsec h2 { font-weight: 700; color: #102F2C; }
+        #hp-root .si, #hp-root .sec-head h2 .si { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 400; color: #047857; }
+        #hp-root .hero .si, #hp-root .hero h1 em, #hp-root .progs .si { color: #6EE7B7; }
+        #hp-root section { padding: 96px 0; }
+        @media(max-width:768px) { #hp-root section { padding: 64px 0; } }
+        #hp-root .how { background: #fff; }
+        #hp-root .features { background: #EEF8F3; }
+        #hp-root .check { background: #fff; }
+        #hp-root .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        #hp-root .how-step { display: flex; gap: 14px; padding: 20px; border-radius: 12px; }
+        #hp-root .how-step.on { background: #EEF8F3; }
+        #hp-root .how-step i { font-size: 22px; color: #047857; margin-top: 2px; }
+        #hp-root .how-step h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: #102F2C; }
+        #hp-root .how-step p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+        #hp-root .sample { border: 1px solid #DCE9E3; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 18px 44px rgba(6,78,59,.09); }
+        #hp-root .sample-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: #F5FAF8; border-bottom: 1px solid #DCE9E3; }
+        #hp-root .sample-top b i { color: #047857; margin-right: 6px; }
+        #hp-root .sample-body { padding: 24px; }
+        #hp-root .sample-body h4 { font-size: 20px; color: #102F2C; margin-bottom: 10px; }
+        #hp-root .sample-body p { font-size: 15px; line-height: 1.65; color: var(--muted); margin-bottom: 16px; }
+        #hp-root .sample-body dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #E3EEE8; font-size: 14.5px; }
+        #hp-root .sample-body dt { color: var(--muted); }
+        #hp-root .sample-body dd { margin: 0; font-weight: 700; color: #102F2C; text-align: right; }
+        #hp-root .fgrid { gap: 36px 32px; }
+        #hp-root .fgrid .fcard { background: none; border: none; border-top: 1px solid #BFD9CE; border-radius: 0; padding: 22px 0 0; box-shadow: none; }
+        #hp-root .fcard .ic { background: none; width: auto; height: auto; justify-content: flex-start; margin-bottom: 12px; }
+        #hp-root .team { background: #fff; }
+        #hp-root .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        #hp-root .who-col { border-top: 1px solid #BFD9CE; padding-top: 20px; }
+        #hp-root .who-col.first { border-top: 2px solid #047857; }
+        #hp-root .who-col span { font-size: 13px; font-weight: 700; color: #047857; }
+        #hp-root .who-col h3 { font-size: 20px; margin: 8px 0 10px; color: #102F2C; }
+        #hp-root .who-col p { font-size: 15px; line-height: 1.65; color: var(--muted); }
+        #hp-root .who-col a { display: inline-block; margin-top: 12px; font-size: 14.5px; color: #047857; text-decoration: underline; }
+        #hp-root .pricing { background: #063D32; color: #fff; }
+        #hp-root .price-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+        #hp-root .price-left .eyebrow { color: #6EE7B7; }
+        #hp-root .price-left h2 { font-size: clamp(30px, 4vw, 44px); margin: 12px 0 16px; color: #fff; }
+        #hp-root .price-left p { font-size: 16px; line-height: 1.7; color: #CDE5DB; margin-bottom: 20px; }
+        #hp-root .price-left ul { list-style: none; }
+        #hp-root .price-left li { padding: 5px 0 5px 24px; position: relative; font-size: 15px; }
+        #hp-root .price-left li::before { content: '✓'; position: absolute; left: 0; color: #6EE7B7; font-weight: 700; }
+        #hp-root .price-right { border-left: 1px solid rgba(255,255,255,.18); display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 32px 0; }
+        #hp-root .price-amt { font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+        #hp-root .price-amt small { font-size: 17px; font-weight: 500; color: #CDE5DB; letter-spacing: 0; }
+        #hp-root .btn-mint { background: #A7F3D0; color: #063D32; }
+        #hp-root .btn-mint:hover { background: #6EE7B7; }
+        #hp-root .price-right a { color: #fff; text-decoration: underline; font-size: 14.5px; }
+        #hp-root .final { background: #EEF8F3; color: #102F2C; padding: 88px 0; }
+        #hp-root .final .eyebrow.on-dark { color: #047857; }
+        #hp-root .final h2 { color: #102F2C; }
+        #hp-root .final p, #hp-root .final .hero-app-label { color: var(--muted); }
+        #hp-root .contact-row { border-top-color: #CFE3DA; }
+        #hp-root .contact-row .item .k { color: #047857; }
+        #hp-root .contact-row .item .v { color: #102F2C; }
+        #hp-root footer { background: #fff; color: #4B6259; border-top: 1px solid #DCE9E3; }
+        #hp-root footer a:hover { color: #047857; }
+        @media(max-width:860px) {
+          #hp-root .how-grid, #hp-root .price-grid, #hp-root .who { grid-template-columns: 1fr; gap: 32px; }
+          #hp-root .price-right { border-left: none; border-top: 1px solid rgba(255,255,255,.18); }
+        }
       `}</style>
 
       {/* NAV */}
@@ -809,25 +873,35 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
       <section className="how" id="how-it-works">
         <div className="wrap">
           <div className="sec-head center">
-            <span className="eyebrow"><i className="ti ti-route" aria-hidden="true"></i> Workflow</span>
-            <h2>Three steps from gap to <em className="si">survey-ready.</em></h2>
-            <p>AccredReady maps the entire accreditation journey into a clear, repeatable workflow — so no standard gets missed.</p>
+            <span className="eyebrow">How it works</span>
+            <h2>See how a hospital closes a gap.</h2>
           </div>
-          <div className="steps">
-            <div className="step">
-              <div className="step-num" aria-hidden="true">1</div>
-              <h3>Score every standard</h3>
-              <p>Work chapter by chapter. Rate each objective element 1–5 with guidance built in. Your live readiness score updates in real time.</p>
+          <div className="how-grid">
+            <div className="how-steps">
+              <div className="how-step on">
+                <i className="ti ti-clipboard-check" aria-hidden="true"></i>
+                <div><h3>Assess each standard</h3><p>Rate each objective element from 1 to 5, with guidance on how to meet it.</p></div>
+              </div>
+              <div className="how-step">
+                <i className="ti ti-target-arrow" aria-hidden="true"></i>
+                <div><h3>Prioritise the gaps</h3><p>Review gaps by severity and share a chapter-wise PDF report with hospital leadership.</p></div>
+              </div>
+              <div className="how-step">
+                <i className="ti ti-circle-check" aria-hidden="true"></i>
+                <div><h3>Track corrective actions</h3><p>Assign an owner, link supporting evidence and check that the change holds up in practice.</p></div>
+              </div>
             </div>
-            <div className="step">
-              <div className="step-num s2" aria-hidden="true">2</div>
-              <h3>Identify &amp; prioritise gaps</h3>
-              <p>The platform ranks your gaps by severity, generates a chapter-wise compliance report, and tells you exactly what to fix first.</p>
-            </div>
-            <div className="step">
-              <div className="step-num s3" aria-hidden="true">3</div>
-              <h3>Fix, document &amp; close</h3>
-              <p>Create CAPA actions per gap, assign owners, attach evidence, and schedule committees and drills. Generate a PDF report when ready.</p>
+            <div className="sample">
+              <div className="sample-top"><b><i className="ti ti-building-hospital" aria-hidden="true"></i> Sample hospital</b><span className="dash-tag">Sample audit</span></div>
+              <div className="sample-body">
+                <h4>Hand hygiene audit</h4>
+                <p>The infection control nurse observed 20 hand hygiene opportunities in the ward. Staff followed the procedure in 16 cases.</p>
+                <dl>
+                  <div><dt>Observed compliance</dt><dd>80%</dd></div>
+                  <div><dt>Evidence</dt><dd>Observation sheet</dd></div>
+                  <div><dt>Status</dt><dd>Corrective action open</dd></div>
+                </dl>
+              </div>
             </div>
           </div>
         </div>
@@ -858,83 +932,25 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
       <section className="team" id="about">
         <div className="wrap">
           <div className="sec-head">
-            <span className="eyebrow"><i className="ti ti-users" aria-hidden="true"></i> Who's behind it</span>
-            <h2>Built from the inside <em className="si">of the standard.</em></h2>
-            <p>A practising NABH Quality Manager, an independent expert consulting panel, and a healthcare financing partner. Tap any name to see the full background.</p>
+            <span className="eyebrow">Founder &amp; experts</span>
+            <h2>Who's behind AccredReady?</h2>
           </div>
-
-          <div className={`person${openPersons[0] ? " open" : ""}`}>
-            <button className="person-head" aria-expanded={openPersons[0]} aria-controls="person-body-0" onClick={() => togPerson(0)}>
-              <div className="person-av" aria-hidden="true">MU</div>
-              <div className="person-info">
-                <h3>Dr. Mehul Upadhyay</h3>
-                <div className="role">Founder · Healthcare leader &amp; certified NABH Quality Manager</div>
-              </div>
-              <span className="tag tag-founder">Founder</span>
-              <i className="ti ti-chevron-down p-caret" aria-hidden="true"></i>
-            </button>
-            <div className="person-body" id="person-body-0">
-              <div className="inner">
-                <p>15+ years of healthcare operations experience, including international exposure in New Zealand. Currently Head of Medical Services &amp; Operations at HMP Foundation, Ankleshwar.</p>
-                <p>AccredReady was built out of that direct, on-ground experience: the documentation burden, the audit cycles, and the gap between a standard's written requirement and a hospital's day-to-day reality. The platform reflects what accreditation actually looks like from inside a hospital, not from outside it.</p>
-                <p className="meta-line"><b>Current role:</b> Head of Medical Services &amp; Operations, HMP Foundation (Reliance) · <b>Based in:</b> Ankleshwar, Gujarat · <b>Also:</b> IIM Kozhikode — Healthcare Management &amp; AI</p>
-                <p className="meta-line founder-links">
-                  <a href={COMPANY_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                    <i className="ti ti-brand-linkedin" aria-hidden="true"></i> AccredReady on LinkedIn
-                  </a>
-                  <a href={FOUNDER_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                    <i className="ti ti-user" aria-hidden="true"></i> Founder profile
-                  </a>
-                  <a href={YOUTUBE_PROMO_URL} target="_blank" rel="noopener noreferrer">
-                    <i className="ti ti-brand-youtube" aria-hidden="true"></i> Product video
-                  </a>
-                </p>
-              </div>
+          <div className="who">
+            <div className="who-col first">
+              <span>Founder</span>
+              <h3>Dr. Mehul Upadhyay</h3>
+              <p>A certified NABH Quality Manager with over 15 years in healthcare operations. He built AccredReady around the documentation, audit and follow-up work hospital teams handle every day.</p>
+              <a href={FOUNDER_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">Founder profile on LinkedIn</a>
             </div>
-          </div>
-
-          <div className={`person${openPersons[1] ? " open" : ""}`}>
-            <button className="person-head" aria-expanded={openPersons[1]} aria-controls="person-body-1" onClick={() => togPerson(1)}>
-              <div className="person-av" aria-hidden="true">PE</div>
-              <div className="person-info">
-                <h3>PMS EduCon</h3>
-                <div className="role">Accreditation Partner · NABH consulting &amp; training, Ahmedabad</div>
-              </div>
-              <span className="tag tag-expert">Expert Panel</span>
-              <i className="ti ti-chevron-down p-caret" aria-hidden="true"></i>
-            </button>
-            <div className="person-body" id="person-body-1">
-              <div className="inner">
-                <p>End-to-end NABH accreditation consulting for hospitals, SHCOs, eye hospitals, Ayush centres, dental and imaging centres — including documentation support, gap analysis, mock audits, and onsite/online training covering NABH standards, internal auditing, infection control, and fire safety.</p>
-                <p className="meta-line"><b>Coverage:</b> Remote &amp; in-person, Greater Ahmedabad Area</p>
-                <p className="meta-line"><b>Track record:</b> 50+ successful NABH accreditations · 50+ hospitals &amp; healthcare organisations served</p>
-                <div className="hosp-chips">
-                  <span>Vision Eye Care Hospital</span>
-                  <span>Shiv Jyoti Eye Hospital</span>
-                  <span>Atulya Super Speciality &amp; ICU</span>
-                  <span>Stavya Spine Hospital</span>
-                  <span>Krishna Hospital</span>
-                  <span>+20 more</span>
-                </div>
-              </div>
+            <div className="who-col">
+              <span>Consulting partner</span>
+              <h3>PMS EduCon</h3>
+              <p>Based in Ahmedabad, the team supports hospitals and specialty centres with gap analysis, documentation, mock assessments and staff training.</p>
             </div>
-          </div>
-
-          <div className={`person${openPersons[2] ? " open" : ""}`}>
-            <button className="person-head" aria-expanded={openPersons[2]} aria-controls="person-body-2" onClick={() => togPerson(2)}>
-              <div className="person-av" aria-hidden="true">RK</div>
-              <div className="person-info">
-                <h3>Dr. D. Rakesh Khanna, MD(AM)</h3>
-                <div className="role">Accreditation Partner · Quality, Operations &amp; Accreditation Strategist</div>
-              </div>
-              <span className="tag tag-expert">Expert Panel</span>
-              <i className="ti ti-chevron-down p-caret" aria-hidden="true"></i>
-            </button>
-            <div className="person-body" id="person-body-2">
-              <div className="inner">
-                <p>JCI, AACI, NABH, DHA &amp; MOH standards define Dr. D. Rakesh Khanna's expertise as a trusted Accreditation Partner for hospitals across India and the UAE. An AACI Certified Internal Surveyor and Senior Healthcare Quality Strategist, he has led accreditation readiness at Medcare Hospitals &amp; Medical Centres (Aster DM Healthcare, UAE) and major Indian institutions including East Coast Hospitals, Medway Hospitals, GVN Hospitals, Dr. Rela Institute &amp; Medical Centre, and Saveetha Hospital. With proven success in commissioning hospitals to full NABH/JCI compliance, optimising manpower, reducing costs, and strengthening patient safety, he delivers end-to-end accreditation readiness and operational excellence — across more than 20 accreditations.</p>
-                <p className="meta-line"><b>Based:</b> Chennai, with extensive India &amp; UAE hospital experience · <b>Accreditations led:</b> 20+</p>
-              </div>
+            <div className="who-col">
+              <span>Accreditation partner</span>
+              <h3>Dr. D. Rakesh Khanna</h3>
+              <p>An AACI Certified Internal Surveyor with experience in India and the UAE. His work covers hospital operations, quality systems and accreditation preparation.</p>
             </div>
           </div>
         </div>
@@ -985,38 +1001,23 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
 
       {/* PRICING */}
       <section className="pricing" id="pricing">
-        <div className="wrap">
-          <div className="sec-head center">
-            <span className="eyebrow"><i className="ti ti-tag" aria-hidden="true"></i> Pricing</span>
-            <h2>One plan <span className="amber">per hospital.</span></h2>
-            <p>Gap analysis, documentation and corrective actions, for one simple monthly price.</p>
-            <p style={{marginTop:10,fontWeight:700,color:"#b45309"}}>14-day free trial for every new hospital — no payment required to start.</p>
+        <div className="wrap price-grid">
+          <div className="price-left">
+            <span className="eyebrow">Pricing</span>
+            <h2>One plan per hospital.</h2>
+            <p>Try AccredReady for 14 days without payment. Continue monthly and cancel anytime.</p>
+            <ul>
+                <li>All covered NABH programmes</li>
+                <li>Scoring, gap analysis, readiness verdict and CAPA reports</li>
+                <li>Policy, SOP and record document downloads</li>
+                <li>Clinical audits, KPI tracking and committee calendars</li>
+                <li>Checklists and mock-drill plans</li>
+            </ul>
           </div>
-          <div className="pricing-card">
-            <div className="pricing-left">
-              <div>
-                <div className="pricing-amt">₹499<small> / month</small></div>
-                <div className="pricing-per">per hospital · after your 14-day free trial</div>
-              </div>
-              <div className="pricing-cta">
-                <button className="btn btn-accent btn-lg" onClick={()=>goToAuth("signup")}>
-                  <i className="ti ti-rocket" aria-hidden="true"></i> Start free trial
-                </button>
-                <p className="pricing-disclaimer">14-day free trial · Email-only signup · Cancel anytime.</p>
-              </div>
-            </div>
-            <div className="pricing-right">
-              <h3>Everything included</h3>
-              <ul>
-                <li><i className="ti ti-check" aria-hidden="true"></i> All covered NABH programmes</li>
-                <li><i className="ti ti-check" aria-hidden="true"></i> Full scoring, gap analysis &amp; readiness verdict</li>
-                <li><i className="ti ti-check" aria-hidden="true"></i> Committees, KPIs, audits, checklists &amp; drills</li>
-                <li><i className="ti ti-check" aria-hidden="true"></i> CAPA workflow with evidence links</li>
-                <li><i className="ti ti-check" aria-hidden="true"></i> PDF gap &amp; CAPA reports</li>
-                <li><i className="ti ti-check" aria-hidden="true"></i> Policy, SOPs &amp; Records document downloads</li>
-                <li><i className="ti ti-check" aria-hidden="true"></i> Full-year scheduling calendar</li>
-              </ul>
-            </div>
+          <div className="price-right">
+            <div className="price-amt">₹499<small> / month</small></div>
+            <button className="btn btn-mint btn-lg" onClick={()=>goToAuth("signup")}>Start 14-day free trial</button>
+            <a href="mailto:doctor@accredready.in">Contact the team</a>
           </div>
         </div>
       </section>
