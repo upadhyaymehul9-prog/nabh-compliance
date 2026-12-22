@@ -872,7 +872,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
       {/* HOW IT WORKS */}
       <section className="how" id="how-it-works">
         <div className="wrap">
-          <div className="sec-head center">
+          <div className="sec-head">
             <span className="eyebrow">How it works</span>
             <h2>See how a hospital closes a gap.</h2>
           </div>
