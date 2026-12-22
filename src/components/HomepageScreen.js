@@ -364,10 +364,8 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
 
         /* ── FEATURES ── */
         #hp-root .features { background: var(--surface); }
-        #hp-root .fgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-        #hp-root .fgrid .fcard { grid-column: span 2; }
-        #hp-root .fgrid .fcard:nth-child(4), #hp-root .fgrid .fcard:nth-child(5) { grid-column: span 3; }
-        @media(max-width:860px) { #hp-root .fgrid { grid-template-columns: repeat(2, 1fr); } #hp-root .fgrid .fcard, #hp-root .fgrid .fcard:nth-child(4), #hp-root .fgrid .fcard:nth-child(5) { grid-column: auto; } }
+        #hp-root .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        @media(max-width:860px) { #hp-root .fgrid { grid-template-columns: repeat(2, 1fr); } }
         @media(max-width:540px) { #hp-root .fgrid { grid-template-columns: 1fr; } }
         #hp-root .fcard { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: border-color .2s, box-shadow .2s cubic-bezier(0.175, 0.885, 0.32, 1.1); cursor: default; }
         #hp-root .fcard:hover { border-color: var(--brand-light); box-shadow: var(--shadow-md); }
@@ -586,26 +584,6 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .dashsec p { font-size: 17px; line-height: 1.65; color: #3F574D; max-width: 48ch; }
         #hp-root .dashsec .dash { box-shadow: 0 18px 44px rgba(6,78,59,.14); }
         #hp-root .dashsec .dash-note { font-size: 13px; line-height: 1.5; color: #4B6259; max-width: none; margin-top: 4px; }
-      
-        /* One layout rule for every section */
-        #hp-root .sec-head.center { max-width: 780px; }
-        #hp-root .sec-head.center p { max-width: 58ch; margin-left: auto; margin-right: auto; }
-        #hp-root .sec-head h2 { text-wrap: balance; }
-        #hp-root .dashsec .dash, #hp-root .check .check-card { max-width: 620px; margin: 0 auto; }
-        #hp-root .vidrow { display: flex; justify-content: center; margin-top: 32px; }
-        #hp-root .vidrow .vidcard { margin-top: 0; }
-        #hp-root .how { background: var(--surface); }
-        #hp-root .features { background: var(--white); }
-        #hp-root .pricing { background: var(--surface); }
-        #hp-root .fgrid { grid-template-columns: repeat(3, 1fr); }
-        #hp-root .fgrid .fcard, #hp-root .fgrid .fcard:nth-child(4), #hp-root .fgrid .fcard:nth-child(5) { grid-column: auto; }
-        #hp-root .steps .step { text-align: center; }
-        #hp-root .steps .step-num { margin-left: auto; margin-right: auto; }
-        #hp-root .pgrid { display: flex; flex-wrap: wrap; justify-content: center; }
-        #hp-root .pgrid .pcard { flex: 0 1 calc((100% - 28px) / 3); }
-        #hp-root .team .person { max-width: 820px; margin-left: auto; margin-right: auto; }
-        @media(max-width:860px) { #hp-root .fgrid { grid-template-columns: repeat(2, 1fr); } #hp-root .pgrid .pcard { flex-basis: calc((100% - 14px) / 2); } }
-        @media(max-width:540px) { #hp-root .fgrid { grid-template-columns: 1fr; } #hp-root .pgrid .pcard { flex-basis: 100%; } }
       `}</style>
 
       {/* NAV */}
@@ -618,8 +596,8 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             </a>
             <div className="nav-right">
               <div className="navlinks">
-                <a className="nav-link" href="#how-it-works">How it works</a>
                 <a className="nav-link" href="#features">Features</a>
+                <a className="nav-link" href="#how-it-works">How it works</a>
                 <a className="nav-link" href="#about">About</a>
                 <a className="nav-link" href="#pricing">Pricing</a>
                 <button className="btn btn-primary" onClick={()=>goToAuth("login")}>Sign In</button>
@@ -630,8 +608,8 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             </div>
           </nav>
           <div className={`mobile-menu${menuOpen?" open":""}`}>
-            <a href="#how-it-works" onClick={()=>setMenuOpen(false)}>How it works</a>
             <a href="#features" onClick={()=>setMenuOpen(false)}>Features</a>
+            <a href="#how-it-works" onClick={()=>setMenuOpen(false)}>How it works</a>
             <a href="#about" onClick={()=>setMenuOpen(false)}>About</a>
             <a href="#pricing" onClick={()=>setMenuOpen(false)}>Pricing</a>
             <button type="button" onClick={()=>goToAuth("login")}>Sign In</button>
@@ -701,11 +679,15 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
 
       {/* PRODUCT PREVIEW */}
       <section className="dashsec" id="preview">
-        <div className="wrap">
-          <div className="sec-head center">
+        <div className="wrap check-grid">
+          <div>
             <span className="eyebrow"><i className="ti ti-layout-dashboard" aria-hidden="true"></i> Your dashboard</span>
             <h2>See which pillar is <em className="si">holding you back.</em></h2>
             <p>Assessors look at four things, not one. Your dashboard shows each pillar on its own, so you know what to fix first.</p>
+            <a className="vidcard" href={YOUTUBE_PROMO_URL} target="_blank" rel="noopener noreferrer">
+              <span className="vidcard-play" aria-hidden="true"><i className="ti ti-player-play-filled"></i></span>
+              <span className="vidcard-txt"><b>Watch the product video</b><small>Opens on YouTube</small></span>
+            </a>
           </div>
             <div className="dash">
               <div className="dash-top">
@@ -743,47 +725,13 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
                 <button type="button" className="dash-cta" onClick={onQuickCheck}><i className="ti ti-clipboard-check" aria-hidden="true"></i> Check my hospital's readiness</button>
               </div>
             </div>
-          <div className="vidrow">
-            <a className="vidcard" href={YOUTUBE_PROMO_URL} target="_blank" rel="noopener noreferrer">
-              <span className="vidcard-play" aria-hidden="true"><i className="ti ti-player-play-filled"></i></span>
-              <span className="vidcard-txt"><b>Watch the product video</b><small>Opens on YouTube</small></span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="how" id="how-it-works">
-        <div className="wrap">
-          <div className="sec-head center">
-            <span className="eyebrow"><i className="ti ti-route" aria-hidden="true"></i> Workflow</span>
-            <h2>Three steps from gap to <em className="si">survey-ready.</em></h2>
-            <p>AccredReady maps the entire accreditation journey into a clear, repeatable workflow — so no standard gets missed.</p>
-          </div>
-          <div className="steps">
-            <div className="step">
-              <div className="step-num" aria-hidden="true">1</div>
-              <h3>Score every standard</h3>
-              <p>Work chapter by chapter. Rate each objective element 1–5 with guidance built in. Your live readiness score updates in real time.</p>
-            </div>
-            <div className="step">
-              <div className="step-num s2" aria-hidden="true">2</div>
-              <h3>Identify &amp; prioritise gaps</h3>
-              <p>The platform ranks your gaps by severity, generates a chapter-wise compliance report, and tells you exactly what to fix first.</p>
-            </div>
-            <div className="step">
-              <div className="step-num s3" aria-hidden="true">3</div>
-              <h3>Fix, document &amp; close</h3>
-              <p>Create CAPA actions per gap, assign owners, attach evidence, and schedule committees and drills. Generate a PDF report when ready.</p>
-            </div>
-          </div>
         </div>
       </section>
 
       {/* FEATURES */}
       <section className="features" id="features">
         <div className="wrap">
-          <div className="sec-head center">
+          <div className="sec-head">
             <span className="eyebrow"><i className="ti ti-layout-grid" aria-hidden="true"></i> What you get</span>
             <h2>Scoring, documents and follow-up, <em className="si">in one place.</em></h2>
             <p>Everything from the first self-assessment to the day the assessor walks in.</p>
@@ -823,13 +771,44 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         </div>
       </section>
 
-      {/* FREE CHECK */}
-      <section className="check" id="free-check">
+      {/* HOW IT WORKS */}
+      <section className="how" id="how-it-works">
         <div className="wrap">
           <div className="sec-head center">
+            <span className="eyebrow"><i className="ti ti-route" aria-hidden="true"></i> Workflow</span>
+            <h2>Three steps from gap to <em className="si">survey-ready.</em></h2>
+            <p>AccredReady maps the entire accreditation journey into a clear, repeatable workflow — so no standard gets missed.</p>
+          </div>
+          <div className="steps">
+            <div className="step">
+              <div className="step-num" aria-hidden="true">1</div>
+              <h3>Score every standard</h3>
+              <p>Work chapter by chapter. Rate each objective element 1–5 with guidance built in. Your live readiness score updates in real time.</p>
+            </div>
+            <div className="step">
+              <div className="step-num s2" aria-hidden="true">2</div>
+              <h3>Identify &amp; prioritise gaps</h3>
+              <p>The platform ranks your gaps by severity, generates a chapter-wise compliance report, and tells you exactly what to fix first.</p>
+            </div>
+            <div className="step">
+              <div className="step-num s3" aria-hidden="true">3</div>
+              <h3>Fix, document &amp; close</h3>
+              <p>Create CAPA actions per gap, assign owners, attach evidence, and schedule committees and drills. Generate a PDF report when ready.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FREE CHECK */}
+      <section className="check" id="free-check">
+        <div className="wrap check-grid">
+          <div>
             <span className="eyebrow"><i className="ti ti-clipboard-check" aria-hidden="true"></i> Free readiness check</span>
             <h2>Ten questions. <em className="si">Your top three gaps.</em></h2>
             <p>Answer in three minutes. You do not need to sign up to see your result, and your answers stay in your browser.</p>
+            <button className="btn btn-accent btn-lg" onClick={onQuickCheck}>
+              <i className="ti ti-clipboard-check" aria-hidden="true"></i> Start the 3-minute check
+            </button>
           </div>
           <div className="check-card">
             <div className="check-card-top"><b>Your result</b><span className="dash-tag">Example</span></div>
@@ -839,61 +818,12 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             <div className="check-gap"><b>Incident reporting</b><small>Start a one-page incident form and a register.</small></div>
             <div className="check-gap"><b>Medical record review</b><small>Pick a small sample of files each month and note what is missing.</small></div>
           </div>
-          <div className="vidrow">
-            <button className="btn btn-accent btn-lg" onClick={onQuickCheck}>
-              <i className="ti ti-clipboard-check" aria-hidden="true"></i> Start the 3-minute check
-            </button>
-          </div>
         </div>
       </section>
-
-      {/* PROGRAMMES */}
-      <section className="progs">
-        <div className="wrap">
-          <div className="sec-head center on-dark">
-            <span className="eyebrow on-dark"><i className="ti ti-certificate" aria-hidden="true"></i> Programmes covered</span>
-            <h2>All types of NABH accreditation &amp; certification.</h2>
-            <p>AccredReady covers multiple NABH programmes — not just one. More are added continuously as the platform expands.</p>
-          </div>
-          <div className="pgrid">
-            <div className="pcard">
-              <div className="prog-type"><i className="ti ti-building-hospital" aria-hidden="true"></i> Hospital</div>
-              <h4>HCO Full Accreditation</h4>
-              <p>Full hospital accreditation standard, end-to-end objective element coverage.</p>
-              <div className="validity"><i className="ti ti-clock" aria-hidden="true"></i> Valid for 4 years</div>
-            </div>
-            <div className="pcard">
-              <div className="prog-type"><i className="ti ti-building-community" aria-hidden="true"></i> Small HCO</div>
-              <h4>SHCO Full Accreditation</h4>
-              <p>Small Healthcare Organisation accreditation, complete chapter coverage.</p>
-              <div className="validity"><i className="ti ti-clock" aria-hidden="true"></i> Valid for 4 years</div>
-            </div>
-            <div className="pcard">
-              <div className="prog-type"><i className="ti ti-building-hospital" aria-hidden="true"></i> Hospital</div>
-              <h4>HCO Entry-Level Certification</h4>
-              <p>Hospital entry-level certification standards — the first step towards full accreditation.</p>
-              <div className="validity"><i className="ti ti-clock" aria-hidden="true"></i> Valid for 2 years</div>
-            </div>
-            <div className="pcard">
-              <div className="prog-type"><i className="ti ti-building-community" aria-hidden="true"></i> Small HCO</div>
-              <h4>SHCO Entry-Level Certification</h4>
-              <p>Small Healthcare Organisation entry-level certification standards.</p>
-              <div className="validity"><i className="ti ti-clock" aria-hidden="true"></i> Valid for 2 years</div>
-            </div>
-            <div className="pcard">
-              <div className="prog-type"><i className="ti ti-eye" aria-hidden="true"></i> Eye Care</div>
-              <h4>Eye Care Organisation (ECO)</h4>
-              <p>Full / Entry-Level accreditation for ophthalmic and eye care hospitals.</p>
-            </div>
-          </div>
-          <p className="prog-note">Additional NABH programmes are in active development as part of AccredReady's ongoing platform expansion.</p>
-        </div>
-      </section>
-
       {/* TEAM / FOUNDER */}
       <section className="team" id="about">
         <div className="wrap">
-          <div className="sec-head center">
+          <div className="sec-head">
             <span className="eyebrow"><i className="ti ti-users" aria-hidden="true"></i> Who's behind it</span>
             <h2>Built from the inside <em className="si">of the standard.</em></h2>
             <p>A practising NABH Quality Manager, an independent expert consulting panel, and a healthcare financing partner. Tap any name to see the full background.</p>
@@ -973,6 +903,49 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* PROGRAMMES */}
+      <section className="progs">
+        <div className="wrap">
+          <div className="sec-head on-dark">
+            <span className="eyebrow on-dark"><i className="ti ti-certificate" aria-hidden="true"></i> Programmes covered</span>
+            <h2>All types of NABH accreditation &amp; certification.</h2>
+            <p>AccredReady covers multiple NABH programmes — not just one. More are added continuously as the platform expands.</p>
+          </div>
+          <div className="pgrid">
+            <div className="pcard">
+              <div className="prog-type"><i className="ti ti-building-hospital" aria-hidden="true"></i> Hospital</div>
+              <h4>HCO Full Accreditation</h4>
+              <p>Full hospital accreditation standard, end-to-end objective element coverage.</p>
+              <div className="validity"><i className="ti ti-clock" aria-hidden="true"></i> Valid for 4 years</div>
+            </div>
+            <div className="pcard">
+              <div className="prog-type"><i className="ti ti-building-community" aria-hidden="true"></i> Small HCO</div>
+              <h4>SHCO Full Accreditation</h4>
+              <p>Small Healthcare Organisation accreditation, complete chapter coverage.</p>
+              <div className="validity"><i className="ti ti-clock" aria-hidden="true"></i> Valid for 4 years</div>
+            </div>
+            <div className="pcard">
+              <div className="prog-type"><i className="ti ti-building-hospital" aria-hidden="true"></i> Hospital</div>
+              <h4>HCO Entry-Level Certification</h4>
+              <p>Hospital entry-level certification standards — the first step towards full accreditation.</p>
+              <div className="validity"><i className="ti ti-clock" aria-hidden="true"></i> Valid for 2 years</div>
+            </div>
+            <div className="pcard">
+              <div className="prog-type"><i className="ti ti-building-community" aria-hidden="true"></i> Small HCO</div>
+              <h4>SHCO Entry-Level Certification</h4>
+              <p>Small Healthcare Organisation entry-level certification standards.</p>
+              <div className="validity"><i className="ti ti-clock" aria-hidden="true"></i> Valid for 2 years</div>
+            </div>
+            <div className="pcard">
+              <div className="prog-type"><i className="ti ti-eye" aria-hidden="true"></i> Eye Care</div>
+              <h4>Eye Care Organisation (ECO)</h4>
+              <p>Full / Entry-Level accreditation for ophthalmic and eye care hospitals.</p>
+            </div>
+          </div>
+          <p className="prog-note">Additional NABH programmes are in active development as part of AccredReady's ongoing platform expansion.</p>
         </div>
       </section>
 
