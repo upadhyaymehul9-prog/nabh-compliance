@@ -364,8 +364,10 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
 
         /* ── FEATURES ── */
         #hp-root .features { background: var(--surface); }
-        #hp-root .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        @media(max-width:860px) { #hp-root .fgrid { grid-template-columns: repeat(2, 1fr); } }
+        #hp-root .fgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+        #hp-root .fgrid .fcard { grid-column: span 2; }
+        #hp-root .fgrid .fcard:nth-child(4), #hp-root .fgrid .fcard:nth-child(5) { grid-column: span 3; }
+        @media(max-width:860px) { #hp-root .fgrid { grid-template-columns: repeat(2, 1fr); } #hp-root .fgrid .fcard, #hp-root .fgrid .fcard:nth-child(4), #hp-root .fgrid .fcard:nth-child(5) { grid-column: auto; } }
         @media(max-width:540px) { #hp-root .fgrid { grid-template-columns: 1fr; } }
         #hp-root .fcard { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: border-color .2s, box-shadow .2s cubic-bezier(0.175, 0.885, 0.32, 1.1); cursor: default; }
         #hp-root .fcard:hover { border-color: var(--brand-light); box-shadow: var(--shadow-md); }
@@ -761,11 +763,6 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
               <div className="ic" aria-hidden="true"><i className="ti ti-layers-subtract"></i></div>
               <h3>Multiple programmes</h3>
               <p>Covers all types of NABH accreditation and certification, with more added continuously.</p>
-            </div>
-            <div className="fcard">
-              <div className="ic" aria-hidden="true"><i className="ti ti-robot"></i></div>
-              <h3>AI assistant <span className="badge-live">SHCO module</span></h3>
-              <p>Ask questions and get answers grounded in the actual standards. Live for SHCO today; HCO Full coming soon.</p>
             </div>
           </div>
         </div>
