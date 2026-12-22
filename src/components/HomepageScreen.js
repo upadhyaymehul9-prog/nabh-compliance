@@ -539,7 +539,11 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .check-gap b { display: block; font-size: 15px; }
         #hp-root .check-gap small { display: block; font-size: 13.5px; color: #4B6259; margin-top: 2px; line-height: 1.5; }
         #hp-root .pricing-per { margin-top: 6px; font-size: 14.5px; color: #B7D6CA; }
-        #hp-root .pricing-auth { max-width: 440px; margin: 40px auto 0; }
+        #hp-root .dashsec { background: #fff; padding: 88px 0; }
+        #hp-root .dashsec h2 { font-family: 'Figtree', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--brand-dark); margin: 12px 0 16px; }
+        #hp-root .dashsec p { font-size: 17px; line-height: 1.65; color: #3F574D; max-width: 48ch; }
+        #hp-root .dashsec .dash { box-shadow: 0 18px 44px rgba(6,78,59,.14); }
+        #hp-root .dashsec .dash-note { font-size: 13px; line-height: 1.5; color: #4B6259; max-width: none; margin-top: 4px; }
       `}</style>
 
       {/* NAV */}
@@ -615,19 +619,8 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           </div>
 
           <div className="hero-side">
-            <div className="dash">
-              <div className="dash-top">
-                <span>Assessment readiness</span>
-                <span className="dash-tag">Sample data</span>
-              </div>
-              <div className="dash-body">
-                <div className="dash-cap">The 4 pillars assessors check</div>
-                <div className="dash-row"><div><b>Objective element scoring</b><small>Scored 1 to 5, with evidence</small></div><span className="dash-st ok">Ready</span></div>
-                <div className="dash-row"><div><b>KPI data</b><small>At least 3 months of records</small></div><span className="dash-st mid">In progress</span></div>
-                <div className="dash-row"><div><b>Committee minutes</b><small>Meetings held and recorded</small></div><span className="dash-st mid">In progress</span></div>
-                <div className="dash-row bad"><div><b>Clinical audit records</b><small>Audit, finding, action, re-audit</small></div><span className="dash-st no">Not ready</span></div>
-                <p className="dash-note">The app shows PASS only when all four pillars are ready.</p>
-              </div>
+            <div id="hero-auth-card">
+              <AuthForm key={authCardMode} variant="embedded" initialMode={authCardMode} onLogin={onLogin} />
             </div>
           </div>
         </div>
@@ -643,6 +636,31 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           <div className="trust-item"><i className="ti ti-currency-rupee" aria-hidden="true"></i> From ₹499/month</div>
         </div>
       </div>
+
+      {/* PRODUCT PREVIEW */}
+      <section className="dashsec" id="preview">
+        <div className="wrap check-grid">
+          <div>
+            <span className="eyebrow"><i className="ti ti-layout-dashboard" aria-hidden="true"></i> Your dashboard</span>
+            <h2>See which pillar is <em className="si">holding you back.</em></h2>
+            <p>Assessors look at four things, not one. Your dashboard shows each pillar on its own, so you know what to fix first.</p>
+          </div>
+            <div className="dash">
+              <div className="dash-top">
+                <span>Assessment readiness</span>
+                <span className="dash-tag">Sample data</span>
+              </div>
+              <div className="dash-body">
+                <div className="dash-cap">The 4 pillars assessors check</div>
+                <div className="dash-row"><div><b>Objective element scoring</b><small>Scored 1 to 5, with evidence</small></div><span className="dash-st ok">Ready</span></div>
+                <div className="dash-row"><div><b>KPI data</b><small>At least 3 months of records</small></div><span className="dash-st mid">In progress</span></div>
+                <div className="dash-row"><div><b>Committee minutes</b><small>Meetings held and recorded</small></div><span className="dash-st mid">In progress</span></div>
+                <div className="dash-row bad"><div><b>Clinical audit records</b><small>Audit, finding, action, re-audit</small></div><span className="dash-st no">Not ready</span></div>
+                <p className="dash-note">The app shows PASS only when all four pillars are ready.</p>
+              </div>
+            </div>
+        </div>
+      </section>
 
       {/* FEATURES */}
       <section className="features" id="features">
@@ -932,9 +950,6 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
                 <li><i className="ti ti-check" aria-hidden="true"></i> Full-year scheduling calendar</li>
               </ul>
             </div>
-          </div>
-          <div className="pricing-auth" id="hero-auth-card">
-            <AuthForm key={authCardMode} variant="embedded" initialMode={authCardMode} onLogin={onLogin} />
           </div>
         </div>
       </section>
