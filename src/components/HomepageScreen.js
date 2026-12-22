@@ -882,7 +882,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             <div className="fcard">
               <div className="ic" aria-hidden="true"><i className="ti ti-file-text"></i></div>
               <h3>Policy, SOP &amp; record documents</h3>
-              <p>Download ready-to-use documents personalised with your hospital's name. Need a Policy, SOP, Manual, or Record document customised further for your hospital? <a href="mailto:doctor@accredready.in?subject=Customised%20Policy%2FSOP%2FRecord%20documents" style={{color:"#2563EB", textDecoration:"underline"}}>Contact us</a>.</p>
+              <p>Download ready-to-use documents personalised with your hospital's name. Need a Policy, SOP, Manual, or Record document customised further for your hospital? <a href="mailto:care@accredready.in?subject=Customised%20Policy%2FSOP%2FRecord%20documents" style={{color:"#2563EB", textDecoration:"underline"}}>Contact us</a>.</p>
             </div>
             <div className="fcard">
               <div className="ic" aria-hidden="true"><i className="ti ti-calendar-check"></i></div>
@@ -1054,7 +1054,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           <div className="price-right">
             <div className="price-amt">₹499<small> / month</small></div>
             <button className="btn btn-mint btn-lg" onClick={()=>goToAuth("signup")}>Start 14-day free trial</button>
-            <a href="mailto:doctor@accredready.in">Contact the team</a>
+            <a href="mailto:care@accredready.in">Contact the team</a>
           </div>
         </div>
       </section>
@@ -1078,7 +1078,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           </div>
           <div className="contact-row">
             <div className="item"><div className="k">Website</div><div className="v">accredready.in</div></div>
-            <div className="item"><div className="k">Email</div><div className="v">doctor@accredready.in</div></div>
+            <div className="item"><div className="k">Email</div><div className="v">care@accredready.in</div></div>
             <div className="item"><div className="k">Location</div><div className="v">Gujarat — India</div></div>
           </div>
         </div>
@@ -1089,7 +1089,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           <span>© 2026 AccredReady — NABH Compliance Platform · MK Tech</span>
           <div className="footer-links">
             <a href={COMPANY_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="mailto:doctor@accredready.in">Contact</a>
+            <a href="mailto:care@accredready.in">Contact</a>
             <a href="/terms.html">Terms</a>
             <a href="/privacy.html">Privacy</a>
           </div>

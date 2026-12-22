@@ -2716,7 +2716,7 @@ function ProgrammeSelector({ user, ctx, onSelect, onSignOut }) {
         </span>
       </div>
       <div style={{overflow:"hidden", whiteSpace:"nowrap", cursor:"pointer", background:"#047857", transition:"background .15s"}}
-        onClick={() => { window.location.href = "mailto:doctor@accredready.in?subject=" + encodeURIComponent("Customised Policy/SOP/Record documents") + "&body=" + encodeURIComponent("Hi, I would like my Policy, SOP, Manual and Record documents customised for my hospital. My hospital / organisation is: "); }}
+        onClick={() => { window.location.href = "mailto:care@accredready.in?subject=" + encodeURIComponent("Customised Policy/SOP/Record documents") + "&body=" + encodeURIComponent("Hi, I would like my Policy, SOP, Manual and Record documents customised for my hospital. My hospital / organisation is: "); }}
         onMouseEnter={e => e.currentTarget.style.background="#065F46"}
         onMouseLeave={e => e.currentTarget.style.background="#047857"}
         role="button" tabIndex={0} aria-label="Contact us for customised documents">

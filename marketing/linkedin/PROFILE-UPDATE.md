@@ -50,7 +50,7 @@ Open to connecting with hospital administrators, quality managers, NABH consulta
 
 🔗 Product demo: https://accredready.in
 🎬 Overview video: https://www.youtube.com/watch?v=de3TKt7LfT8
-📧 doctor@accredready.in
+📧 care@accredready.in
 ```
 
 ---
@@ -149,7 +149,7 @@ Merge into the HOD entry above, or set end date on the older duplicate so only *
 - [ ] **Custom URL** — keep `/in/dr-mehul-upadhyay-039a07197` or shorten if available
 - [ ] **Banner image** — dark green (#064E3B) + white text: *AccredReady · NABH Compliance for Indian Hospitals · accredready.in*
 - [ ] **Profile photo** — professional headshot, plain background, face ~60% of frame
-- [ ] **Contact info** — add accredready.in and doctor@accredready.in
+- [ ] **Contact info** — add accredready.in and care@accredready.in
 
 ---
 

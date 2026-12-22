@@ -35,7 +35,7 @@ python3 scripts/linkedin/daily_post.py --list
 1. Go to https://www.linkedin.com/developers/apps → **Create app**
 2. App name: `AccredReady Marketing`
 3. LinkedIn Page: select **Accredready** (ID 135244094)
-4. Verify the app (business email: doctor@accredready.in)
+4. Verify the app (business email: care@accredready.in)
 
 ### Step 2 — Request products / scopes
 
