@@ -539,6 +539,34 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .check-gap b { display: block; font-size: 15px; }
         #hp-root .check-gap small { display: block; font-size: 13.5px; color: #4B6259; margin-top: 2px; line-height: 1.5; }
         #hp-root .pricing-per { margin-top: 6px; font-size: 14.5px; color: #B7D6CA; }
+        #hp-root .dash-title { display: inline-flex; align-items: center; gap: 9px; font-size: 17px; }
+        #hp-root .dash-title i { color: #0F9D74; font-size: 21px; }
+        #hp-root .dash-hero { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid #E3EEE8; }
+        #hp-root .dash-ring { position: relative; width: 150px; height: 150px; flex-shrink: 0; }
+        #hp-root .dash-ring-n { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Figtree', sans-serif; }
+        #hp-root .dash-ring-n b { font-size: 38px; font-weight: 800; letter-spacing: -.03em; color: #10241D; line-height: 1; }
+        #hp-root .dash-ring-n small { font-size: 13px; color: #4B6259; margin-top: 4px; }
+        #hp-root .dash-rules { flex: 1 1 170px; display: flex; flex-direction: column; gap: 9px; font-size: 15px; }
+        #hp-root .dash-verdict { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #3F574D; }
+        #hp-root .dash-verdict b { font-family: 'Figtree', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .06em; color: #92400E; background: #FEF3C7; padding: 4px 11px; border-radius: 99px; }
+        #hp-root .dash-rule { display: flex; align-items: center; gap: 10px; color: #1E293B; }
+        #hp-root .dash-rule i { font-style: normal; font-weight: 800; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+        #hp-root .dash-rule.ok i { color: #047857; background: #D1FAE5; }
+        #hp-root .dash-rule.no i { color: #B91C1C; background: #FEE2E2; }
+        #hp-root .dash-pillars { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0; border-bottom: 1px solid #E3EEE8; }
+        #hp-root .dash-pillars span { font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 99px; }
+        #hp-root .dash-pillars .mid { color: #92400E; background: #FEF3C7; }
+        #hp-root .dash-pillars .no { color: #B91C1C; background: #FEE2E2; }
+        #hp-root .dash-chhead { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-family: 'Figtree', sans-serif; font-size: 15px; }
+        #hp-root .dash-chhead button { background: none; border: none; color: #047857; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+        #hp-root .dash-chhead button:hover { text-decoration: underline; }
+        #hp-root .dash-bar { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 40px; align-items: center; gap: 12px; font-size: 14px; color: #3F574D; }
+        #hp-root .dash-bar div { height: 8px; background: #E3EEE8; border-radius: 99px; overflow: hidden; }
+        #hp-root .dash-bar i { display: block; height: 100%; background: #0F9D74; border-radius: 99px; }
+        #hp-root .dash-bar i.amb { background: #F5A623; }
+        #hp-root .dash-bar em { font-style: normal; font-weight: 800; text-align: right; color: #10241D; }
+        #hp-root .dash-cta { margin-top: 8px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 14px; border: none; border-radius: 12px; background: #E6F5EE; color: #065F46; font-weight: 800; font-size: 15px; font-family: 'Figtree', sans-serif; cursor: pointer; }
+        #hp-root .dash-cta:hover { background: #D5EEE2; }
         #hp-root .dashsec { background: #fff; padding: 88px 0; }
         #hp-root .dashsec h2 { font-family: 'Figtree', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--brand-dark); margin: 12px 0 16px; }
         #hp-root .dashsec p { font-size: 17px; line-height: 1.65; color: #3F574D; max-width: 48ch; }
@@ -647,16 +675,38 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           </div>
             <div className="dash">
               <div className="dash-top">
-                <span>Assessment readiness</span>
+                <span className="dash-title"><i className="ti ti-layout-grid" aria-hidden="true"></i> Readiness overview</span>
                 <span className="dash-tag">Sample data</span>
               </div>
               <div className="dash-body">
-                <div className="dash-cap">The 4 pillars assessors check</div>
-                <div className="dash-row"><div><b>Objective element scoring</b><small>Scored 1 to 5, with evidence</small></div><span className="dash-st ok">Ready</span></div>
-                <div className="dash-row"><div><b>KPI data</b><small>At least 3 months of records</small></div><span className="dash-st mid">In progress</span></div>
-                <div className="dash-row"><div><b>Committee minutes</b><small>Meetings held and recorded</small></div><span className="dash-st mid">In progress</span></div>
-                <div className="dash-row bad"><div><b>Clinical audit records</b><small>Audit, finding, action, re-audit</small></div><span className="dash-st no">Not ready</span></div>
-                <p className="dash-note">The app shows PASS only when all four pillars are ready.</p>
+                <div className="dash-hero">
+                  <div className="dash-ring" role="img" aria-label="Sample overall compliance 72 percent">
+                    <svg viewBox="0 0 150 150" width="150" height="150" aria-hidden="true">
+                      <circle cx="75" cy="75" r="64" fill="none" stroke="#E3EEE8" strokeWidth="13" />
+                      <circle cx="75" cy="75" r="64" fill="none" stroke="#0F9D74" strokeWidth="13" strokeLinecap="round" strokeDasharray="289.5 402.1" transform="rotate(-90 75 75)" />
+                    </svg>
+                    <div className="dash-ring-n"><b>72%</b><small>Overall</small></div>
+                  </div>
+                  <div className="dash-rules">
+                    <div className="dash-verdict"><span>Readiness</span><b>RISKY</b></div>
+                    <div className="dash-rule ok"><i aria-hidden="true">✓</i> CORE elements</div>
+                    <div className="dash-rule no"><i aria-hidden="true">✗</i> Overall at least 80%</div>
+                    <div className="dash-rule no"><i aria-hidden="true">✗</i> Chapters</div>
+                    <div className="dash-rule no"><i aria-hidden="true">✗</i> Standards</div>
+                  </div>
+                </div>
+                <div className="dash-pillars">
+                  <span className="mid">Scoring · In progress</span>
+                  <span className="mid">KPIs · In progress</span>
+                  <span className="mid">Committees · In progress</span>
+                  <span className="no">Clinical audits · Not started</span>
+                </div>
+                <div className="dash-chhead"><b>Chapter progress</b><button type="button" onClick={onQuickCheck}>Find your gaps</button></div>
+                <div className="dash-bar"><span>Care of Patients</span><div><i style={{ width: "78%" }}></i></div><em>78%</em></div>
+                <div className="dash-bar"><span>Management of Medications</span><div><i style={{ width: "66%" }} className="amb"></i></div><em>66%</em></div>
+                <div className="dash-bar"><span>Infection Prevention &amp; Control</span><div><i style={{ width: "61%" }} className="amb"></i></div><em>61%</em></div>
+                <div className="dash-bar"><span>Facility Management &amp; Safety</span><div><i style={{ width: "74%" }}></i></div><em>74%</em></div>
+                <button type="button" className="dash-cta" onClick={onQuickCheck}><i className="ti ti-clipboard-check" aria-hidden="true"></i> Check my hospital's readiness</button>
               </div>
             </div>
         </div>
