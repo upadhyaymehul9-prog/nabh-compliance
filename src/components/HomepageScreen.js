@@ -560,11 +560,14 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .dash-chhead { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-family: 'Figtree', sans-serif; font-size: 15px; }
         #hp-root .dash-chhead button { background: none; border: none; color: #047857; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
         #hp-root .dash-chhead button:hover { text-decoration: underline; }
-        #hp-root .dash-bar { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 40px; align-items: center; gap: 12px; font-size: 14px; color: #3F574D; }
+        #hp-root .dash-bar { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 58px; align-items: center; gap: 12px; font-size: 14px; color: #3F574D; }
         #hp-root .dash-bar div { height: 8px; background: #E3EEE8; border-radius: 99px; overflow: hidden; }
         #hp-root .dash-bar i { display: block; height: 100%; background: #0F9D74; border-radius: 99px; }
         #hp-root .dash-bar i.amb { background: #F5A623; }
         #hp-root .dash-bar em { font-style: normal; font-weight: 800; text-align: right; color: #10241D; }
+        #hp-root .dash-bar em small { font-size: 12px; margin-left: 5px; color: #B91C1C; }
+        #hp-root .dash-bar em small.ok { color: #047857; }
+        #hp-root .dash-bar i.red { background: #DC2626; }
         #hp-root .dash-cta { margin-top: 8px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 14px; border: none; border-radius: 12px; background: #E6F5EE; color: #065F46; font-weight: 800; font-size: 15px; font-family: 'Figtree', sans-serif; cursor: pointer; }
         #hp-root .dash-cta:hover { background: #D5EEE2; }
         #hp-root .dashsec { background: #fff; padding: 88px 0; }
@@ -701,11 +704,11 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
                   <span className="mid">Committees · In progress</span>
                   <span className="no">Clinical audits · Not started</span>
                 </div>
-                <div className="dash-chhead"><b>Chapter progress</b><button type="button" onClick={onQuickCheck}>Find your gaps</button></div>
-                <div className="dash-bar"><span>Care of Patients</span><div><i style={{ width: "78%" }}></i></div><em>78%</em></div>
-                <div className="dash-bar"><span>Management of Medications</span><div><i style={{ width: "66%" }} className="amb"></i></div><em>66%</em></div>
-                <div className="dash-bar"><span>Infection Prevention &amp; Control</span><div><i style={{ width: "61%" }} className="amb"></i></div><em>61%</em></div>
-                <div className="dash-bar"><span>Facility Management &amp; Safety</span><div><i style={{ width: "74%" }}></i></div><em>74%</em></div>
+                <div className="dash-chhead"><b>Chapter heatmap</b><button type="button" onClick={onQuickCheck}>Check my readiness</button></div>
+                <div className="dash-bar"><span>Care of Patients</span><div><i style={{ width: "84%" }}></i></div><em>84%<small className="ok" aria-label="Pass">✓</small></em></div>
+                <div className="dash-bar"><span>Management of Medications</span><div><i style={{ width: "66%" }} className="red"></i></div><em>66%<small className="no" aria-label="Below 80 percent">✗</small></em></div>
+                <div className="dash-bar"><span>Infection Prevention &amp; Control</span><div><i style={{ width: "61%" }} className="red"></i></div><em>61%<small className="no" aria-label="Below 80 percent">✗</small></em></div>
+                <div className="dash-bar"><span>Facility Management &amp; Safety</span><div><i style={{ width: "74%" }} className="amb"></i></div><em>74%<small className="no" aria-label="Below 80 percent">✗</small></em></div>
                 <button type="button" className="dash-cta" onClick={onQuickCheck}><i className="ti ti-clipboard-check" aria-hidden="true"></i> Check my hospital's readiness</button>
               </div>
             </div>
