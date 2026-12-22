@@ -529,6 +529,9 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .check { background: var(--brand-bg); padding: 88px 0; }
         #hp-root .check-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: center; }
         @media(max-width:860px) { #hp-root .check-grid { grid-template-columns: 1fr; gap: 36px; } }
+        #hp-root .dashsec .check-grid { align-items: start; }
+        #hp-root .dashsec .check-grid > div:first-child { padding-top: 28px; }
+        @media(max-width:860px) { #hp-root .dashsec .check-grid > div:first-child { padding-top: 0; } }
         #hp-root .check h2 { font-family: 'Figtree', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--brand-dark); margin: 12px 0 16px; }
         #hp-root .check p { font-size: 17px; line-height: 1.65; color: #3F574D; margin-bottom: 26px; max-width: 48ch; }
         #hp-root .check-card { background: #fff; border: 1px solid #D6E6DD; border-radius: 20px; padding: 26px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 10px; }
