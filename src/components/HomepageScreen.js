@@ -660,11 +660,15 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           #hp-root .how-grid, #hp-root .price-grid, #hp-root .who { grid-template-columns: 1fr; gap: 32px; }
           #hp-root .price-right { border-left: none; border-top: 1px solid rgba(255,255,255,.18); }
         }
-              /* Menu sits beside the logo */
-        #hp-root .nav-right { flex: 1; justify-content: flex-end; }
-        #hp-root .navlinks { flex: 1; margin-left: 28px; }
-        #hp-root .navlinks .btn { margin-left: auto; }
-        @media(max-width:768px) { #hp-root .navlinks { justify-content: flex-end; margin-left: 0; } }
+              /* Header as in the preview: menu in the middle, actions on the right */
+        #hp-root nav { height: 82px; }
+        #hp-root .nav-right { flex: 1; justify-content: flex-end; gap: 14px; }
+        #hp-root .navlinks { flex: 1; justify-content: center; gap: 8px; }
+        #hp-root .navlinks a.nav-link { font-size: 15.5px; font-weight: 400; color: #102F2C; padding: 6px 12px; }
+        #hp-root .nav-actions { display: flex; align-items: center; gap: 18px; }
+        #hp-root .nav-signin { background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 15.5px; font-weight: 700; color: #102F2C; min-height: 44px; }
+        #hp-root .nav-trial { background: #047857; font-size: 15.5px; border-radius: 9px; padding: 12px 20px; }
+        @media(max-width:768px) { #hp-root nav { height: 66px; } #hp-root .navlinks { flex: 0; } #hp-root .nav-trial { display: none; } }
         /* Free check: left column fills the height of the card */
         #hp-root .check .check-grid { align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); }
         #hp-root .check .check-grid > div:first-child { display: flex; flex-direction: column; }
@@ -693,7 +697,10 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
                 <a className="nav-link" href="#how-it-works">How it works</a>
                 <a className="nav-link" href="#about">About</a>
                 <a className="nav-link" href="#pricing">Pricing</a>
-                <button className="btn btn-primary" onClick={()=>goToAuth("login")}>Sign In</button>
+              </div>
+              <div className="nav-actions">
+                <button type="button" className="nav-signin" onClick={()=>goToAuth("login")}>Sign in</button>
+                <button type="button" className="btn btn-primary nav-trial" onClick={()=>goToAuth("signup")}>Start free trial</button>
               </div>
               <button type="button" className="menu-toggle" aria-label="Open menu" aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}>
                 <i className={`ti ${menuOpen?"ti-x":"ti-menu-2"}`} aria-hidden="true"></i>
