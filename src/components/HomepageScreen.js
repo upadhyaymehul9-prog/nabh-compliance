@@ -568,6 +568,12 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .dash-bar em small { font-size: 12px; margin-left: 5px; color: #B91C1C; }
         #hp-root .dash-bar em small.ok { color: #047857; }
         #hp-root .dash-bar i.red { background: #DC2626; }
+        #hp-root .vidcard { display: inline-flex; align-items: center; gap: 16px; margin-top: 28px; padding: 14px 22px 14px 14px; border-radius: 16px; background: #064E3B; color: #fff; text-decoration: none; box-shadow: 0 10px 28px rgba(6,78,59,.22); transition: transform .15s, box-shadow .15s; }
+        #hp-root .vidcard:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(6,78,59,.3); }
+        #hp-root .vidcard-play { width: 52px; height: 52px; border-radius: 50%; background: #F59E0B; color: #1C1204; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+        #hp-root .vidcard-txt { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+        #hp-root .vidcard-txt b { font-family: 'Figtree', sans-serif; font-size: 16px; font-weight: 800; }
+        #hp-root .vidcard-txt small { font-size: 13px; color: #A7F3D0; }
         #hp-root .dash-cta { margin-top: 8px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 14px; border: none; border-radius: 12px; background: #E6F5EE; color: #065F46; font-weight: 800; font-size: 15px; font-family: 'Figtree', sans-serif; cursor: pointer; }
         #hp-root .dash-cta:hover { background: #D5EEE2; }
         #hp-root .dashsec { background: #fff; padding: 88px 0; }
@@ -675,6 +681,10 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             <span className="eyebrow"><i className="ti ti-layout-dashboard" aria-hidden="true"></i> Your dashboard</span>
             <h2>See which pillar is <em className="si">holding you back.</em></h2>
             <p>Assessors look at four things, not one. Your dashboard shows each pillar on its own, so you know what to fix first.</p>
+            <a className="vidcard" href={YOUTUBE_PROMO_URL} target="_blank" rel="noopener noreferrer">
+              <span className="vidcard-play" aria-hidden="true"><i className="ti ti-player-play-filled"></i></span>
+              <span className="vidcard-txt"><b>Watch the product video</b><small>Opens on YouTube</small></span>
+            </a>
           </div>
             <div className="dash">
               <div className="dash-top">
