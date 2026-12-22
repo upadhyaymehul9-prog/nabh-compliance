@@ -660,6 +660,23 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           #hp-root .how-grid, #hp-root .price-grid, #hp-root .who { grid-template-columns: 1fr; gap: 32px; }
           #hp-root .price-right { border-left: none; border-top: 1px solid rgba(255,255,255,.18); }
         }
+              /* Menu sits beside the logo */
+        #hp-root .nav-right { flex: 1; justify-content: flex-end; }
+        #hp-root .navlinks { flex: 1; margin-left: 28px; }
+        #hp-root .navlinks .btn { margin-left: auto; }
+        @media(max-width:768px) { #hp-root .navlinks { justify-content: flex-end; margin-left: 0; } }
+        /* Free check: left column fills the height of the card */
+        #hp-root .check .check-grid { align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); }
+        #hp-root .check .check-grid > div:first-child { display: flex; flex-direction: column; }
+        #hp-root .check .check-card { margin: 0; display: flex; flex-direction: column; }
+        #hp-root .check .check-gap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        #hp-root .check-cap { margin-top: 26px; font-size: 14px; font-weight: 700; color: #102F2C; }
+        #hp-root .check-topics { flex: 1; list-style: none; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 10px; margin: 12px 0 18px; }
+        #hp-root .check-topics li { display: flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid #DCE9E3; border-radius: 10px; background: #F5FAF8; font-size: 14.5px; color: #1E293B; }
+        #hp-root .check-topics i { color: #047857; font-size: 18px; flex-shrink: 0; }
+        #hp-root .check .check-grid .btn { justify-content: center; }
+        @media(max-width:860px) { #hp-root .check .check-grid { grid-template-columns: 1fr; } }
+        @media(max-width:480px) { #hp-root .check-topics { grid-template-columns: 1fr; } }
       `}</style>
 
       {/* NAV */}
@@ -914,6 +931,19 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             <span className="eyebrow"><i className="ti ti-clipboard-check" aria-hidden="true"></i> Free readiness check</span>
             <h2>Ten questions. <em className="si">Your top three gaps.</em></h2>
             <p>Answer in three minutes. You do not need to sign up to see your result, and your answers stay in your browser.</p>
+            <div className="check-cap">The ten areas we ask about</div>
+            <ul className="check-topics">
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> Patient hand-over</li>
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> Patient identification</li>
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> High-risk medicines</li>
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> Informed consent</li>
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> Hand hygiene checks</li>
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> Incident reporting</li>
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> CPR training</li>
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> Fire and evacuation</li>
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> Licence list</li>
+              <li><i className="ti ti-circle-check" aria-hidden="true"></i> Medical record review</li>
+            </ul>
             <button className="btn btn-accent btn-lg" onClick={onQuickCheck}>
               <i className="ti ti-clipboard-check" aria-hidden="true"></i> Start the 3-minute check
             </button>
