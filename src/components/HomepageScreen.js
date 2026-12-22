@@ -6,8 +6,28 @@ const YOUTUBE_PROMO_URL = `https://www.youtube.com/watch?v=${YOUTUBE_PROMO_ID}`;
 const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/dr-mehul-upadhyay-039a07197";
 const COMPANY_LINKEDIN_URL = "https://www.linkedin.com/company/135244094/";
 
+const CONTACT_EMAIL = "care@accredready.in";
+
 export default function HomepageScreen({ onLogin, onQuickCheck }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [contactSubject, setContactSubject] = useState(null); // null = contact box closed
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const openContact = (e, subject = "") => {
+    e.preventDefault();
+    setEmailCopied(false);
+    setContactSubject(subject);
+  };
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setEmailCopied(true)).catch(() => {});
+  };
+
+  useEffect(() => {
+    if (contactSubject === null) return;
+    const onKey = e => { if (e.key === "Escape") setContactSubject(null); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [contactSubject]);
   const [authCardMode, setAuthCardMode] = useState("signup");
   const [showHeroFilm, setShowHeroFilm] = useState(false);
 
@@ -681,6 +701,13 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .check .check-grid .btn { justify-content: center; }
         @media(max-width:860px) { #hp-root .check .check-grid { grid-template-columns: 1fr; } }
         @media(max-width:480px) { #hp-root .check-topics { grid-template-columns: 1fr; } }
+        #hp-root .contact-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(6,30,24,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        #hp-root .contact-box { position: relative; width: 100%; max-width: 380px; background: #fff; border-radius: 16px; padding: 28px 24px 24px; text-align: center; color: #0F2A22; }
+        #hp-root .contact-box h3 { margin: 0 0 8px; font-size: 1.25rem; color: #0F2A22; }
+        #hp-root .contact-box .contact-email { margin: 0 0 18px; font-weight: 700; color: #047857; user-select: all; word-break: break-all; }
+        #hp-root .contact-box .contact-btn { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; padding: 12px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; border: 1px solid #047857; background: #047857; color: #fff; }
+        #hp-root .contact-box .contact-btn.outline { background: #fff; color: #047857; }
+        #hp-root .contact-box .contact-close { position: absolute; top: 8px; right: 12px; border: 0; background: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #4B6259; }
       `}</style>
 
       {/* NAV */}
@@ -882,7 +909,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
             <div className="fcard">
               <div className="ic" aria-hidden="true"><i className="ti ti-file-text"></i></div>
               <h3>Policy, SOP &amp; record documents</h3>
-              <p>Download ready-to-use documents personalised with your hospital's name. Need a Policy, SOP, Manual, or Record document customised further for your hospital? <a href="mailto:care@accredready.in?subject=Customised%20Policy%2FSOP%2FRecord%20documents" style={{color:"#2563EB", textDecoration:"underline"}}>Contact us</a>.</p>
+              <p>Download ready-to-use documents personalised with your hospital's name. Need a Policy, SOP, Manual, or Record document customised further for your hospital? <a href="mailto:care@accredready.in?subject=Customised%20Policy%2FSOP%2FRecord%20documents" onClick={e => openContact(e, "Customised Policy/SOP/Record documents")} style={{color:"#2563EB", textDecoration:"underline"}}>Contact us</a>.</p>
             </div>
             <div className="fcard">
               <div className="ic" aria-hidden="true"><i className="ti ti-calendar-check"></i></div>
@@ -1054,7 +1081,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
           <div className="price-right">
             <div className="price-amt">₹499<small> / month</small></div>
             <button className="btn btn-mint btn-lg" onClick={()=>goToAuth("signup")}>Start 14-day free trial</button>
-            <a href="mailto:care@accredready.in">Contact the team</a>
+            <a href="mailto:care@accredready.in" onClick={openContact}>Contact the team</a>
           </div>
         </div>
       </section>
@@ -1084,12 +1111,25 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         </div>
       </section>
 
+      {contactSubject !== null && (
+        <div className="contact-overlay" onClick={() => setContactSubject(null)}>
+          <div className="contact-box" role="dialog" aria-modal="true" aria-label="Contact us" onClick={e => e.stopPropagation()}>
+            <button type="button" className="contact-close" aria-label="Close" onClick={() => setContactSubject(null)}>×</button>
+            <h3>Contact us</h3>
+            <p className="contact-email">{CONTACT_EMAIL}</p>
+            <button type="button" className="contact-btn" onClick={copyEmail}>{emailCopied ? "Copied ✓" : "Copy email address"}</button>
+            <a className="contact-btn outline" target="_blank" rel="noopener noreferrer"
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${encodeURIComponent(contactSubject)}`}>Open in Gmail</a>
+          </div>
+        </div>
+      )}
+
       <footer>
         <div className="wrap">
           <span>© 2026 AccredReady — NABH Compliance Platform · MK Tech</span>
           <div className="footer-links">
             <a href={COMPANY_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="mailto:care@accredready.in">Contact</a>
+            <a href="mailto:care@accredready.in" onClick={openContact}>Contact</a>
             <a href="/terms.html">Terms</a>
             <a href="/privacy.html">Privacy</a>
           </div>
