@@ -532,6 +532,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .hero-fine { margin-top: 18px; font-size: 14px; color: #B7D6CA; }
         /* Hero: three short points fill the space under the buttons */
         #hp-root .hero-copy { display: flex; flex-direction: column; align-self: stretch; }
+        #hp-root .hero-copy > .hero-badge { align-self: flex-start; }
         #hp-root .hero-points { list-style: none; margin: auto 0 0; padding: 32px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
         #hp-root .hero-point { display: flex; flex-direction: column; gap: 10px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 22px 18px; backdrop-filter: blur(4px); }
         #hp-root .hero-point i { width: 44px; height: 44px; border-radius: 12px; background: rgba(110,231,183,.14); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #6EE7B7; line-height: 1; flex-shrink: 0; }
