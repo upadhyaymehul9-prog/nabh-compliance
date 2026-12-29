@@ -14123,7 +14123,7 @@ export default function App() {
       <div style={{maxWidth:1200,margin:"0 auto",padding:"16px"}}>
         {screen==="dashboard"&&!isPaid&&<StartHere programme="hco" hospitalId={context?.hospitalId} hospitalName={context?.hospitalName} T={T} ConsentModal={DocumentConsentModal} consentVersion={DOCUMENT_CONSENT_VERSION} onNavPricing={()=>setScreen('pricing')}/>}
         {screen==="dashboard"&&<WeeklyPlan programme="hco_full" hospitalId={context?.hospitalId} assessmentId={context?.assessmentId} userId={context?.userId} T={T} refreshKey={oes.filter(o=>o.score).length} onOpenScoring={()=>navigate({screen:"scoring"})}/>}
-        {screen==="dashboard"&&<FirstTen programme="hco" hospitalId={context?.hospitalId} assessmentId={context?.assessmentId} T={T} onScored={()=>loadData(context)} onSeeAll={()=>navigate({screen:"scoring"})}/>}
+        {screen==="dashboard"&&<FirstTen programme="hco" hospitalId={context?.hospitalId} assessmentId={context?.assessmentId} T={T} onScored={()=>loadData(context)} onSeeAll={()=>navigate({screen:"scoring"})} onFixGaps={()=>navigate({screen:"gaps"})}/>}
         {screen==="dashboard"&&<Dashboard decision={decision} gaps={gaps} onNav={id=>navigate({screen:id})} onExportPDF={generatePDF} pdfLoading={pdfLoading}/>}
         {screen==="scoring"&&<ScoringScreen assessmentId={context?.assessmentId} oes={oes} standards={standards} onRefresh={()=>loadData(context)} hospitalName={context?.hospitalName} hospitalId={context?.hospitalId} onNavPricing={()=>setScreen('pricing')}/>}
         {screen==="gaps"&&<GapFixScreen assessmentId={context?.assessmentId} gaps={gaps} onRefresh={()=>loadData(context)} onDownloadReport={generatePDF} pdfLoading={pdfLoading}/>}
