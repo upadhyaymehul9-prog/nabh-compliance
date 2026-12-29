@@ -3693,6 +3693,13 @@ function GapFixScreen({ assessmentId, gaps, onRefresh, onDownloadReport, pdfLoad
       g.oe_id?.toLowerCase().includes(search.toLowerCase())||
       g.text?.toLowerCase().includes(search.toLowerCase());
     return matchesSev&&matchesSearch;
+  }).slice().sort((a,b)=>{
+    // Display order only: Critical first, then High, Medium, Low; then lowest score; then code.
+    const rank={CRITICAL:0,HIGH:1,MEDIUM:2,LOW:3};
+    const ra=rank[a.severity]??4, rb=rank[b.severity]??4;
+    if(ra!==rb) return ra-rb;
+    if((a.score||0)!==(b.score||0)) return (a.score||0)-(b.score||0);
+    return String(a.oe_id).localeCompare(String(b.oe_id),undefined,{numeric:true});
   });
 
   const submitCapa=async(oeId)=>{

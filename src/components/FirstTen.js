@@ -229,8 +229,12 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
 
   if (finished) {
     const inPlace = items.filter(i => scores[i.code] >= 4).length;
-    const weakest = items.filter(i => scores[i.code] <= 2)
-      .sort((a, b) => scores[a.code] - scores[b.code]).slice(0, 3);
+    // HCO: up to 3 items scored below 4, lowest first (ties keep the list order).
+    // SHCO: items scored 1 or 2, as before.
+    const weakest = items.filter(i => isHco ? scores[i.code] < 4 : scores[i.code] <= 2)
+      .map((i, n) => ({ i, n }))
+      .sort((a, b) => (scores[a.i.code] - scores[b.i.code]) || (a.n - b.n))
+      .map(x => x.i).slice(0, 3);
     return (
       <div style={box} role="status">
         <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.5, color: T.green, marginBottom: 6 }}>{title}: RESULT</div>
