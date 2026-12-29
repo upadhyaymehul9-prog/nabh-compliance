@@ -2,7 +2,8 @@
 // HCO Full: "Your first 20", a fixed list Mk picked (Dec 29 2026), in two parts of 10.
 //   Part 1 is the old first 10 (one Core item per chapter), so earlier scores still count.
 //   Part 2 is 10 patient safety Core items an assessor checks first on a round.
-//   Hidden once the hospital has 10 or more scores outside these 20, or after it is closed.
+//   Hidden once the hospital has 10 or more scores outside these 20, or after Hide this.
+//   The result card stays when Score the full list or Fix gaps is pressed.
 // SHCO Full: "Your first 10", one Core item from each chapter, as before.
 // Items are scored right here on the dashboard, then a short result card shows.
 import React, { useEffect, useState } from "react";
@@ -265,9 +266,9 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
           </div>
         )}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <button onClick={() => { close(); if (onSeeAll) onSeeAll(); }} style={mainBtn}>Score the full list →</button>
+          <button onClick={() => { if (!isHco) close(); if (onSeeAll) onSeeAll(); }} style={mainBtn}>Score the full list →</button>
           {isHco && onFixGaps && (
-            <button onClick={() => { close(); onFixGaps(); }}
+            <button onClick={() => onFixGaps()}
               style={{ ...quietBtn, color: T.text, fontWeight: 700 }}>Fix gaps</button>
           )}
           <button onClick={close} style={quietBtn}>Hide this</button>

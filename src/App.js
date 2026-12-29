@@ -3101,8 +3101,18 @@ function ChapterHeatmap({ breakdown }) {
   );
 }
 
+// Order for showing HCO gaps: Critical first, then High, Medium, Low; then lowest score; then code.
+// Used by the dashboard's Top 5 and the Fix gaps list, so both read the same way.
+function gapOrder(a,b){
+  const rank={CRITICAL:0,HIGH:1,MEDIUM:2,LOW:3};
+  const ra=rank[a.severity]??4, rb=rank[b.severity]??4;
+  if(ra!==rb) return ra-rb;
+  if((a.score||0)!==(b.score||0)) return (a.score||0)-(b.score||0);
+  return String(a.oe_id).localeCompare(String(b.oe_id),undefined,{numeric:true});
+}
+
 function Dashboard({ decision, gaps, onNav, onExportPDF, pdfLoading }) {
-  const top5=[...(gaps||[])].sort((a,b)=>b.priority_score-a.priority_score).slice(0,5);
+  const top5=[...(gaps||[])].sort(gapOrder).slice(0,5);
 
   // Build pillar status from decision object
   const oePct = decision.overall_pct||0;
@@ -3693,14 +3703,7 @@ function GapFixScreen({ assessmentId, gaps, onRefresh, onDownloadReport, pdfLoad
       g.oe_id?.toLowerCase().includes(search.toLowerCase())||
       g.text?.toLowerCase().includes(search.toLowerCase());
     return matchesSev&&matchesSearch;
-  }).slice().sort((a,b)=>{
-    // Display order only: Critical first, then High, Medium, Low; then lowest score; then code.
-    const rank={CRITICAL:0,HIGH:1,MEDIUM:2,LOW:3};
-    const ra=rank[a.severity]??4, rb=rank[b.severity]??4;
-    if(ra!==rb) return ra-rb;
-    if((a.score||0)!==(b.score||0)) return (a.score||0)-(b.score||0);
-    return String(a.oe_id).localeCompare(String(b.oe_id),undefined,{numeric:true});
-  });
+  }).slice().sort(gapOrder); // display order only
 
   const submitCapa=async(oeId)=>{
     const fc=capaForm[oeId];
