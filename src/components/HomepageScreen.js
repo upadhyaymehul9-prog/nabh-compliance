@@ -530,6 +530,18 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         #hp-root .btn-accent:hover { background: #FBBF24; }
         #hp-root .hero h1 { max-width: 14ch; }
         #hp-root .hero-fine { margin-top: 18px; font-size: 14px; color: #B7D6CA; }
+        /* Hero: three short points fill the space under the buttons */
+        #hp-root .hero-copy { display: flex; flex-direction: column; align-self: stretch; }
+        #hp-root .hero-points { list-style: none; margin: auto 0 0; padding: 32px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        #hp-root .hero-point { display: flex; flex-direction: column; gap: 10px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 22px 18px; backdrop-filter: blur(4px); }
+        #hp-root .hero-point i { width: 44px; height: 44px; border-radius: 12px; background: rgba(110,231,183,.14); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #6EE7B7; line-height: 1; flex-shrink: 0; }
+        #hp-root .hero-point span { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; color: #fff; line-height: 1.35; }
+        @media(max-width:960px) { #hp-root .hero-points { padding-top: 28px; } }
+        @media(max-width:560px) {
+          #hp-root .hero-points { grid-template-columns: 1fr; gap: 10px; }
+          #hp-root .hero-point { flex-direction: row; align-items: center; gap: 12px; padding: 14px 16px; }
+          #hp-root .hero-point i { width: 38px; height: 38px; font-size: 21px; }
+        }
         #hp-root .dash { background: #fff; color: var(--text); border: 1px solid #D6E6DD; border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.28); overflow: hidden; }
         #hp-root .dash-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 20px; border-bottom: 1px solid #E3EEE8; background: #F8FBF9; font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 15px; }
         #hp-root .dash-tag { font-size: 12px; font-weight: 700; color: #4B6259; background: #E9F3EE; padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
@@ -764,7 +776,7 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
         )}
         <div className="hero-bg-shade" aria-hidden="true"></div>
         <div className="hero-inner">
-          <div>
+          <div className="hero-copy">
             <div className="hero-badge">
               <span className="live-dot" aria-hidden="true"></span>
               For Indian hospital quality teams
@@ -783,6 +795,11 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
               </button>
             </div>
             <p className="hero-fine">3-minute check · No sign-up needed · ₹499/month after the trial</p>
+            <ul className="hero-points">
+              <li className="hero-point"><i className="ti ti-checklist" aria-hidden="true"></i><span>Score each item</span></li>
+              <li className="hero-point"><i className="ti ti-tools" aria-hidden="true"></i><span>Fix gaps with CAPA</span></li>
+              <li className="hero-point"><i className="ti ti-file-text" aria-hidden="true"></i><span>Keep evidence in one place</span></li>
+            </ul>
           </div>
 
           <div className="hero-side">
