@@ -139,6 +139,18 @@
   </div>
 </div>
 
+    <!-- AccredReady tool box (funnel fix, Dec 2026) -->
+    <aside aria-label="Try AccredReady" style="max-width:48rem;margin:0 auto 32px;padding:0 20px;box-sizing:border-box">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;padding:20px 22px;border-radius:12px;background:#EBF4F0;border:1px solid rgba(14,138,95,.25);text-align:left">
+        <div style="flex:1 1 280px;min-width:0">
+          <p style="margin:0 0 6px;font-weight:700;font-size:1.05rem;color:#0B1B2B;line-height:1.35">Check your infection control readiness</p>
+          <p style="margin:0 0 4px;font-size:.95rem;color:#334155;line-height:1.5">Score the infection control items for your hospital and see the gaps before the assessor does.</p>
+          <p style="margin:0;font-size:.85rem;color:#475569">Free 14-day trial. No card needed.</p>
+        </div>
+        <a href="https://accredready.in/?start=hco_full#signup" data-cta="toolbox" style="flex:0 0 auto;display:inline-block;padding:12px 20px;border-radius:10px;background:#0E8A5F;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap">Start free check &rarr;</a>
+      </div>
+    </aside>
+
 <div class="content">
   <div class="toc">
     <div class="toc-title">📖 In This Article</div>
@@ -497,5 +509,6 @@
   </div>
 </footer>
 
+<script>document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="#signup"]'):null;if(!a||typeof gtag!=='function')return;gtag('event','start_trial_click',{cta:a.getAttribute('data-cta')||'button',page_path:location.pathname});});</script>
 </body>
 </html>

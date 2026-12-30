@@ -10251,7 +10251,17 @@ export default function App() {
 
   const handleReady=(ctx)=>{
     setContext(ctx);
-    if(ctx?.isNew) countQuickCheckSignup();
+    if(ctx?.isNew){
+      countQuickCheckSignup();
+      // Google Analytics: count a finished sign-up (email or Google).
+      try{ if(typeof window.gtag==="function") window.gtag("event","sign_up",{method:"accredready"}); }catch(e){}
+    }
+    // Visitors who came from a guide-page tool box land in that programme.
+    if(!ctx?.lastProgramme){
+      let start=null;
+      try{ start=localStorage.getItem("ar_start_programme"); localStorage.removeItem("ar_start_programme"); }catch(e){}
+      if(start&&SAVED_PROGRAMME_KEYS.includes(start)){ handleProgrammeSelect(start,ctx); return; }
+    }
     // Returning users go straight to the programme they used last time.
     // "Switch" in the header and "Switch module" in the menu still open the picker.
     if(!ctx?.isNew&&ctx?.lastProgramme&&SAVED_PROGRAMME_KEYS.includes(ctx.lastProgramme)){

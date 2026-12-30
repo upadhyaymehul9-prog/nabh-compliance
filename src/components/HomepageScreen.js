@@ -64,6 +64,12 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
   // so a visitor lands directly on the embedded sign-up card instead of
   // just the bare homepage.
   useEffect(() => {
+    // Tool boxes on the guide pages link to /?start=hco_full#signup.
+    // Remember the programme so the app opens it right after setup.
+    try {
+      const start = new URLSearchParams(window.location.search).get('start');
+      if (start && /^[a-z_]{3,20}$/.test(start)) localStorage.setItem('ar_start_programme', start);
+    } catch (e) { /* storage blocked: sign-up still works, user picks the programme */ }
     if (window.location.hash === '#signup' || window.location.hash === '#login') {
       const mode = window.location.hash === '#login' ? 'login' : 'signup';
       const t = setTimeout(() => {
