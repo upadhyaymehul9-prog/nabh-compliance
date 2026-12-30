@@ -1,6 +1,16 @@
 import { useState, useEffect } from "react";
 import AuthForm from "./AuthForm";
 
+// Read the address once, when the app first loads. App.js resets the address
+// for its back-button handling before this screen mounts, which would lose
+// ?start= (tool boxes on guide pages) and #signup (Start free trial links).
+let initialHash = '';
+try {
+  initialHash = window.location.hash;
+  const start = new URLSearchParams(window.location.search).get('start');
+  if (start && /^[a-z_]{3,20}$/.test(start)) localStorage.setItem('ar_start_programme', start);
+} catch (e) { /* storage blocked: sign-up still works, user picks the programme */ }
+
 const YOUTUBE_PROMO_ID = "dce5A6swkhY";
 const YOUTUBE_PROMO_URL = `https://www.youtube.com/watch?v=${YOUTUBE_PROMO_ID}`;
 const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/dr-mehul-upadhyay-039a07197";
@@ -64,14 +74,11 @@ export default function HomepageScreen({ onLogin, onQuickCheck }) {
   // so a visitor lands directly on the embedded sign-up card instead of
   // just the bare homepage.
   useEffect(() => {
-    // Tool boxes on the guide pages link to /?start=hco_full#signup.
-    // Remember the programme so the app opens it right after setup.
-    try {
-      const start = new URLSearchParams(window.location.search).get('start');
-      if (start && /^[a-z_]{3,20}$/.test(start)) localStorage.setItem('ar_start_programme', start);
-    } catch (e) { /* storage blocked: sign-up still works, user picks the programme */ }
-    if (window.location.hash === '#signup' || window.location.hash === '#login') {
-      const mode = window.location.hash === '#login' ? 'login' : 'signup';
+    // Use the hash from first load once (see initialHash above), then forget it.
+    const hash = window.location.hash || initialHash;
+    initialHash = '';
+    if (hash === '#signup' || hash === '#login') {
+      const mode = hash === '#login' ? 'login' : 'signup';
       const t = setTimeout(() => {
         goToAuth(mode);
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
