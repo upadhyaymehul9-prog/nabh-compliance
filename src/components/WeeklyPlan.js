@@ -121,7 +121,8 @@ async function loadItems(programme, hospitalId, assessmentId, elcOeList) {
 }
 
 const snoozeKey = (p, h) => `ar_target_snooze_${p}_${h}`;
-const firstTenClosedKey = (p, h) => `ar_first10_closed_${p}_${h}`;
+// Same keys FirstTen writes. HCO Full moved to "Your first 20" with its own key (Dec 29 2026).
+const firstTenClosedKey = (p, h) => p === "hco" ? `ar_first20_closed_hco_${h}` : `ar_first10_closed_${p}_${h}`;
 const readLS = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
 const writeLS = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
 
