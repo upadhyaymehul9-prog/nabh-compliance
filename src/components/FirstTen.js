@@ -78,6 +78,11 @@ const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensiti
 const doneKey = (programme, hospitalId) => programme === "hco"
   ? `ar_first20_closed_hco_${hospitalId}`
   : `ar_first10_closed_${programme}_${hospitalId}`;
+// Score button colours. Not picked: the button's own colour for text and a solid border,
+// on a light tint, so it is easy to see on the dark screen. Picked: filled, white text.
+const scoreBtnColors = (on, c) => on
+  ? { background: c, border: `1px solid ${c}`, color: "#fff" }
+  : { background: `${c}1f`, border: `1px solid ${c}`, color: c };
 const track = (name) => { try { if (window.gtag) window.gtag("event", name); } catch (_) {} };
 
 // Puts the HCO rows in the order of HCO_FIRST_20, dropping any code not found.
@@ -361,7 +366,7 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
               return (
                 <button key={v} disabled={!!saving[it.code]} onClick={() => score(it.code, v)}
                   style={{ padding: "5px 10px", borderRadius: 7, fontSize: 12.5, fontWeight: 700, cursor: "pointer",
-                    background: on ? `${c}30` : T.panel2, border: `1px solid ${on ? c : `${c}40`}`, color: on ? c : T.muted }}>
+                    ...scoreBtnColors(on, c) }}>
                   {label}
                 </button>
               );
@@ -372,7 +377,7 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
               return (
                 <button key={v} disabled={!!saving[it.code]} onClick={() => score(it.code, v)}
                   style={{ padding: "5px 10px", borderRadius: 7, fontSize: 12.5, fontWeight: 700, cursor: "pointer",
-                    background: on ? `${c}30` : T.panel2, border: `1px solid ${on ? c : `${c}40`}`, color: on ? c : T.muted }}>
+                    ...scoreBtnColors(on, c) }}>
                   {v} – {labels[v]}
                 </button>
               );
