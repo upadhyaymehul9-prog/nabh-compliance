@@ -223,9 +223,11 @@ export default function WeeklyPlan({ programme, hospitalId, assessmentId, userId
   const weekGoalMet = doneThisWeek >= weekGoal;
   const dateText = target ? new Date(`${target}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
 
-  // New HCO/SHCO users see the "Your first 10" box; don't show a second list of 10 next to it.
-  const firstTenShowing = (programme === "hco_full" || programme === "shco_full")
-    && scoredTotal < 10 && readLS(firstTenClosedKey(programme === "hco_full" ? "hco" : "shco", hospitalId)) !== "1";
+  // New users see the "Your first 10" box; don't show a second list of 10 next to it.
+  // Entry Level keeps its own key per programme (shco_elc, hco_elc), the same one FirstTen uses.
+  const firstTenKey = programme === "hco_full" ? "hco" : programme === "shco_full" ? "shco" : programme;
+  const firstTenShowing = ["hco_full", "shco_full", "shco_elc", "hco_elc"].includes(programme)
+    && scoredTotal < 10 && readLS(firstTenClosedKey(firstTenKey, hospitalId)) !== "1";
   const showWeek = !countdownOnly && data && week.length > 0 && !firstTenShowing;
 
   let countdownLine = null;

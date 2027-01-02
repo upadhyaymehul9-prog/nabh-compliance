@@ -5,6 +5,9 @@
 //   Hidden once the hospital has 10 or more scores outside these 20, or after Hide this.
 //   The result card stays when Score the full list or Fix gaps is pressed.
 // SHCO Full: "Your first 10", one Core item from each chapter, as before.
+// SHCO and HCO Entry Level: "Your first 10", a fixed list Mk picked (Jan 2 2027), one per
+//   chapter, the same 10 for both. Marked Met / Partial / Not Met like the Score OEs screen,
+//   and saved through that programme's own save function (onSaveElc), so both stay in step.
 // Items are scored right here on the dashboard, then a short result card shows.
 import React, { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
@@ -37,6 +40,38 @@ export const HCO_FIRST_20 = [
   "MOM.3.g", "HRM.5.e", "HRM.11.d", "PRE.4.a", "FMS.7.a",
 ];
 const PART = 10;
+
+// Entry Level first 10 (SHCO and HCO), in Mk's order. Codes as in HCO_ELC_OE_LIST.
+export const ELC_FIRST_10 = [
+  "AAC2b", "COP2c", "MOM2c", "PRE1a", "IPC1b",
+  "PSQ1b", "ROM1b", "FMS4a", "HRM5b", "IMS2c",
+];
+const ELC_PROGRAMMES = { shco_elc: "SHCO_ELC", hco_elc: "HCO_ELC" };
+// Same labels and order as the Entry Level Score OEs screen.
+const ELC_BUTTONS = [
+  { v: "met", label: "✓ Met" },
+  { v: "partial", label: "~ Partial" },
+  { v: "not_met", label: "✗ Not Met" },
+];
+const ELC_RANK = { not_met: 1, partial: 2, met: 3 };
+
+// Which group a score falls in: "in" place, "part"ly, or "not" yet.
+// Full programmes score 1-5; Entry Level marks met / partial / not_met.
+function bucket(v) {
+  if (!v) return null;
+  if (v === "met") return "in";
+  if (v === "partial") return "part";
+  if (v === "not_met") return "not";
+  return v >= 4 ? "in" : v >= 2 ? "part" : "not";
+}
+
+// Puts the Entry Level rows in the order of ELC_FIRST_10, dropping any code not found.
+export function orderElcTen(list) {
+  const byCode = {};
+  (list || []).forEach(o => { byCode[o.code] = o; });
+  return ELC_FIRST_10.map(c => byCode[c]).filter(Boolean)
+    .map(o => ({ code: o.code, chapter: o.chapter, text: o.text }));
+}
 
 const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 // HCO uses a new key, so someone who closed the old first 10 sees part 2 once.
@@ -73,7 +108,7 @@ function pickTen(rows) {
   return Object.values(byChapter).sort((a, b) => natural(a.chapter, b.chapter)).slice(0, 10);
 }
 
-export default function FirstTen({ programme, hospitalId, assessmentId, T, onScored, onSeeAll, onFixGaps }) {
+export default function FirstTen({ programme, hospitalId, assessmentId, T, onScored, onSeeAll, onFixGaps, elcOeList, onSaveElc }) {
   const [items, setItems] = useState([]);
   const [scores, setScores] = useState({});
   const [saving, setSaving] = useState({});
@@ -93,7 +128,14 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
         let rows = [];
         let scoreRows = [];
         let total = 0;
-        if (programme === "hco") {
+        if (ELC_PROGRAMMES[programme]) {
+          rows = orderElcTen(elcOeList);
+          const { data: sData, error: sErr } = await supabase.from("elc_scores")
+            .select("oe_code, status").eq("hospital_id", hospitalId).eq("programme", ELC_PROGRAMMES[programme]);
+          if (sErr) throw sErr;
+          scoreRows = (sData || []).map(s => ({ code: s.oe_code, score: s.status }));
+          total = scoreRows.filter(s => s.score).length;
+        } else if (programme === "hco") {
           const { data: oeData } = await supabase.from("objective_elements")
             .select("id, chapter_id, text").in("id", HCO_FIRST_20);
           rows = (oeData || []).map(o => ({ code: o.id, chapter: o.chapter_id, text: o.text }));
@@ -124,7 +166,7 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
           setLoading(false);
           return;
         }
-        const ten = pickTen(rows);
+        const ten = ELC_PROGRAMMES[programme] ? rows : pickTen(rows);
         const tenScored = ten.filter(i => map[i.code]).length;
         // Already past the starter: they scored 10+ items elsewhere, without finishing these 10.
         if (total >= 10 && tenScored < ten.length) { setHidden(true); setLoading(false); return; }
@@ -136,11 +178,12 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
       }
     })();
     return () => { cancelled = true; };
-  }, [programme, hospitalId, assessmentId]);
+  }, [programme, hospitalId, assessmentId, elcOeList]);
 
   if (hidden || loading || items.length === 0) return null;
 
   const isHco = programme === "hco";
+  const isElc = !!ELC_PROGRAMMES[programme];
   const labels = LABELS[programme] || LABELS.hco;
   const total = items.length;
   const scoredCount = items.filter(i => scores[i.code]).length;
@@ -153,7 +196,12 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
     setError("");
     setSaving(p => ({ ...p, [code]: true }));
     let err;
-    if (programme === "hco") {
+    if (isElc) {
+      // The programme's own save function updates its scores and the database.
+      let ok = false;
+      try { ok = onSaveElc ? await onSaveElc(code, value) : false; } catch (_) { ok = false; }
+      if (!ok) err = true;
+    } else if (programme === "hco") {
       ({ error: err } = await supabase.from("scores").upsert(
         { assessment_id: assessmentId, oe_id: code, score: value, updated_at: new Date().toISOString() },
         { onConflict: "assessment_id,oe_id" }));
@@ -188,9 +236,9 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
   const title = isHco ? "YOUR FIRST 20" : "YOUR FIRST 10";
 
   const counts = (list) => [
-    ["In place", list.filter(i => scores[i.code] >= 4).length, T.green],
-    ["Partly", list.filter(i => scores[i.code] === 2 || scores[i.code] === 3).length, T.orange],
-    ["Not yet", list.filter(i => scores[i.code] === 1).length, T.red],
+    ["In place", list.filter(i => bucket(scores[i.code]) === "in").length, T.green],
+    ["Partly", list.filter(i => bucket(scores[i.code]) === "part").length, T.orange],
+    ["Not yet", list.filter(i => bucket(scores[i.code]) === "not").length, T.red],
   ];
   const countRow = (list) => (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
@@ -229,12 +277,14 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
   }
 
   if (finished) {
-    const inPlace = items.filter(i => scores[i.code] >= 4).length;
+    const inPlace = items.filter(i => bucket(scores[i.code]) === "in").length;
     // HCO: up to 3 items scored below 4, lowest first (ties keep the list order).
+    // Entry Level: up to 3 items not Met, Not Met first (ties keep the list order).
     // SHCO: items scored 1 or 2, as before.
-    const weakest = items.filter(i => isHco ? scores[i.code] < 4 : scores[i.code] <= 2)
+    const rank = (c) => isElc ? ELC_RANK[scores[c]] : scores[c];
+    const weakest = items.filter(i => isHco || isElc ? bucket(scores[i.code]) !== "in" : scores[i.code] <= 2)
       .map((i, n) => ({ i, n }))
-      .sort((a, b) => (scores[a.i.code] - scores[b.i.code]) || (a.n - b.n))
+      .sort((a, b) => (rank(a.i.code) - rank(b.i.code)) || (a.n - b.n))
       .map(x => x.i).slice(0, 3);
     return (
       <div style={box} role="status">
@@ -243,7 +293,7 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
           {inPlace} of {total} key items are in place.
         </div>
         {countRow(items)}
-        {isHco ? (
+        {isHco || isElc ? (
           weakest.length > 0 ? (
             <div style={{ fontSize: 13, color: T.text, lineHeight: 1.6, marginBottom: 12 }}>
               <div style={{ fontWeight: 700, marginBottom: 4 }}>Start with these:</div>
@@ -255,7 +305,7 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
             </div>
           ) : (
             <div style={{ fontSize: 13, color: T.text, lineHeight: 1.6, marginBottom: 12 }}>
-              No big gaps in these 20. Score the full list to see the whole picture.
+              No big gaps in these {total}. Score the full list to see the whole picture.
             </div>
           )
         ) : (
@@ -291,7 +341,9 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
         <div style={{ fontSize: 12, fontWeight: 700, color: T.muted }}>{scoredCount} of {total} done</div>
       </div>
       <div style={{ fontSize: 15, fontWeight: 700, color: T.text, marginBottom: 4, lineHeight: 1.5 }}>{heading}</div>
-      <div style={{ fontSize: 12.5, color: T.muted, marginBottom: 12 }}>Takes about 5 minutes. 1 means not in place, 5 means fully in place.</div>
+      <div style={{ fontSize: 12.5, color: T.muted, marginBottom: 12 }}>
+        {isElc ? "Takes about 5 minutes. Mark each one Met, Partial or Not Met." : "Takes about 5 minutes. 1 means not in place, 5 means fully in place."}
+      </div>
       <div style={{ height: 6, borderRadius: 6, background: T.panel2, marginBottom: 14, overflow: "hidden" }}>
         <div style={{ height: "100%", width: `${(scoredCount / total) * 100}%`, background: T.green, transition: "width .2s" }} />
       </div>
@@ -302,7 +354,19 @@ export default function FirstTen({ programme, hospitalId, assessmentId, T, onSco
           </div>
           <div style={{ fontSize: 13, color: T.text, lineHeight: 1.5, marginBottom: 8 }}>{it.text}</div>
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            {[1, 2, 3, 4, 5].map(v => {
+            {isElc && ELC_BUTTONS.map(({ v, label }) => {
+              const on = scores[it.code] === v;
+              const b = bucket(v);
+              const c = b === "in" ? T.green : b === "part" ? T.orange : T.red;
+              return (
+                <button key={v} disabled={!!saving[it.code]} onClick={() => score(it.code, v)}
+                  style={{ padding: "5px 10px", borderRadius: 7, fontSize: 12.5, fontWeight: 700, cursor: "pointer",
+                    background: on ? `${c}30` : T.panel2, border: `1px solid ${on ? c : `${c}40`}`, color: on ? c : T.muted }}>
+                  {label}
+                </button>
+              );
+            })}
+            {!isElc && [1, 2, 3, 4, 5].map(v => {
               const on = scores[it.code] === v;
               const c = v <= 1 ? T.red : v <= 3 ? T.orange : T.green;
               return (

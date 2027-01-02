@@ -10875,6 +10875,7 @@ export default function App() {
     );
     if(error) setShcoElcScores(p=>({...p,[code]:prev}));
     setShcoElcScoreSaving(p=>({...p,[code]:false}));
+    return !error;
   };
 
   const clearShcoElcScore = async (code) => {
@@ -11339,7 +11340,7 @@ export default function App() {
           </div>
 
           {/* ELC content */}
-          {shcoElcTab==='overview'&&<div style={{padding:'12px 16px 0'}}><WeeklyPlan programme="shco_elc" hospitalId={context?.hospitalId} userId={context?.userId} T={T} elcOeList={HCO_ELC_OE_LIST} refreshKey={Object.keys(shcoElcScores).length} onOpenScoring={()=>setShcoElcTab('oes')}/></div>}
+          {shcoElcTab==='overview'&&<div style={{padding:'12px 16px 0'}}><WeeklyPlan programme="shco_elc" hospitalId={context?.hospitalId} userId={context?.userId} T={T} elcOeList={HCO_ELC_OE_LIST} refreshKey={Object.keys(shcoElcScores).length} onOpenScoring={()=>setShcoElcTab('oes')}/><FirstTen programme="shco_elc" hospitalId={context?.hospitalId} T={T} elcOeList={HCO_ELC_OE_LIST} onSaveElc={setShcoElcScore} onSeeAll={()=>setShcoElcTab('oes')}/></div>}
           {renderELCTab()}
         </>
       )}
@@ -13107,6 +13108,7 @@ export default function App() {
     );
     if (error) setElcScores(p => ({...p, [code]: prev}));
     setElcScoreSaving(p => ({...p, [code]: false}));
+    return !error;
   };
 
   const clearElcScore = async (code) => {
@@ -13593,7 +13595,7 @@ export default function App() {
               </button>
             ))}
           </div>
-          {hcoElcTab==='overview'&&<div style={{padding:'12px 16px 0'}}><WeeklyPlan programme="hco_elc" hospitalId={context?.hospitalId} userId={context?.userId} T={T} elcOeList={HCO_ELC_OE_LIST} refreshKey={Object.keys(elcScores).length} onOpenScoring={()=>setHcoElcTab('oes')}/></div>}
+          {hcoElcTab==='overview'&&<div style={{padding:'12px 16px 0'}}><WeeklyPlan programme="hco_elc" hospitalId={context?.hospitalId} userId={context?.userId} T={T} elcOeList={HCO_ELC_OE_LIST} refreshKey={Object.keys(elcScores).length} onOpenScoring={()=>setHcoElcTab('oes')}/><FirstTen programme="hco_elc" hospitalId={context?.hospitalId} T={T} elcOeList={HCO_ELC_OE_LIST} onSaveElc={setElcScore} onSeeAll={()=>setHcoElcTab('oes')}/></div>}
           {renderHCOELCTab()}
         </>
       )}
